@@ -21,7 +21,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 
 ## Design tokens (src/app/globals.css)
 
-- Colors: `canvas`, `ink`, `subtext`, `accent`, `white`, `line`, `ink-soft`, `glass`, `overlay`, `chip`. The default Tailwind palette is disabled on purpose.
+- Colors: `canvas`, `ink`, `subtext`, `accent`, `white`, `line`, `ink-soft`, `glass`, `panel`, `panel-light`. The default Tailwind palette is disabled on purpose.
 - Type: `text-display-xl`, `text-display`, `text-heading-lg`, `text-heading`, `text-heading-md`, `text-title`, `text-label`, `text-body`, `text-ui`, `text-button`, `text-caption` (fluid, line height and tracking included; set weight separately).
 - Radius: `rounded-card` (16), `rounded-control` (14), `rounded-media` (10), `rounded-full` for pills.
 - Layout: `container-page` (page wrapper: 1260px content + gutter on each side), `max-w-content` (1260), `max-w-reading` (900), `max-w-prose` (600), `px-gutter`, `py-section`, `gap-section`.
@@ -56,6 +56,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 ## Figma
 
 File key `4TGerv9KjPIp81qiAeLpVO`. Design page = source of truth for desktop layout (Homepage 190:148, Work 190:404, Case Study 190:307, About 190:246). Mobile layouts are defined by PLAN.md section 4 (no mobile frames in Figma).
+Do **not** build the "Draft" section on the Design page (462:2341): it holds explorations, not approved screens.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

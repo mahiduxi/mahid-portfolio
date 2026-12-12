@@ -58,6 +58,17 @@ There's no contact form, no login and no database. **The site can be fully stati
 
 ## 3. Findings from the Figma review
 
+**Scope:** build only the four core frames on the Figma **Design** page: Homepage (190:148), Work (190:404), Case Study (190:307) and About me (190:246). The **"Draft"** section on that page (462:2341, alternative Homepage explorations) is **not to be built**.
+
+**Figma update (December 12, 2026):**
+
+- Accent color changed from #EE3801 to **#EA3804**. Tokens updated.
+- Case study cards: the dark blurred panel with white text was replaced by a **flat warm-gray panel with dark text**. The logo chip now uses a 4% ink fill and is 36px. Cards 1 and 2 use #EDEBE6; card 3 uses a lighter #F2F0EA, so the tint is a per-case-study option (`cardTint`).
+- Work page: the active nav link ("Work") is shown in the accent color.
+- Hero, About, Case Study template and Showreel: unchanged.
+
+**Original findings:**
+
 The agent can work around all of these. Items 2 and 3 are optional Figma cleanup that makes the agent more accurate.
 
 1. **No mobile or tablet layouts.** Every page is designed at 1440px only. **Decided:** the AI designs these, following section 4.
@@ -67,7 +78,8 @@ The agent can work around all of these. Items 2 and 3 are optional Figma cleanup
 5. **Placeholder inconsistencies:** every card says "Grove", the header says 2024 while the card says 2025, and so on. In code, the card and the page read the **same frontmatter**, so they can't disagree.
 6. **The real case study drafts are 16,000px tall, mostly screen images.** Build them as **real HTML text plus images**, never as one exported long image.
 7. **States not designed yet:** hover and focus states, "Copied!" feedback on the email button, the active nav item, the active section in the case study nav, the 404 page, video posters. The agent designs these in the site's existing style, and you review them on the preview.
-8. **Motion spec:** the agent writes `motion.md` (what moves, how long, why) **for your approval** before the motion pass.
+8. **Accent contrast:** the new accent #EA3804 gives white text 4.15:1 (Contact button, 15px) and accent text on canvas 3.97:1 (active nav link, 15px). Both are just under the WCAG AA minimum of 4.5:1 for small text. To decide in Phase 7: keep it, or use a slightly darker shade for small text only.
+9. **Motion spec:** the agent writes `motion.md` (what moves, how long, why) **for your approval** before the motion pass.
 
 ---
 
@@ -89,19 +101,19 @@ Rule for the agent: **build mobile-first.** Every section PR has to work at 375p
 
 ### 4.2 Component behavior
 
-| Component                       | Desktop (Figma)                                                                              | Mobile (AI design)                                                                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **NavBar**                      | Logo · centered links · Contact pill                                                         | Sticky. Logo on the left; Contact pill and a menu button on the right. The menu opens a full-screen sheet with large links (Work, About, Resume). It locks scroll and closes on Escape, on a link tap, or with the close button. Focus stays inside the menu while it's open |
-| **Hero**                        | Name on the left; line and photo on the right                                                | Stacked: "Hello! I'm Mahid." → positioning line → full-width photo (4:5 crop so the face stays centered)                                                                                                                                                                     |
-| **CaseStudyCard**               | 1260×540; media on the left half, blurred panel on the right                                 | Stacked: media on top (4:3), panel below with the same blurred background, then logo, title, button, and status in the bottom-right. **The whole card is one link**, and the button is visual only                                                                           |
-| **Let's Chat**                  | 120px email with a copy icon                                                                 | Fluid email size (`clamp`) so it fits on one line at 375px (about 30px). The copy button sits beside it, at least 44px. Tapping the email opens the mail app; the button copies                                                                                              |
-| **Footer**                      | Credit on the left; LinkedIn and X pills on the right                                        | Stacked and centered, pills on top                                                                                                                                                                                                                                           |
-| **About**                       | 900px column, label on the left and text on the right; Experience and Education side by side | Single column. Labels sit above text. Experience, then Education, stacked                                                                                                                                                                                                    |
-| **Case study: section nav**     | Sticky list on the left                                                                      | Below `xl`: a sticky, horizontally scrollable bar of section links under the nav, with the active section highlighted                                                                                                                                                        |
-| **Case study: header and meta** | Title, cover, Role/Timeline/Platform in 3 columns                                            | Title, cover, then meta in a 3-column grid that stacks to 1 column below 400px                                                                                                                                                                                               |
-| **Case study: text sections**   | Heading on the left (200px), body on the right (600px)                                       | Heading above body                                                                                                                                                                                                                                                           |
-| **ImageGrid**                   | 1-up, 2-up, and 1 big + 2 stacked                                                            | 1-up stays. Others become a single column. Images keep their aspect ratio; nothing gets cropped awkwardly                                                                                                                                                                    |
-| **Showreel**                    | 1260×840                                                                                     | Full-width 16:9, poster with a large play button                                                                                                                                                                                                                             |
+| Component                       | Desktop (Figma)                                                                                                    | Mobile (AI design)                                                                                                                                                                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **NavBar**                      | Logo · centered links (active page in `accent`) · Contact pill                                                     | Sticky. Logo on the left; Contact pill and a menu button on the right. The menu opens a full-screen sheet with large links (Work, About, Resume), active page in `accent`. It locks scroll and closes on Escape, on a link tap, or with the close button. Focus stays inside the menu while it's open |
+| **Hero**                        | Name on the left; line and photo on the right                                                                      | Stacked: "Hello! I'm Mahid." → positioning line → full-width photo (4:5 crop so the face stays centered)                                                                                                                                                                                              |
+| **CaseStudyCard**               | 1260×540; media on the left half (image or loop video), flat warm-gray panel (`panel`) on the right with dark text | Stacked: media on top (4:3), panel below with logo chip, title, button, and status in the bottom-right. **The whole card is one link**, and the button is visual only                                                                                                                                 |
+| **Let's Chat**                  | 120px email with a copy icon                                                                                       | Fluid email size (`clamp`) so it fits on one line at 375px (about 30px). The copy button sits beside it, at least 44px. Tapping the email opens the mail app; the button copies                                                                                                                       |
+| **Footer**                      | Credit on the left; LinkedIn and X pills on the right                                                              | Stacked and centered, pills on top                                                                                                                                                                                                                                                                    |
+| **About**                       | 900px column, label on the left and text on the right; Experience and Education side by side                       | Single column. Labels sit above text. Experience, then Education, stacked                                                                                                                                                                                                                             |
+| **Case study: section nav**     | Sticky list on the left                                                                                            | Below `xl`: a sticky, horizontally scrollable bar of section links under the nav, with the active section highlighted                                                                                                                                                                                 |
+| **Case study: header and meta** | Title, cover, Role/Timeline/Platform in 3 columns                                                                  | Title, cover, then meta in a 3-column grid that stacks to 1 column below 400px                                                                                                                                                                                                                        |
+| **Case study: text sections**   | Heading on the left (200px), body on the right (600px)                                                             | Heading above body                                                                                                                                                                                                                                                                                    |
+| **ImageGrid**                   | 1-up, 2-up, and 1 big + 2 stacked                                                                                  | 1-up stays. Others become a single column. Images keep their aspect ratio; nothing gets cropped awkwardly                                                                                                                                                                                             |
+| **Showreel**                    | 1260×840                                                                                                           | Full-width 16:9, poster with a large play button                                                                                                                                                                                                                                                      |
 
 ### 4.3 Responsive quality check (on every page)
 
@@ -124,6 +136,7 @@ title: "Six analytics dashboards merged into one workspace"
 slug: "grove-analytics-workspace"
 client: "Grove"
 clientLogo: "/case-studies/grove/logo.svg"
+cardTint: "panel" # optional: panel (default) | panel-light
 status: "Shipped" # Shipped | Concept | Handed Off
 year: 2025
 role: "Product Designer"
@@ -156,10 +169,9 @@ draft: true # true = shown only on previews, never on the live site
 - **Reduced motion and Data Saver:** show the poster and never play.
 - **The poster image is required** for every loop (AVIF/WebP). It's the first thing visitors see, and it's what search engines index.
 
-**The blurred right half of each card**
+**The right half of each card**
 
-- Don't run a live `filter: blur()` or `backdrop-filter` over a playing video. That makes scrolling stutter.
-- Use a **pre-blurred, very small background image** (about 64px wide, scaled up with CSS) plus one small tiled noise texture. It looks the same and costs almost nothing. The build step can generate the tiny image from the cover automatically.
+- Since the December Figma update it's a **flat warm-gray panel** (`panel` #EDEBE6, or `panel-light` #F2F0EA) with dark text. There's no blur or noise anymore, so it costs nothing to render and no blurred background images need generating.
 
 **Showreel (Mux)**
 
@@ -267,7 +279,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 **Phase 2: Shell and shared components (1 to 2 days)**
 
 - [ ] `NavBar` with the mobile menu sheet, `Footer`, `ButtonPill`, `EmailCopy`.
-- [ ] `CaseStudyCard` (desktop split, mobile stacked) with poster, blurred background and noise.
+- [ ] `CaseStudyCard` (desktop split, mobile stacked) with poster and flat panel.
 - [ ] 404 page.
 
 **Phase 3: Pages, one section per PR, mobile-first (3 to 4 days)**
@@ -282,7 +294,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 
 - [ ] MDX with typed, validated frontmatter (the build fails if a field is missing).
 - [ ] `draft` support tied to `SITE_LIVE`.
-- [ ] Image pipeline and automatic generation of the tiny blurred card backgrounds.
+- [ ] Image pipeline (AVIF/WebP, sizes, blur-up placeholders).
 - [ ] `LoopVideo` component.
 - [ ] Mux showreel component.
 - [ ] Build the 3 dummy case studies as drafts.

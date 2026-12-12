@@ -12,16 +12,16 @@
   --color-canvas: #fafafa; /* page background */
   --color-ink: #2a2a2a; /* primary text, dark button */
   --color-subtext: #8a8f98; /* Figma "Subtext". 3.1:1 on canvas — large text (≥24px) only */
-  --color-accent: #ee3801; /* Contact CTA. White text on it is 4.0:1 — see PLAN.md Phase 7 */
+  --color-accent: #ea3804; /* Contact CTA, active nav link. White on it 4.15:1; on canvas 4.0:1 — PLAN.md Phase 7 */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-line: rgb(42 42 42 / 0.1); /* nav bottom border, dividers */
-  --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill */
+  --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill, client logo chip */
   --color-glass: rgb(250 250 250 / 0.5); /* nav background (with backdrop blur) */
-  --color-overlay: rgb(0 0 0 / 0.4); /* case study card dimming */
-  --color-chip: rgb(255 255 255 / 0.05); /* client logo chip on cards */
+  --color-panel: #edebe6; /* case study card text panel (default) */
+  --color-panel-light: #f2f0ea; /* lighter card panel variant (card 3 in Figma) */
 
   /* ---------- Typography ---------- */
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
@@ -81,7 +81,6 @@
   --radius-card: 16px; /* cards, photos */
 
   /* ---------- Blur ---------- */
-  --blur-card: 12px;
   --blur-nav: 25px;
 
   /* ---------- Layout ---------- */

@@ -31,6 +31,8 @@ const colors = [
   { name: "ink", className: "bg-ink" },
   { name: "subtext", className: "bg-subtext" },
   { name: "accent", className: "bg-accent" },
+  { name: "panel", className: "bg-panel" },
+  { name: "panel-light", className: "bg-panel-light" },
   { name: "line", className: "bg-line" },
   { name: "ink-soft", className: "bg-ink-soft border border-line" },
 ] as const;
@@ -59,7 +61,7 @@ export default function Home() {
         <h2 id="color" className="text-label font-semibold">
           Colors
         </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-8">
           {colors.map(({ name, className }) => (
             <li key={name} className="flex flex-col gap-2">
               <span className={`block h-20 rounded-card ${className}`} />
