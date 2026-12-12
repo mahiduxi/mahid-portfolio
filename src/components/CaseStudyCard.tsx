@@ -1,0 +1,73 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Route } from "next";
+import { ButtonPill } from "@/components/ButtonPill";
+import type { CaseStudySummary } from "@/lib/case-studies";
+
+type CaseStudyCardProps = {
+  study: CaseStudySummary;
+  /** Heading level for the title: 3 under a section h2 (Home, Work), 2 elsewhere. */
+  headingLevel?: 2 | 3;
+  /** Set on the first card so its image loads first (it's usually in the first screen). */
+  priority?: boolean;
+};
+
+/**
+ * Case study card (Figma "The work" → 1/2/3, 462:2234).
+ * Desktop (≥1024px): 1260×540; media on the left 640px, flat panel on the right.
+ * Mobile: media on top (4:3), panel below. The whole card is one link; the
+ * "View Case Study" pill is visual only.
+ * Phase 4 adds an optional looping video over the poster image.
+ */
+export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const panel = study.cardTint === "panel-light" ? "bg-panel-light" : "bg-panel";
+
+  return (
+    <Link
+      href={`/work/${study.slug}` as Route}
+      className={`group relative isolate flex flex-col overflow-hidden rounded-card ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
+        <Image
+          src={study.cover.image}
+          alt={study.cover.alt}
+          fill
+          priority={priority}
+          sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          style={{ objectPosition: study.cover.focus ?? "50% 50%" }}
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 lg:py-10 lg:pr-12 lg:pl-15">
+        <div className="flex flex-col gap-5.5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-soft">
+              {/* Decorative: the client name is printed next to it. */}
+              <Image src={study.clientLogo} alt="" width={17} height={17} unoptimized />
+            </span>
+            <span className="text-title font-bold text-ink">{study.client}</span>
+          </div>
+
+          <div className="flex flex-col items-start gap-7.5">
+            <Heading className="max-w-[485px] text-heading font-medium text-balance text-ink">
+              {study.title}
+            </Heading>
+            <ButtonPill
+              variant="light"
+              aria-hidden="true"
+              className="group-hover:bg-ink group-hover:text-white"
+            >
+              View Case Study
+            </ButtonPill>
+          </div>
+        </div>
+
+        <p className="mt-8 self-end text-caption text-ink lg:absolute lg:right-5 lg:bottom-4 lg:mt-0">
+          {study.status} • {study.year}
+        </p>
+      </div>
+    </Link>
+  );
+}
