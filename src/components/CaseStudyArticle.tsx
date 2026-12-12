@@ -10,7 +10,7 @@ import { getPortfolioCaseStudies, type CaseStudy } from "@/lib/case-studies";
 const anchorStyle = "scroll-mt-36 xl:scroll-mt-28";
 
 export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: CaseStudyStory }) {
-  const studies = getPortfolioCaseStudies();
+  const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
   const next = studies[studies.findIndex(({ slug }) => slug === study.slug) + 1];
   const details = [
     ["Role", study.role],
