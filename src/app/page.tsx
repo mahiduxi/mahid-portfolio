@@ -1,8 +1,12 @@
+import { ButtonPill } from "@/components/ButtonPill";
+import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { EmailCopy } from "@/components/EmailCopy";
+import { getCaseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/site";
 
 /**
- * TEMPORARY token preview (Phase 1). Replaced by the real Home page in Phase 3.
- * Lets you review fonts, colors and the fluid type scale on any screen size.
+ * TEMPORARY component preview (Phases 1–2). Replaced by the real Home page in Phase 3.
+ * Shows the shared components with placeholder content, then the design tokens.
  */
 const typeScale = [
   { token: "text-display-xl", sample: site.email, weight: "font-semibold" },
@@ -38,15 +42,62 @@ const colors = [
 ] as const;
 
 export default function Home() {
-  return (
-    <main id="main" className="container-page flex-1 py-section">
-      <p className="text-ui text-ink/70">Phase 1 · design token preview (temporary)</p>
-      <h1 className="mt-2 text-heading-md font-medium">{site.name}</h1>
+  const studies = getCaseStudies();
 
-      <section aria-labelledby="type" className="mt-16">
-        <h2 id="type" className="text-label font-semibold">
-          Type scale (Hanken Grotesk)
+  return (
+    <main id="main" className="flex-1">
+      <div className="container-page pt-10">
+        <p className="inline-flex rounded-full bg-ink-soft px-4 py-1.5 text-caption text-ink">
+          Component preview (temporary) · placeholder content
+        </p>
+      </div>
+
+      <section aria-labelledby="work-heading" className="container-page pt-12">
+        <h2 id="work-heading" className="text-heading font-medium">
+          The work
         </h2>
+        <ul className="mt-7.5 flex flex-col gap-7.5">
+          {studies.map((study, index) => (
+            <li key={study.slug}>
+              <CaseStudyCard study={study} priority={index === 0} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="container-page scroll-mt-20 py-section lg:py-35"
+      >
+        <h2 id="contact-heading" className="text-heading-lg font-semibold text-subtext">
+          Let’s Chat!
+        </h2>
+        <div className="mt-5">
+          <EmailCopy email={site.email} />
+        </div>
+      </section>
+
+      <section aria-labelledby="buttons" className="container-page border-t border-line py-12">
+        <h2 id="buttons" className="text-label font-semibold">
+          Buttons
+        </h2>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <ButtonPill href="/#contact" variant="accent">
+            Contact
+          </ButtonPill>
+          <ButtonPill href="/resume" variant="dark">
+            Resume
+          </ButtonPill>
+          <ButtonPill variant="light">View Case Study</ButtonPill>
+          <ButtonPill href="https://www.linkedin.com/" variant="outline">
+            LinkedIn
+          </ButtonPill>
+        </div>
+      </section>
+
+      <details className="container-page border-t border-line py-12">
+        <summary className="cursor-pointer text-label font-semibold">Design tokens</summary>
         <ul className="mt-6 flex flex-col gap-8">
           {typeScale.map(({ token, sample, weight }) => (
             <li key={token} className="flex flex-col gap-1 border-t border-line pt-4">
@@ -55,13 +106,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="color" className="mt-16">
-        <h2 id="color" className="text-label font-semibold">
-          Colors
-        </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-8">
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
           {colors.map(({ name, className }) => (
             <li key={name} className="flex flex-col gap-2">
               <span className={`block h-20 rounded-card ${className}`} />
@@ -69,20 +114,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="buttons" className="mt-16">
-        <h2 id="buttons" className="text-label font-semibold">
-          Buttons
-        </h2>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <span className="rounded-full bg-accent px-7.5 py-2.5 text-ui text-white">Contact</span>
-          <span className="rounded-full bg-ink px-7 py-3 text-button text-white">Resume</span>
-          <span className="rounded-full border border-line bg-white px-7 py-3 text-button">
-            View Case Study
-          </span>
-        </div>
-      </section>
+      </details>
     </main>
   );
 }
