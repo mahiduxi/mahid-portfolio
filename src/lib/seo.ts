@@ -171,11 +171,37 @@ export function workListSchema(studies: CaseStudy[]) {
 
 export function caseStudySchema(study: CaseStudy) {
   const url = absoluteUrl(`/work/${study.slug}`);
+  const story = study.story;
+  const publication = story?.publication;
+  const video =
+    story && publication
+      ? story.sections.flatMap(({ title, blocks }) =>
+          blocks.flatMap((block, index) => {
+            const figure = block.kind === "split" ? block.figure : block;
+            if (figure.kind !== "motion" || !figure.durationSeconds) return [];
+            const context = block.kind === "split" ? block : blocks[index - 1];
+            const name =
+              context?.kind === "text" || context?.kind === "split" ? context.title : title;
+            const asset = `${story.mediaDirectory}/${figure.file}`;
+            return [
+              {
+                "@type": "VideoObject",
+                name,
+                description: figure.alt,
+                thumbnailUrl: absoluteUrl(`${asset}.jpg`),
+                contentUrl: absoluteUrl(`${asset}.mp4`),
+                duration: `PT${figure.durationSeconds}S`,
+                uploadDate: publication.date,
+              },
+            ];
+          }),
+        )
+      : [];
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CreativeWork",
+        "@type": publication ? "Article" : "CreativeWork",
         "@id": `${url}#case-study`,
         url,
         name: study.title,
@@ -187,7 +213,11 @@ export function caseStudySchema(study: CaseStudy) {
         genre: "Product design case study",
         author: { "@type": "Person", "@id": personId, name: site.name, url: siteUrl },
         creativeWorkStatus: study.status,
-        about: study.client,
+        about: publication
+          ? { "@type": "Organization", name: study.client, url: publication.clientUrl }
+          : study.client,
+        ...(publication && { datePublished: publication.date }),
+        ...(video.length && { video }),
         isPartOf: { "@id": websiteId },
       },
       {

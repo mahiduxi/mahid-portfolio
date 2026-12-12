@@ -4,11 +4,20 @@ export type CaseStudyStill = {
   file: string;
   alt: string;
   style: "inset" | "desktop" | "tablet" | "phone" | "menu" | "sign-in";
+  frame?: { width: number; height: number; inset: number; crop?: boolean };
 };
 
 export type CaseStudyFigure =
   | { kind: "images"; style: "single" | "responsive" | "states"; images: CaseStudyStill[] }
-  | { kind: "motion"; file: string; alt: string; square?: boolean };
+  | {
+      kind: "motion";
+      file: string;
+      alt: string;
+      square?: boolean;
+      nativeAspect?: boolean;
+      webm?: boolean;
+      durationSeconds?: number;
+    };
 
 type CaseStudyBlock =
   | CaseStudyFigure
@@ -18,7 +27,10 @@ type CaseStudyBlock =
 
 export type CaseStudyStory = {
   mediaDirectory: string;
-  collaborators: string;
+  collaborators?: string;
+  layout?: "wide";
+  outlineSize?: "regular";
+  publication?: { date: string; clientUrl: string; shareCover: boolean };
   sections: {
     anchor: string;
     label: string;

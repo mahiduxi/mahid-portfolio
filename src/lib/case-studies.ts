@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { apioneStory } from "@/content/case-studies/apione.story";
+import { nicecloudStory } from "@/content/case-studies/nicecloud.story";
 import { storyMarkdown, type CaseStudyStory } from "@/lib/case-study-story";
 import { getMedia, type MediaInfo } from "@/lib/media";
 import { isLive } from "@/lib/site";
@@ -51,9 +52,13 @@ export type CaseStudy = CaseStudySummary & {
   /** Case study text for the full-site text export. */
   body: string;
   story?: CaseStudyStory;
+  seoTitle?: string;
 };
 
-const stories: Record<string, CaseStudyStory | undefined> = { apione: apioneStory };
+const stories: Record<string, CaseStudyStory | undefined> = {
+  apione: apioneStory,
+  nicecloud: nicecloudStory,
+};
 const CONTENT_DIR = path.join(process.cwd(), "src/content/case-studies");
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 
@@ -186,6 +191,7 @@ function parseCaseStudy(fileName: string): CaseStudy {
     draft: data.draft,
     body: story ? storyMarkdown(story) : match[2].trim(),
     story,
+    seoTitle: optionalString(data, "seoTitle", fileName),
   };
 }
 
@@ -201,9 +207,11 @@ export function getCaseStudies(): CaseStudy[] {
   return allCaseStudies.filter((study) => !isLive || !study.draft);
 }
 
-/** APIONE replaces the original first card in the review listings. */
+/** The first two completed stories replace the original review cards in those slots. */
 export function getPortfolioCaseStudies(): CaseStudy[] {
-  return getCaseStudies().filter(({ slug }) => slug !== "grove-analytics-workspace");
+  return getCaseStudies().filter(
+    ({ slug }) => slug !== "grove-analytics-workspace" && slug !== "lending-risk-interface",
+  );
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

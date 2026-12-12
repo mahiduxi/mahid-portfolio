@@ -21,6 +21,18 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   }
 
   const cover = publicImageDataUrl(study.cover.image);
+  if (study.story?.publication?.shareCover) {
+    return new ImageResponse(
+      <img
+        src={cover}
+        alt={study.cover.alt}
+        width={size.width}
+        height={size.height}
+        style={{ objectFit: "cover" }}
+      />,
+      size,
+    );
+  }
   const logo = publicImageDataUrl(study.clientLogo);
   const panel = study.cardTint === "panel-light" ? og.panelLight : og.panel;
 
