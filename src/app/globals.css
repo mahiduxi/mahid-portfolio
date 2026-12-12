@@ -13,6 +13,7 @@
   --color-ink: #2a2a2a; /* primary text, dark button */
   --color-subtext: #8a8f98; /* Figma "Subtext". 3.1:1 on canvas — large text (≥24px) only */
   --color-accent: #ea3804; /* Contact CTA, active nav link. White on it 4.15:1; on canvas 4.0:1 — PLAN.md Phase 7 */
+  --color-accent-hover: #d23203; /* Contact CTA hover (motion.md M6). White on it 5.0:1 */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-transparent: transparent;
@@ -83,6 +84,32 @@
   /* ---------- Blur ---------- */
   --blur-nav: 25px;
 
+  /* ---------- Motion (motion.md M1) ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entering, press release, reveals */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* moving on screen */
+  --ease-soft: ease; /* color changes on hover */
+
+  --animate-rise: rise var(--duration-reveal) var(--ease-out) both;
+  --animate-settle: settle 900ms var(--ease-out) both;
+  --animate-fade-in: fade-in 200ms var(--ease-out) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise, 12px);
+    }
+  }
+  @keyframes settle {
+    from {
+      scale: 1.03;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* ---------- Layout ---------- */
   --container-content: 1260px; /* max-w-content */
   --container-reading: 900px; /* max-w-reading — About, case study column */
@@ -93,6 +120,14 @@
 
 /* Side padding: 20 → 32 → 48 → 90 (PLAN.md 4.1) */
 :root {
+  /* Motion durations (motion.md M1) */
+  --duration-press: 160ms;
+  --duration-hover: 150ms;
+  --duration-ui: 250ms;
+  --duration-exit: 150ms;
+  --duration-reveal: 600ms;
+  --duration-image: 600ms;
+
   --gutter: 1.25rem;
   --section-gap: clamp(4rem, 3.207rem + 3.38vw, 6.25rem); /* 64 → 100 */
 }
@@ -138,6 +173,46 @@
     transform: translate(-50%, -50%);
   }
 }
+/*
+ * Scroll reveal (motion.md M4): fades and rises as the element enters the screen.
+ * Scroll-driven CSS, no JavaScript. Browsers without support (and reduced motion) just show it.
+ * Set --rise to change the distance (default 16px).
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-duration: auto;
+      animation-timing-function: var(--ease-out);
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+      --rise: 16px;
+    }
+  }
+}
+@utility reveal-lg {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-duration: auto;
+      animation-timing-function: var(--ease-out);
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+      --rise: 24px;
+    }
+  }
+}
+/* Pressable elements: shared transition (press 160ms, colors 150ms). */
+@utility pressable {
+  transition-property: scale, translate, transform, background-color, color, border-color, opacity;
+  transition-duration:
+    var(--duration-press), var(--duration-press), var(--duration-press), var(--duration-hover),
+    var(--duration-hover), var(--duration-hover), var(--duration-hover);
+  transition-timing-function:
+    var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-soft), var(--ease-soft),
+    var(--ease-soft), var(--ease-soft);
+}
+
 @utility py-section {
   padding-block: var(--section-gap);
 }
@@ -160,14 +235,18 @@
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
+  /*
+   * Reduced motion (motion.md M12): no movement or scaling; color and opacity fades stay,
+   * capped at 150ms. Scale/translate interactions also use the motion-safe: variant.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
       scroll-behavior: auto !important;
+      transition-property: color, background-color, border-color, opacity !important;
+      transition-duration: 150ms !important;
     }
   }
 }

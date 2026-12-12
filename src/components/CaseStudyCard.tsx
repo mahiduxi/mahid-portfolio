@@ -27,10 +27,10 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-card ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
+      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+        <div className="absolute inset-0 transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]">
           <Image
             src={study.cover.image}
             alt={study.cover.alt}

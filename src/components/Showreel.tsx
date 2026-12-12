@@ -17,11 +17,11 @@ export function Showreel() {
 
   return (
     <section aria-labelledby="showreel-heading" className="container-page">
-      <h2 id="showreel-heading" className="text-heading-lg leading-[1.04] font-semibold">
+      <h2 id="showreel-heading" className="reveal text-heading-lg leading-[1.04] font-semibold">
         Here’s your showreel!
       </h2>
 
-      <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-card bg-canvas sm:mt-7.5">
+      <div className="relative mt-6 aspect-[3/2] reveal-lg overflow-hidden rounded-card bg-canvas sm:mt-7.5">
         {playbackId ? (
           <ShowreelPlayer
             playbackId={playbackId}

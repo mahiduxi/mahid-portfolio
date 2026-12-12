@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { CSSProperties } from "react";
 import { navItems } from "@/lib/nav";
 
 /** True when `pathname` is the item's page or one of its children (/work/grove → Work). */
@@ -30,20 +31,32 @@ export function NavLinkList({
 }: NavLinksProps & { pathname: string | null }) {
   return (
     <ul className={layout === "bar" ? "flex items-center gap-7" : "flex flex-col gap-2"}>
-      {navItems.map(({ label, href }) => {
+      {navItems.map(({ label, href }, index) => {
         const active = isActivePath(pathname, href);
         return (
-          <li key={href}>
+          <li
+            key={href}
+            className={layout === "sheet" ? "animate-rise" : undefined}
+            style={
+              layout === "sheet"
+                ? ({
+                    "--rise": "8px",
+                    animationDuration: "300ms",
+                    animationDelay: `${60 + index * 40}ms`,
+                  } as CSSProperties)
+                : undefined
+            }
+          >
             <Link
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={
                 layout === "bar"
-                  ? `touch-target inline-flex px-1 py-1.5 text-ui transition-colors duration-200 ${
+                  ? `touch-target inline-flex px-1 py-1.5 text-ui transition-colors duration-150 ease-soft ${
                       active ? "text-accent" : "text-ink hover:text-ink/60"
                     }`
-                  : `inline-flex py-1 text-heading font-medium transition-colors duration-200 ${
+                  : `inline-flex py-1 text-heading font-medium transition-colors duration-150 ease-soft ${
                       active ? "text-accent" : "text-ink hover:text-ink/60"
                     }`
               }

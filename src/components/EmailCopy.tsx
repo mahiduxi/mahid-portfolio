@@ -46,7 +46,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
         <button
           type="button"
           onClick={copy}
-          className="touch-target inline-flex items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink transition-[background-color,transform] duration-200 ease-out hover:bg-ink/10 active:scale-[0.95] sm:size-11 sm:justify-center sm:rounded-control sm:p-0 lg:size-15"
+          className="touch-target inline-flex items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink pressable hover:bg-ink/10 motion-safe:active:scale-[0.97] sm:size-11 sm:justify-center sm:rounded-control sm:p-0 lg:size-15"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG from Figma */}
           <img
@@ -62,8 +62,10 @@ export function EmailCopy({ email }: EmailCopyProps) {
         <span
           role="status"
           aria-live="polite"
-          className={`pointer-events-none absolute top-1/2 left-full ml-3 -translate-y-1/2 rounded-full bg-ink px-3 py-1 text-caption whitespace-nowrap text-white transition-[opacity,translate] duration-200 sm:top-auto sm:bottom-full sm:left-1/2 sm:mb-2 sm:ml-0 sm:-translate-x-1/2 sm:translate-y-0 ${
-            message ? "opacity-100" : "opacity-0 sm:translate-y-1"
+          className={`pointer-events-none absolute top-1/2 left-full ml-3 -translate-y-1/2 rounded-full bg-ink px-3 py-1 text-caption whitespace-nowrap text-white transition-[opacity,translate] ease-out sm:top-auto sm:bottom-full sm:left-1/2 sm:mb-2 sm:ml-0 sm:-translate-x-1/2 sm:translate-y-0 ${
+            message
+              ? "opacity-100 duration-200"
+              : "opacity-0 duration-150 motion-safe:sm:translate-y-1"
           }`}
         >
           {message}

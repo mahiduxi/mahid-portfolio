@@ -15,10 +15,10 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 type Variant = "accent" | "dark" | "light" | "outline";
 
 const base =
-  "touch-target inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.97]";
+  "touch-target inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap pressable motion-safe:active:scale-[0.97]";
 
 const variants: Record<Variant, string> = {
-  accent: "bg-accent px-7.5 py-2.5 text-ui text-white hover:bg-ink",
+  accent: "bg-accent px-7.5 py-2.5 text-ui text-white hover:bg-accent-hover",
   dark: "bg-ink px-6.75 py-3 text-button text-white hover:bg-ink/85",
   light: "bg-white px-6.75 py-3 text-button text-ink hover:bg-ink hover:text-white",
   outline:

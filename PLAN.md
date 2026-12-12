@@ -302,7 +302,8 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 
 **Phase 5: Motion pass (1 day)**
 
-- [ ] Agent writes `motion.md` → you approve → implement. Respect reduced motion. Animate only `transform` and `opacity`.
+- [x] Agent writes `motion.md` (proposal ready for approval).
+- [x] Approved and implemented (CSS only, 0 KB JavaScript). Lighthouse unchanged: Home mobile 96–98, desktop 100. Respect reduced motion. Animate only `transform` and `opacity`.
 
 **Phase 6: SEO, AEO and GEO groundwork (1 day)** ✅
 
@@ -317,6 +318,8 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 - [ ] Optional facts for the FAQ and Person data: location or time zone, availability for work.
 
 **Phase 7: Review (1 to 2 days)**
+
+- [ ] Home mobile LCP is 2.3–3.0s on Lighthouse's slow-4G test (target < 2.0s): investigate the hero photo (size, priority, blur placeholder).
 
 - [ ] Responsive check from 4.3 on every page, with a real iPhone and Android phone.
 - [ ] Lighthouse against section 8.

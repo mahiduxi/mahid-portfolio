@@ -69,7 +69,7 @@ export function MobileMenu() {
         id="mobile-menu"
         aria-label="Menu"
         onClose={close}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink opacity-100 transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out not-open:opacity-0 backdrop:bg-transparent md:hidden starting:open:-translate-y-2 starting:open:opacity-0"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-canvas p-0 text-ink opacity-100 transition-[opacity,translate,display,overlay] transition-discrete duration-250 ease-out not-open:opacity-0 not-open:duration-150 backdrop:bg-transparent md:hidden starting:open:opacity-0 motion-safe:starting:open:-translate-y-2"
       >
         <div className="container-page flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line py-4.5">
