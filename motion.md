@@ -1,6 +1,6 @@
 # Motion plan (Phase 5) — for approval
 
-**Status:** proposal. Nothing below is implemented until you approve it. Approve, reject or change each item by its ID (M1, M2…).
+**Status:** approved December 12, 2026 (darker orange hover, no page transitions) and implemented in Phase 5.
 
 Figma has no motion specified (no prototype animations or animated layers on the Design page), so this plan comes from the site's purpose and the build so far.
 

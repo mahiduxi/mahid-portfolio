@@ -71,7 +71,7 @@ export function LoopVideo({ mp4, webm, focus, className = "" }: LoopVideoProps) 
       tabIndex={-1}
       onPlaying={() => setPlaying(true)}
       onPause={() => setPlaying(false)}
-      className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${
+      className={`absolute inset-0 size-full object-cover transition-opacity duration-400 ${
         playing ? "opacity-100" : "opacity-0"
       } ${className}`}
       style={{ objectPosition: focus ?? "50% 50%" }}

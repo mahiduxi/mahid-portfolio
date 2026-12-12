@@ -9,7 +9,7 @@ export function LetsChat() {
       aria-labelledby="contact-heading"
       className="container-page scroll-mt-20 py-section lg:py-35"
     >
-      <h2 id="contact-heading" className="text-heading-lg font-semibold text-subtext">
+      <h2 id="contact-heading" className="reveal text-heading-lg font-semibold text-subtext">
         Let’s Chat!
       </h2>
       <div className="mt-5">

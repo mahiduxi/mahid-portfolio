@@ -27,7 +27,7 @@ export function WorkSection({
   return (
     <section aria-labelledby="work-heading" className={`container-page ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <Heading id="work-heading" className="text-heading-lg leading-[1.04] font-semibold">
+        <Heading id="work-heading" className="reveal text-heading-lg leading-[1.04] font-semibold">
           The work
         </Heading>
         {aside && <p className="pb-1 text-body text-subtext">{aside}</p>}
@@ -36,7 +36,7 @@ export function WorkSection({
       {studies.length > 0 ? (
         <ul className="mt-6 flex flex-col gap-5 sm:mt-7.5 sm:gap-7.5">
           {studies.map((study, index) => (
-            <li key={study.slug}>
+            <li key={study.slug} className="reveal-lg">
               <CaseStudyCard
                 study={study}
                 headingLevel={cardHeadingLevel}

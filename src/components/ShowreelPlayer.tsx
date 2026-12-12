@@ -28,15 +28,17 @@ export function ShowreelPlayer({
 
   if (started) {
     return (
-      <MuxPlayer
-        playbackId={playbackId}
-        streamType="on-demand"
-        autoPlay
-        accentColor="#ea3804"
-        metadata={{ video_title: "Mahid Mia — Showreel" }}
-        className="absolute inset-0 size-full"
-        style={{ aspectRatio: "3 / 2" }}
-      />
+      <div className="absolute inset-0 animate-fade-in">
+        <MuxPlayer
+          playbackId={playbackId}
+          streamType="on-demand"
+          autoPlay
+          accentColor="#ea3804"
+          metadata={{ video_title: "Mahid Mia — Showreel" }}
+          className="absolute inset-0 size-full"
+          style={{ aspectRatio: "3 / 2" }}
+        />
+      </div>
     );
   }
 
@@ -54,11 +56,11 @@ export function ShowreelPlayer({
         placeholder={blurDataURL ? "blur" : "empty"}
         blurDataURL={blurDataURL}
         sizes="(min-width: 1440px) 1260px, 100vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+        className="object-cover transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.02]"
       />
       <span
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 flex size-16 -translate-1/2 items-center justify-center rounded-full bg-ink/85 text-white shadow-lg ring-1 ring-white/20 backdrop-blur-nav transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95 sm:size-20"
+        className="absolute top-1/2 left-1/2 flex size-16 -translate-1/2 items-center justify-center rounded-full bg-ink/85 text-white shadow-lg ring-1 ring-white/20 backdrop-blur-nav transition-transform duration-200 ease-out motion-safe:group-hover:scale-106 motion-safe:group-active:scale-95 sm:size-20"
       >
         <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" className="ml-1">
           <path d="M7 4.5v17a1 1 0 0 0 1.52.85l13.6-8.5a1 1 0 0 0 0-1.7L8.52 3.65A1 1 0 0 0 7 4.5Z" />
