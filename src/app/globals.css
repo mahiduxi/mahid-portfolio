@@ -250,3 +250,9 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-case-study]) {
+    scroll-behavior: smooth;
+  }
+}

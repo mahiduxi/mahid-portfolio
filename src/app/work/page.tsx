@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { Showreel } from "@/components/Showreel";
 import { WorkSection } from "@/components/WorkSection";
-import { getCaseStudies } from "@/lib/case-studies";
+import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { pageMetadata, workListSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 /** Work (Figma "Work", 190:404): case studies → showreel. */
 export default function WorkPage() {
-  const studies = getCaseStudies();
+  const studies = getPortfolioCaseStudies();
   return (
     <main
       id="main"

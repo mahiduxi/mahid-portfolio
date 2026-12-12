@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CaseStudyArticle } from "@/components/CaseStudyArticle";
 import { JsonLd } from "@/components/JsonLd";
 import { caseStudyParams, getCaseStudy } from "@/lib/case-studies";
 import { caseStudySchema, pageMetadata } from "@/lib/seo";
@@ -21,11 +22,19 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   });
 }
 
-/** Placeholder — the case study layout is built once its design is final. */
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) notFound();
+
+  if (study.story) {
+    return (
+      <main id="main" className="flex-1 scroll-mt-20">
+        <JsonLd data={caseStudySchema(study)} />
+        <CaseStudyArticle study={study} story={study.story} />
+      </main>
+    );
+  }
 
   return (
     <main id="main" className="container-page flex-1 py-section">

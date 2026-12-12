@@ -57,7 +57,14 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-soft">
               {/* Decorative: the client name is printed next to it. */}
-              <Image src={study.clientLogo} alt="" width={17} height={17} unoptimized />
+              <Image
+                src={study.clientLogo}
+                alt=""
+                width={17}
+                height={17}
+                className="h-auto max-h-6 w-auto max-w-5"
+                unoptimized
+              />
             </span>
             <span className="text-title font-bold text-ink">{study.client}</span>
           </div>
