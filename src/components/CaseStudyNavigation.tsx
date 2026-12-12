@@ -42,13 +42,13 @@ export function CaseStudyNavigation({ links }: { links: SectionLink[] }) {
       aria-label="Case study sections"
       className="sticky top-20 z-20 min-w-0 self-start border-b border-line bg-canvas xl:pointer-events-none xl:top-32 xl:col-start-1 xl:row-start-1 xl:border-0 xl:bg-transparent"
     >
-      <ul className="container-navigation flex gap-3 overflow-x-auto xl:flex-col xl:items-start xl:gap-0 xl:overflow-visible">
+      <ul className="container-navigation flex gap-3 overflow-x-auto xl:flex-col xl:items-start xl:gap-2 xl:overflow-visible">
         {links.map(({ anchor, label }) => (
           <li key={anchor} className="shrink-0 xl:pointer-events-auto">
             <a
               href={`#${anchor}`}
               aria-current={active === anchor ? "location" : undefined}
-              className="flex min-h-11 items-center text-body whitespace-nowrap text-ink/70 hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink"
+              className="flex min-h-11 items-center text-ui leading-6 font-normal whitespace-nowrap text-ink/70 hover:text-ink aria-[current=location]:text-black xl:min-h-0 xl:pointer-coarse:min-h-11"
             >
               {label}
             </a>
