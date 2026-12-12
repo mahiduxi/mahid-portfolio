@@ -39,7 +39,7 @@ const colors = [
 
 export default function Home() {
   return (
-    <main id="main" className="container-page py-section">
+    <main id="main" className="container-page flex-1 py-section">
       <p className="text-ui text-ink/70">Phase 1 · design token preview (temporary)</p>
       <h1 className="mt-2 text-heading-md font-medium">{site.name}</h1>
 
