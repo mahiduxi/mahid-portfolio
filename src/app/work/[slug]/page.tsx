@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const study = getCaseStudy(slug);
   if (!study) return {};
   return pageMetadata({
-    title: study.title,
+    title: study.seoTitle ?? study.title,
     description: study.summary,
     path: `/work/${slug}`,
     type: "article",

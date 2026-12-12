@@ -10,20 +10,21 @@ import { getPortfolioCaseStudies, type CaseStudy } from "@/lib/case-studies";
 const anchorStyle = "scroll-mt-36 xl:scroll-mt-28";
 
 export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: CaseStudyStory }) {
+  const wideLayout = story.layout === "wide";
   const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
   const next = studies[studies.findIndex(({ slug }) => slug === study.slug) + 1];
   const [titleStart, titleEnd] =
     study.slug === "apione" ? study.title.split(/ (?=AI model$)/) : [study.title];
   const details = [
     ["Role", study.role],
-    ["Collaborators", story.collaborators],
+    ...(story.collaborators ? [["Collaborators", story.collaborators]] : []),
     ["Timeline", study.timeline],
     ["Platform", study.platform],
   ];
 
   return (
     <div data-case-study className="grid gap-y-7 pb-section xl:pt-17">
-      <CaseStudyNavigation links={storyNavigation(story)} />
+      <CaseStudyNavigation links={storyNavigation(story)} size={story.outlineSize} />
       <div className="container-page xl:col-start-1 xl:row-start-1 xl:grid xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 2xl:gap-x-18.75">
         <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
           <header className="flex flex-col items-center gap-7 sm:gap-10">
@@ -42,7 +43,9 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 )}
               </h1>
             </div>
-            <figure className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-card bg-ink-soft">
+            <figure
+              className={`relative isolate w-full overflow-hidden rounded-card bg-ink-soft ${story.layout === "wide" ? "aspect-[900/506]" : "aspect-[3/2]"}`}
+            >
               <Image
                 src={study.cover.image}
                 alt={study.cover.alt}
@@ -80,19 +83,34 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 aria-labelledby={`${anchor}-heading`}
                 className={`${anchorStyle} flex flex-col gap-7 sm:gap-10`}
               >
-                <div className="flex max-w-180 flex-col gap-3">
+                <div
+                  className={
+                    wideLayout ? "flex max-w-220 flex-col" : "flex max-w-180 flex-col gap-3"
+                  }
+                >
                   <p className="text-body text-ink/70">{label}</p>
                   <h2
                     id={`${anchor}-heading`}
-                    className="text-3xl leading-tight font-medium tracking-tight text-pretty"
+                    className={
+                      wideLayout
+                        ? "mt-3 text-3xl leading-tight font-medium tracking-tight text-pretty"
+                        : "text-3xl leading-tight font-medium tracking-tight text-pretty"
+                    }
                   >
                     {title}
                   </h2>
-                  {paragraphs.map((paragraph) => (
-                    <p className="max-w-170 text-body" key={paragraph}>
-                      {paragraph}
-                    </p>
-                  ))}
+                  {paragraphs.length > 0 && (
+                    <div className={wideLayout ? "mt-5 flex flex-col gap-4" : "contents"}>
+                      {paragraphs.map((paragraph) => (
+                        <p
+                          className={wideLayout ? "text-body" : "max-w-170 text-body"}
+                          key={paragraph}
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 {blocks.map((block, index) => {
                   const key = `${anchor}-${index}`;
@@ -110,7 +128,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   }
                   if (block.kind === "text" || block.kind === "split") {
                     const text = (
-                      <div className="max-w-170 space-y-2">
+                      <div className={wideLayout ? "max-w-220 space-y-3" : "max-w-170 space-y-2"}>
                         <h3 className="text-xl leading-7 font-medium tracking-tight">
                           {block.title}
                         </h3>

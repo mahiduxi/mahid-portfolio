@@ -72,10 +72,11 @@ export function CaseStudyMedia({
 }) {
   if (figure.kind === "motion") {
     const src = `${directory}/${figure.file}.jpg`;
-    const { blurDataURL } = requireMedia(src);
+    const { width, height, blurDataURL } = requireMedia(src);
     return (
       <figure
         className={`relative isolate overflow-hidden rounded-card bg-ink-soft ${figure.square ? "aspect-square" : "aspect-[8/5]"}`}
+        style={figure.nativeAspect ? { aspectRatio: `${width} / ${height}` } : undefined}
       >
         <Image
           src={src}
@@ -86,7 +87,10 @@ export function CaseStudyMedia({
           placeholder={blurDataURL ? "blur" : "empty"}
           blurDataURL={blurDataURL}
         />
-        <LoopVideo mp4={`${directory}/${figure.file}.mp4`} />
+        <LoopVideo
+          mp4={`${directory}/${figure.file}.mp4`}
+          webm={figure.webm ? `${directory}/${figure.file}.webm` : undefined}
+        />
       </figure>
     );
   }
@@ -113,8 +117,38 @@ export function CaseStudyMedia({
         figure.style === "responsive" ? "grid gap-6 sm:grid-cols-[578fr_298fr]" : undefined
       }
     >
-      {figure.images.map(({ file, alt, style }) => {
+      {figure.images.map(({ file, alt, style, frame }) => {
         const { panel, image, sizes } = stillStyles[style];
+        if (frame) {
+          return (
+            <div
+              key={file}
+              className="flex items-center justify-center overflow-hidden rounded-card bg-ink-soft"
+              style={{
+                aspectRatio: `${frame.width} / ${frame.height}`,
+                paddingInline: `${(100 * frame.inset) / frame.width}%`,
+              }}
+            >
+              <div
+                className="w-full overflow-hidden"
+                style={
+                  frame.crop
+                    ? {
+                        aspectRatio: `${frame.width - 2 * frame.inset} / ${frame.height - 2 * frame.inset}`,
+                      }
+                    : undefined
+                }
+              >
+                <StillImage
+                  src={`${directory}/${file}`}
+                  alt={alt}
+                  sizes={split ? "(min-width: 640px) 404px, 90vw" : sizes}
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+          );
+        }
         return (
           <div
             key={file}
