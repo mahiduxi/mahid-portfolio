@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 
 /**
@@ -24,6 +25,8 @@ export function Hero() {
           <div className="absolute top-1/2 right-0 aspect-[3/4] w-[122.2%] -translate-y-[calc(50%+11.5px)]">
             <Image
               src="/images/mahid-portrait.jpg"
+              placeholder="blur"
+              blurDataURL={requireMedia("/images/mahid-portrait.jpg").blurDataURL}
               alt="Mahid Mia smiling and giving a thumbs up beside a movie poster"
               fill
               priority

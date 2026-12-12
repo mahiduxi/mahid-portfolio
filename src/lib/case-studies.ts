@@ -1,11 +1,31 @@
+import fs from "node:fs";
+import path from "node:path";
+import { parse as parseYaml } from "yaml";
+import { getMedia, type MediaInfo } from "@/lib/media";
 import { isLive } from "@/lib/site";
 
 /**
- * Case study summaries used by cards and lists.
- * TEMPORARY source: the three Figma dummies, all drafts. Phase 4 replaces this array
- * with MDX frontmatter (PLAN.md section 5) and keeps the same type.
+ * Case studies, loaded from src/content/case-studies/<slug>.mdx (PLAN.md section 5).
+ * Frontmatter is validated when the site builds: a missing or wrong field stops the
+ * build with a message naming the file and field, so a broken case study can't go live.
+ * The MDX body is kept for the case study page (built once its design is final).
  */
+
 export type CaseStudyStatus = "Shipped" | "Concept" | "Handed Off";
+const STATUSES: CaseStudyStatus[] = ["Shipped", "Concept", "Handed Off"];
+
+export type CaseStudyCover = {
+  image: string;
+  alt: string;
+  /** CSS object-position, to keep the important part of the image in view when cropped. */
+  focus?: string;
+  video?: string;
+  videoWebm?: string;
+  /** From src/content/media.json (npm run media). */
+  width: number;
+  height: number;
+  blurDataURL?: string;
+};
 
 export type CaseStudySummary = {
   slug: string;
@@ -14,85 +34,167 @@ export type CaseStudySummary = {
   clientLogo: string;
   status: CaseStudyStatus;
   year: number;
+  role: string;
+  timeline: string;
+  platform: string;
   summary: string;
-  cover: {
-    image: string;
-    width: number;
-    height: number;
-    alt: string;
-    /** CSS object-position, to keep the important part of a portrait image in view. */
-    focus?: string;
-  };
+  outcomes: string[];
+  cover: CaseStudyCover;
   cardTint?: "panel" | "panel-light";
   order: number;
   draft: boolean;
 };
 
-const placeholderCaseStudies: CaseStudySummary[] = [
-  {
-    slug: "grove-analytics-workspace",
-    title: "Six analytics dashboards merged into one workspace",
-    client: "Grove",
-    clientLogo: "/case-studies/_placeholder/grove-logo.svg",
-    status: "Shipped",
-    year: 2025,
-    summary: "Placeholder case study from the Figma design.",
-    cover: {
-      image: "/case-studies/grove-analytics-workspace/cover.jpg",
-      width: 736,
-      height: 1313,
-      alt: "Wooden cabin in a green alpine valley (placeholder image)",
-      focus: "50% 39%",
-    },
-    order: 1,
-    draft: true,
-  },
-  {
-    slug: "lending-risk-interface",
-    title: "A lending interface explains risk instead of hiding it",
-    client: "Grove",
-    clientLogo: "/case-studies/_placeholder/grove-logo.svg",
-    status: "Concept",
-    year: 2026,
-    summary: "Placeholder case study from the Figma design.",
-    cover: {
-      image: "/case-studies/lending-risk-interface/cover.jpg",
-      width: 1080,
-      height: 1920,
-      alt: "Ski lift over snowy mountains at sunset (placeholder image)",
-      focus: "0% 38%",
-    },
-    order: 2,
-    draft: true,
-  },
-  {
-    slug: "fintech-payment-flow",
-    title: "Fixing a fintech payment flow users kept abandoning",
-    client: "Grove",
-    clientLogo: "/case-studies/_placeholder/grove-logo.svg",
-    status: "Handed Off",
-    year: 2025,
-    summary: "Placeholder case study from the Figma design.",
-    cover: {
-      image: "/case-studies/fintech-payment-flow/cover.jpg",
-      width: 676,
-      height: 1200,
-      alt: "Airplane wing above pink sunset clouds (placeholder image)",
-      focus: "50% 37%",
-    },
-    cardTint: "panel-light",
-    order: 3,
-    draft: true,
-  },
-];
+export type CaseStudy = CaseStudySummary & {
+  /** Raw MDX body, rendered by the case study page. */
+  body: string;
+};
 
-/** Published case studies in display order. Drafts are included only while the site is not live. */
-export function getCaseStudies(): CaseStudySummary[] {
-  return placeholderCaseStudies
-    .filter((study) => !isLive || !study.draft)
-    .sort((a, b) => a.order - b.order);
+const CONTENT_DIR = path.join(process.cwd(), "src/content/case-studies");
+const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+
+class ContentError extends Error {
+  constructor(file: string, message: string) {
+    super(`[case study] ${file}: ${message}`);
+  }
 }
 
-export function getCaseStudy(slug: string): CaseStudySummary | undefined {
+function requireString(data: Record<string, unknown>, key: string, file: string): string {
+  const value = data[key];
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new ContentError(file, `"${key}" is required and must be text.`);
+  }
+  return value.trim();
+}
+
+function optionalString(data: Record<string, unknown>, key: string, file: string) {
+  const value = data[key];
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== "string") throw new ContentError(file, `"${key}" must be text.`);
+  return value.trim() || undefined;
+}
+
+// public/ isn't deployed with the server code on Vercel, so file checks only run while
+// building or in local dev, never when a page is rendered on demand.
+const CHECK_FILES =
+  process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV === "development";
+
+function requirePublicFile(src: string, key: string, file: string) {
+  if (!CHECK_FILES) return;
+  if (!src.startsWith("/")) {
+    throw new ContentError(file, `"${key}" must start with "/" (a path inside public/).`);
+  }
+  if (!fs.existsSync(path.join(process.cwd(), "public", src))) {
+    throw new ContentError(file, `"${key}" points to public${src}, which doesn't exist.`);
+  }
+}
+
+function parseCaseStudy(fileName: string): CaseStudy {
+  const slug = fileName.replace(/\.mdx$/, "");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new ContentError(fileName, "file name must be lowercase words separated by dashes.");
+  }
+
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, fileName), "utf8");
+  const match = FRONTMATTER.exec(raw);
+  if (!match) throw new ContentError(fileName, "missing the --- frontmatter block at the top.");
+
+  let data: Record<string, unknown>;
+  try {
+    data = (parseYaml(match[1]) ?? {}) as Record<string, unknown>;
+  } catch (error) {
+    throw new ContentError(fileName, `frontmatter is not valid YAML. ${(error as Error).message}`);
+  }
+
+  const status = requireString(data, "status", fileName);
+  if (!STATUSES.includes(status as CaseStudyStatus)) {
+    throw new ContentError(fileName, `"status" must be one of: ${STATUSES.join(", ")}.`);
+  }
+
+  const year = data.year;
+  if (typeof year !== "number" || !Number.isInteger(year)) {
+    throw new ContentError(fileName, `"year" must be a number like 2026.`);
+  }
+  const order = data.order;
+  if (typeof order !== "number") throw new ContentError(fileName, `"order" must be a number.`);
+  if (typeof data.draft !== "boolean") {
+    throw new ContentError(fileName, `"draft" must be true or false.`);
+  }
+
+  const outcomes = data.outcomes ?? [];
+  if (!Array.isArray(outcomes) || outcomes.some((o) => typeof o !== "string")) {
+    throw new ContentError(fileName, `"outcomes" must be a list of text items.`);
+  }
+
+  const cardTint = optionalString(data, "cardTint", fileName);
+  if (cardTint && cardTint !== "panel" && cardTint !== "panel-light") {
+    throw new ContentError(fileName, `"cardTint" must be "panel" or "panel-light".`);
+  }
+
+  const coverData = data.cover;
+  if (!coverData || typeof coverData !== "object") {
+    throw new ContentError(fileName, `"cover" is required (image and alt).`);
+  }
+  const c = coverData as Record<string, unknown>;
+  const image = requireString(c, "image", `${fileName} → cover`);
+  requirePublicFile(image, "cover.image", fileName);
+  const video = optionalString(c, "video", `${fileName} → cover`);
+  const videoWebm = optionalString(c, "videoWebm", `${fileName} → cover`);
+  if (video) requirePublicFile(video, "cover.video", fileName);
+  if (videoWebm) requirePublicFile(videoWebm, "cover.videoWebm", fileName);
+
+  const media: MediaInfo | undefined = getMedia(image);
+  if (!media) {
+    throw new ContentError(
+      fileName,
+      `no size recorded for ${image}. Run "npm run media" and commit src/content/media.json.`,
+    );
+  }
+
+  const clientLogo = requireString(data, "clientLogo", fileName);
+  requirePublicFile(clientLogo, "clientLogo", fileName);
+
+  return {
+    slug,
+    title: requireString(data, "title", fileName),
+    client: requireString(data, "client", fileName),
+    clientLogo,
+    status: status as CaseStudyStatus,
+    year,
+    role: requireString(data, "role", fileName),
+    timeline: requireString(data, "timeline", fileName),
+    platform: requireString(data, "platform", fileName),
+    summary: requireString(data, "summary", fileName),
+    outcomes: outcomes as string[],
+    cover: {
+      image,
+      alt: requireString(c, "alt", `${fileName} → cover`),
+      focus: optionalString(c, "focus", `${fileName} → cover`),
+      video,
+      videoWebm,
+      width: media.width,
+      height: media.height,
+      blurDataURL: media.blurDataURL,
+    },
+    cardTint: cardTint as CaseStudySummary["cardTint"],
+    order,
+    draft: data.draft,
+    body: match[2].trim(),
+  };
+}
+
+// Read once per server process. Files starting with "_" (like _TEMPLATE.md) are ignored.
+const allCaseStudies: CaseStudy[] = fs
+  .readdirSync(CONTENT_DIR)
+  .filter((name) => name.endsWith(".mdx") && !name.startsWith("_"))
+  .map(parseCaseStudy)
+  .sort((a, b) => a.order - b.order);
+
+/** Published case studies in display order. Drafts are included only while the site is not live. */
+export function getCaseStudies(): CaseStudy[] {
+  return allCaseStudies.filter((study) => !isLive || !study.draft);
+}
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
   return getCaseStudies().find((study) => study.slug === slug);
 }

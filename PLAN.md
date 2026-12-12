@@ -128,7 +128,7 @@ Widths: 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920. Also a real iPhone and 
 
 ## 5. Content model
 
-Each case study is one file: `content/case-studies/<slug>.mdx`.
+Each case study is one file: `src/content/case-studies/<slug>.mdx` (start from `_TEMPLATE.md`). Image width and height are no longer typed by hand: `npm run media` records them.
 
 ```yaml
 ---
@@ -240,14 +240,14 @@ Vercel also keeps preview links out of search results by default. Turning `SITE_
 
 ## 8. Performance targets
 
-| Metric                                                        | Target (mobile)                                                            |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Lighthouse Performance / Accessibility / Best Practices / SEO | **95+ / 100 / 100 / 100** (the SEO score is checked with `SITE_LIVE=true`) |
-| LCP (largest content paint)                                   | **< 2.0 s**                                                                |
-| CLS (layout shift)                                            | **< 0.05**                                                                 |
-| INP (response to input)                                       | **< 200 ms**                                                               |
-| JavaScript on Home (gzipped)                                  | **< 100 KB**                                                               |
-| First-load page weight on Home, before any video              | **< 1 MB**                                                                 |
+| Metric                                                        | Target (mobile)                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lighthouse Performance / Accessibility / Best Practices / SEO | **95+ / 100 / 100 / 100** (the SEO score is checked with `SITE_LIVE=true`)                                                                                                                                                                               |
+| LCP (largest content paint)                                   | **< 2.0 s**                                                                                                                                                                                                                                              |
+| CLS (layout shift)                                            | **< 0.05**                                                                                                                                                                                                                                               |
+| INP (response to input)                                       | **< 200 ms**                                                                                                                                                                                                                                             |
+| JavaScript on Home (gzipped)                                  | **< 160 KB total**, of which **our own code < 30 KB**. Next.js 16 + React need about 125 KB on every page (measured December 2026), so the original 100 KB target wasn't reachable with this stack. Heavy extras like the Mux player load only on demand |
+| First-load page weight on Home, before any video              | **< 1 MB**                                                                                                                                                                                                                                               |
 
 How we hit them:
 
@@ -293,12 +293,12 @@ Every task follows the Notion core loop: **small task with acceptance criteria â
 
 **Phase 4: Content and media pipeline (1 to 2 days)**
 
-- [ ] MDX with typed, validated frontmatter (the build fails if a field is missing).
-- [ ] `draft` support tied to `SITE_LIVE`.
-- [ ] Image pipeline (AVIF/WebP, sizes, blur-up placeholders).
-- [ ] `LoopVideo` component.
-- [ ] Mux showreel component.
-- [ ] Build the 3 dummy case studies as drafts.
+- [x] Case study files (`src/content/case-studies/*.mdx`) with validated frontmatter: the build stops with a clear message if a field is missing or wrong. Rendering the MDX body waits for the case study page design.
+- [x] `draft` support tied to `SITE_LIVE`.
+- [x] Image pipeline: AVIF/WebP, sizes, blur-up placeholders from `npm run media`.
+- [x] `LoopVideo` component plus `npm run media:loop` encoder (MP4 + WebM, 1280px, no audio).
+- [x] Mux showreel: poster + play button, player loads on click. Set `site.showreelPlaybackId` when the video is uploaded.
+- [x] The 3 dummy case studies as drafts (the first one has a test loop to demo video).
 
 **Phase 5: Motion pass (1 day)**
 
