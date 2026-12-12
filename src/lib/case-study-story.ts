@@ -8,7 +8,7 @@ export type CaseStudyStill = {
 
 export type CaseStudyFigure =
   | { kind: "images"; style: "single" | "responsive" | "states"; images: CaseStudyStill[] }
-  | { kind: "motion"; file: string; label: string; alt: string; square?: boolean };
+  | { kind: "motion"; file: string; alt: string; square?: boolean };
 
 type CaseStudyBlock =
   | CaseStudyFigure

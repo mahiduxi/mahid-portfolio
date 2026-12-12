@@ -1,30 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-
-const MotionContext = createContext<{ paused: boolean; toggle?: () => void }>({ paused: false });
-
-export function MotionControls({ children }: { children: ReactNode }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <MotionContext.Provider value={{ paused, toggle: () => setPaused((value) => !value) }}>
-      {children}
-    </MotionContext.Provider>
-  );
-}
-
-export function MotionToggle() {
-  const { paused, toggle } = useContext(MotionContext);
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="absolute right-2 bottom-2 min-h-11 rounded-full bg-ink px-4 text-ui text-white hover:bg-black motion-reduce:hidden sm:right-4 sm:bottom-4"
-    >
-      {paused ? "Resume motion" : "Pause motion"}
-    </button>
-  );
-}
+import { useEffect, useRef, useState } from "react";
 
 type LoopVideoProps = {
   mp4: string;
@@ -44,16 +20,14 @@ type LoopVideoProps = {
  */
 export function LoopVideo({ mp4, webm, focus, className = "" }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [allowedByDevice, setAllowedByDevice] = useState(false);
-  const { paused } = useContext(MotionContext);
-  const allowed = allowedByDevice && !paused;
+  const [allowed, setAllowed] = useState(false);
 
   // Decide whether motion is allowed (and react if the user changes the setting).
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
       .connection;
-    const update = () => setAllowedByDevice(!reduce.matches && !connection?.saveData);
+    const update = () => setAllowed(!reduce.matches && !connection?.saveData);
     update();
     reduce.addEventListener("change", update);
     return () => reduce.removeEventListener("change", update);
