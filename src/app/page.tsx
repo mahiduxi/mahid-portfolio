@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { LetsChat } from "@/components/LetsChat";
 import { WorkSection } from "@/components/WorkSection";
-import { getCaseStudies } from "@/lib/case-studies";
+import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { homeSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -15,7 +15,7 @@ export default function Home() {
     <main id="main" className="flex-1">
       <JsonLd data={homeSchema()} />
       <Hero />
-      <WorkSection studies={getCaseStudies()} className="pt-section" />
+      <WorkSection studies={getPortfolioCaseStudies()} className="pt-section" />
       <LetsChat />
     </main>
   );

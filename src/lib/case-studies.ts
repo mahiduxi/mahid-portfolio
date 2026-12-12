@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { apioneStory } from "@/content/case-studies/apione.story";
+import { storyMarkdown, type CaseStudyStory } from "@/lib/case-study-story";
 import { getMedia, type MediaInfo } from "@/lib/media";
 import { isLive } from "@/lib/site";
 
@@ -46,10 +48,12 @@ export type CaseStudySummary = {
 };
 
 export type CaseStudy = CaseStudySummary & {
-  /** Raw MDX body, rendered by the case study page. */
+  /** Case study text for the full-site text export. */
   body: string;
+  story?: CaseStudyStory;
 };
 
+const stories: Record<string, CaseStudyStory | undefined> = { apione: apioneStory };
 const CONTENT_DIR = path.join(process.cwd(), "src/content/case-studies");
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
 
@@ -153,6 +157,7 @@ function parseCaseStudy(fileName: string): CaseStudy {
 
   const clientLogo = requireString(data, "clientLogo", fileName);
   requirePublicFile(clientLogo, "clientLogo", fileName);
+  const story = stories[slug];
 
   return {
     slug,
@@ -179,7 +184,8 @@ function parseCaseStudy(fileName: string): CaseStudy {
     cardTint: cardTint as CaseStudySummary["cardTint"],
     order,
     draft: data.draft,
-    body: match[2].trim(),
+    body: story ? storyMarkdown(story) : match[2].trim(),
+    story,
   };
 }
 
@@ -193,6 +199,13 @@ const allCaseStudies: CaseStudy[] = fs
 /** Published case studies in display order. Drafts are included only while the site is not live. */
 export function getCaseStudies(): CaseStudy[] {
   return allCaseStudies.filter((study) => !isLive || !study.draft);
+}
+
+/** Once real work is available, show it in the public portfolio listings. */
+export function getPortfolioCaseStudies(): CaseStudy[] {
+  const studies = getCaseStudies();
+  const published = studies.filter(({ draft }) => !draft);
+  return published.length ? published : studies;
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

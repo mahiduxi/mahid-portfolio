@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type SectionLink = { anchor: string; label: string };
+
+export function CaseStudyNavigation({ links }: { links: SectionLink[] }) {
+  const [active, setActive] = useState<string | undefined>(links[0]?.anchor);
+
+  useEffect(() => {
+    let frame = 0;
+    const headings = links.flatMap(({ anchor }) => {
+      const element = document.getElementById(anchor);
+      return element ? [{ anchor, element }] : [];
+    });
+
+    const update = () => {
+      const visible = headings.findLast(
+        ({ element }) => element.getBoundingClientRect().top <= 176,
+      );
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setActive((atBottom ? headings.at(-1) : (visible ?? headings[0]))?.anchor);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [links]);
+
+  return (
+    <nav
+      aria-label="Case study sections"
+      className="sticky top-20 z-20 -mx-(--gutter) min-w-0 self-start border-b border-line bg-canvas xl:top-32 xl:mx-0 xl:border-0"
+    >
+      <ul className="flex gap-3 overflow-x-auto px-gutter xl:flex-col xl:gap-0 xl:overflow-visible xl:px-0">
+        {links.map(({ anchor, label }) => (
+          <li key={anchor} className="shrink-0">
+            <a
+              href={`#${anchor}`}
+              aria-current={active === anchor ? "location" : undefined}
+              className="flex min-h-11 items-center text-body whitespace-nowrap text-ink/70 hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
