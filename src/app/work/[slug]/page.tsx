@@ -29,7 +29,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   if (study.story) {
     return (
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 scroll-mt-20">
         <JsonLd data={caseStudySchema(study)} />
         <CaseStudyArticle study={study} story={study.story} />
       </main>
