@@ -141,6 +141,12 @@
 @utility py-section {
   padding-block: var(--section-gap);
 }
+@utility pt-section {
+  padding-top: var(--section-gap);
+}
+@utility pb-section {
+  padding-bottom: var(--section-gap);
+}
 
 @layer base {
   html {

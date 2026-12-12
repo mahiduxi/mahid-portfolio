@@ -284,11 +284,12 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 
 **Phase 3: Pages, one section per PR, mobile-first (3 to 4 days)**
 
-- [ ] Home: Hero → Work list → Let's Chat.
-- [ ] Work: list → showreel facade.
-- [ ] About: statement, photo, bio, Experience and Education, FAQ, Resume button.
-- [ ] Case study template: header, meta, TL;DR, MDX sections, `ImageGrid`, sticky section nav (left list on desktop, scrollable bar on mobile), "View next case study".
-- [ ] Resume page and PDF.
+- [x] Home: Hero → Work list → Let's Chat.
+- [x] Work: list → showreel (poster with "coming soon" until the Mux video exists).
+- [x] About: statement, photo, bio, Experience and Education, Resume button. (FAQ moved to Phase 6, since it isn't in Figma.)
+- [ ] **On hold until the design is updated:** case study template: header, meta, TL;DR, MDX sections, `ImageGrid`, sticky section nav (left list on desktop, scrollable bar on mobile), "View next case study".
+- [x] Resume page (HTML, printable to PDF). Content is still the Figma template text and must be replaced.
+- [ ] Downloadable `resume.pdf`, once the real resume content exists.
 
 **Phase 4: Content and media pipeline (1 to 2 days)**
 
@@ -306,6 +307,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 **Phase 6: SEO, AEO and GEO groundwork (1 day)**
 
 - [ ] Metadata, OG images, JSON-LD, sitemap, `robots.txt`, `llms.txt`, all switched by `SITE_LIVE` (7.1 to 7.3).
+- [ ] About page FAQ (with `FAQPage` schema), styled like the About two-column layout.
 
 **Phase 7: Review (1 to 2 days)**
 
