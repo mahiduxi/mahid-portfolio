@@ -119,7 +119,6 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "w1",
-          label: "One box, every model",
           alt: "The APIONE composer switches between AI models and creation modes",
         },
       ],
@@ -142,7 +141,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w3",
-            label: "One line changes",
             alt: "A code comparison highlights the base URL change",
           },
         },
@@ -155,7 +153,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w2",
-            label: "Failover",
             alt: "A request switches to a secondary provider after a timeout",
           },
         },
@@ -166,7 +163,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w4",
-            label: "Claude Code",
             alt: "The Claude Code setup instructions and copy interaction",
             square: true,
           },
@@ -181,7 +177,6 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "w5",
-          label: "Models catalog",
           alt: "Search and filters narrow the APIONE model catalog",
         },
         {
@@ -191,7 +186,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w6",
-            label: "Access tiers",
             alt: "A model detail page compares routing tiers",
             square: true,
           },
@@ -283,7 +277,6 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p1",
-          label: "Ask, then answer",
           alt: "A prompt is sent from the composer and an answer streams into the conversation",
         },
         {
@@ -295,7 +288,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p2",
-            label: "Switch models",
             alt: "A user switches models and continues the same conversation",
           },
         },
@@ -333,7 +325,6 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p3",
-          label: "One prompt, three models",
           alt: "Three media results from the same prompt appear side by side",
         },
         {
@@ -345,7 +336,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p5",
-            label: "API key",
             alt: "The workspace creates a demo API key and updates the list",
           },
         },
@@ -389,7 +379,6 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p6",
-          label: "Usage",
           alt: "The usage screen filters requests and shows spend and the request log",
         },
         {
@@ -399,7 +388,6 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p7",
-            label: "Top up",
             alt: "A billing dialog demonstrates adding credit to the APIONE balance",
           },
         },

@@ -87,10 +87,6 @@ export function CaseStudyMedia({
           blurDataURL={blurDataURL}
         />
         <LoopVideo mp4={`${directory}/${figure.file}.mp4`} />
-        <figcaption className="absolute top-2 left-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1.5 rounded-full bg-black px-2.5 py-1 text-xs text-white sm:top-4 sm:left-4">
-          <Image src={`${directory}/play.svg`} alt="" width={10} height={10} unoptimized />
-          Motion · {figure.label}
-        </figcaption>
       </figure>
     );
   }
