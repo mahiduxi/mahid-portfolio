@@ -25,7 +25,8 @@ export const site = {
   heroLine: "Designing products that work for users and the business behind them.",
   email: "mahid.uxi@gmail.com",
   social: {
-    linkedin: "", // TODO: add profile URL
-    x: "", // TODO: add profile URL
-  },
+    // TODO: replace with the real profile URLs before launch.
+    linkedin: "https://www.linkedin.com/",
+    x: "https://x.com/",
+  } satisfies Record<string, `https://${string}`>,
 } as const;
