@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — extracted from Figma (file 4TGerv9KjPIp81qiAeLpVO, Design page).
+ * Desktop values match Figma at 1440px. Mobile values are the fluid minimums
+ * defined in PLAN.md section 4 (Figma has no mobile frames).
+ * Use these semantic names in components; never hardcode the raw values.
+ */
+@theme {
+  /* ---------- Color ---------- */
+  --color-*: initial;
+  --color-canvas: #fafafa; /* page background */
+  --color-ink: #2a2a2a; /* primary text, dark button */
+  --color-subtext: #8a8f98; /* Figma "Subtext". 3.1:1 on canvas — large text (≥24px) only */
+  --color-accent: #ee3801; /* Contact CTA. White text on it is 4.0:1 — see PLAN.md Phase 7 */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-line: rgb(42 42 42 / 0.1); /* nav bottom border, dividers */
+  --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill */
+  --color-glass: rgb(250 250 250 / 0.5); /* nav background (with backdrop blur) */
+  --color-overlay: rgb(0 0 0 / 0.4); /* case study card dimming */
+  --color-chip: rgb(255 255 255 / 0.05); /* client logo chip on cards */
+
+  /* ---------- Typography ---------- */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid sizes: min @375px → max @1440px */
+  --text-display-xl: clamp(1.875rem, 8.3vw, 7.5rem); /* email: 30 → 120 */
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.054em;
+
+  --text-display: clamp(2.75rem, 2.398rem + 1.502vw, 3.75rem); /* hero name: 44 → 60 */
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-heading-lg: clamp(2.125rem, 1.773rem + 1.502vw, 3.125rem); /* "Let's Chat!": 34 → 50 */
+  --text-heading-lg--line-height: 1;
+  --text-heading-lg--letter-spacing: -0.05em;
+
+  --text-heading: clamp(
+    1.875rem,
+    1.611rem + 1.127vw,
+    2.625rem
+  ); /* card titles, statements: 30 → 42 */
+  --text-heading--line-height: 1.048;
+  --text-heading--letter-spacing: -0.048em;
+
+  --text-heading-md: clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem); /* hero line, "Know me": 28 → 40 */
+  --text-heading-md--line-height: 1.05;
+  --text-heading-md--letter-spacing: -0.05em;
+
+  --text-title: clamp(1.25rem, 1.206rem + 0.188vw, 1.375rem); /* client name on card: 20 → 22 */
+  --text-title--line-height: 1.5;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-label: 1.0625rem; /* 17px — "Experience", logo */
+  --text-label--line-height: 1.412;
+  --text-label--letter-spacing: -0.012em;
+
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.009em;
+
+  --text-ui: 0.9375rem; /* 15px — nav links, CTA */
+  --text-ui--line-height: 1.467;
+  --text-ui--letter-spacing: -0.01em;
+
+  --text-button: 0.90625rem; /* 14.5px — pill buttons */
+  --text-button--line-height: 1.517;
+  --text-button--letter-spacing: -0.01em;
+
+  --text-caption: 0.84375rem; /* 13.5px — card status */
+  --text-caption--line-height: 1.63;
+  --text-caption--letter-spacing: -0.011em;
+
+  /* ---------- Radius ---------- */
+  --radius-media: 10px; /* inner media edge inside cards */
+  --radius-control: 14px; /* copy button */
+  --radius-card: 16px; /* cards, photos */
+
+  /* ---------- Blur ---------- */
+  --blur-card: 12px;
+  --blur-nav: 25px;
+
+  /* ---------- Layout ---------- */
+  --container-content: 1260px; /* max-w-content */
+  --container-reading: 900px; /* max-w-reading — About, case study column */
+  --container-prose: 600px; /* max-w-prose — body text column */
+
+  --breakpoint-2xl: 90rem; /* 1440px */
+}
+
+/* Side padding: 20 → 32 → 48 → 90 (PLAN.md 4.1) */
+:root {
+  --gutter: 1.25rem;
+  --section-gap: clamp(4rem, 3.207rem + 3.38vw, 6.25rem); /* 64 → 100 */
+}
+@media (width >= 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --gutter: 3rem;
+  }
+}
+@media (width >= 90rem) {
+  :root {
+    --gutter: 5.625rem;
+  }
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+/* Page container: 1260px of content plus the responsive gutter on each side (1440px frame in Figma). */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility gap-section {
+  gap: var(--section-gap);
+}
+@utility py-section {
+  padding-block: var(--section-gap);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
