@@ -12,7 +12,7 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line print:hidden">
       <div className="container-page flex flex-col-reverse items-center gap-4 py-6 sm:flex-row sm:justify-between sm:py-4">
         <p className="text-ui text-subtext">Designed and built by Mahid</p>
         <ul className="flex items-center gap-2">

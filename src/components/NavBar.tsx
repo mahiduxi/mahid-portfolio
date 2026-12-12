@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
  */
 export function NavBar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-glass backdrop-blur-nav">
+    <header className="sticky top-0 z-40 border-b border-line bg-glass backdrop-blur-nav print:hidden">
       <div className="container-page grid grid-cols-[1fr_auto] items-center gap-4 py-4.5 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
