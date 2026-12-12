@@ -14,7 +14,7 @@ import { site } from "@/lib/site";
 export function NavBar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-glass backdrop-blur-nav print:hidden">
-      <div className="container-page grid grid-cols-[1fr_auto] items-center gap-4 py-4.5 md:grid-cols-[1fr_auto_1fr]">
+      <div className="container-navigation grid grid-cols-[1fr_auto] items-center gap-4 py-4.5 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className="touch-target justify-self-start py-2.5 pr-1 text-label leading-3.5 font-medium tracking-[-0.03em]"

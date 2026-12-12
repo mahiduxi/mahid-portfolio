@@ -157,6 +157,17 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+@utility container-navigation {
+  width: 100%;
+  max-width: 120rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @variant lg {
+    padding-inline: 3.75rem;
+  }
+}
+
 @utility gap-section {
   gap: var(--section-gap);
 }
