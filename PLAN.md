@@ -302,7 +302,8 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 
 **Phase 5: Motion pass (1 day)**
 
-- [ ] Agent writes `motion.md` → you approve → implement. Respect reduced motion. Animate only `transform` and `opacity`.
+- [x] Agent writes `motion.md` (proposal ready for approval).
+- [ ] You approve → implement. Respect reduced motion. Animate only `transform` and `opacity`.
 
 **Phase 6: SEO, AEO and GEO groundwork (1 day)** ✅
 
