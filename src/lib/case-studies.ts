@@ -201,11 +201,9 @@ export function getCaseStudies(): CaseStudy[] {
   return allCaseStudies.filter((study) => !isLive || !study.draft);
 }
 
-/** Once real work is available, show it in the public portfolio listings. */
+/** APIONE replaces the original first card in the review listings. */
 export function getPortfolioCaseStudies(): CaseStudy[] {
-  const studies = getCaseStudies();
-  const published = studies.filter(({ draft }) => !draft);
-  return published.length ? published : studies;
+  return getCaseStudies().filter(({ slug }) => slug !== "grove-analytics-workspace");
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
