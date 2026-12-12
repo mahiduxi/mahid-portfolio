@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   typedRoutes: true,
   poweredByHeader: false,
+  // Case study files are read at request time for unknown /work/<slug> URLs (Cache Components
+  // renders those on demand), so make sure they are deployed with the server code.
+  outputFileTracingIncludes: {
+    "/work/**": ["./src/content/case-studies/**/*"],
+  },
   images: {
     // AVIF first (smallest), WebP fallback. PLAN.md section 8.
     formats: ["image/avif", "image/webp"],

@@ -24,6 +24,11 @@ export const site = {
   tagline: "Mahid Mia is a product designer specializing in SaaS and data-driven products.",
   heroLine: "Designing products that work for users and the business behind them.",
   email: "mahid.uxi@gmail.com",
+  /**
+   * Mux playback ID of the showreel (Mux dashboard → Assets → your video → Playback ID).
+   * Empty = "Showreel coming soon". Not secret. Can also be set with NEXT_PUBLIC_SHOWREEL_PLAYBACK_ID.
+   */
+  showreelPlaybackId: process.env.NEXT_PUBLIC_SHOWREEL_PLAYBACK_ID ?? "",
   social: {
     // TODO: replace with the real profile URLs before launch.
     linkedin: "https://www.linkedin.com/",

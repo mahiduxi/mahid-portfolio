@@ -11,12 +11,16 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm run build",
-    "lighthouse": "npx --yes @lhci/cli@0.17.0 autorun"
+    "lighthouse": "npx --yes @lhci/cli@0.17.0 autorun",
+    "media": "node scripts/media.mjs",
+    "media:loop": "node scripts/media.mjs loop"
   },
   "dependencies": {
+    "@mux/mux-player-react": "^3.14.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

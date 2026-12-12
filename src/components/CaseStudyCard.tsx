@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
 import { ButtonPill } from "@/components/ButtonPill";
+import { LoopVideo } from "@/components/LoopVideo";
 import type { CaseStudySummary } from "@/lib/case-studies";
 
 type CaseStudyCardProps = {
@@ -17,7 +18,7 @@ type CaseStudyCardProps = {
  * Desktop (≥1024px): 1260×540; media on the left 640px, flat panel on the right.
  * Mobile: media on top (4:3), panel below. The whole card is one link; the
  * "View Case Study" pill is visual only.
- * Phase 4 adds an optional looping video over the poster image.
+ * With cover.video set, a muted loop plays over the poster while the card is on screen.
  */
 export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -29,15 +30,26 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       className={`group relative isolate flex flex-col overflow-hidden rounded-card ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
-        <Image
-          src={study.cover.image}
-          alt={study.cover.alt}
-          fill
-          priority={priority}
-          sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          style={{ objectPosition: study.cover.focus ?? "50% 50%" }}
-        />
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+          <Image
+            src={study.cover.image}
+            alt={study.cover.alt}
+            fill
+            priority={priority}
+            placeholder={study.cover.blurDataURL ? "blur" : "empty"}
+            blurDataURL={study.cover.blurDataURL}
+            sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: study.cover.focus ?? "50% 50%" }}
+          />
+          {study.cover.video && (
+            <LoopVideo
+              mp4={study.cover.video}
+              webm={study.cover.videoWebm}
+              focus={study.cover.focus}
+            />
+          )}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 lg:py-10 lg:pr-12 lg:pl-15">

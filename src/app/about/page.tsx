@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { requireMedia } from "@/lib/media";
 import { ButtonPill } from "@/components/ButtonPill";
 import {
   aboutBio,
@@ -31,6 +32,8 @@ export default function AboutPage() {
         <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:aspect-[9/5] lg:mt-12.5">
           <Image
             src="/images/mahid-portrait.jpg"
+            placeholder="blur"
+            blurDataURL={requireMedia("/images/mahid-portrait.jpg").blurDataURL}
             alt="Mahid Mia smiling and giving a thumbs up beside a movie poster"
             fill
             priority
