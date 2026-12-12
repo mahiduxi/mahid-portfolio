@@ -48,7 +48,7 @@ export function CaseStudyNavigation({ links }: { links: SectionLink[] }) {
             <a
               href={`#${anchor}`}
               aria-current={active === anchor ? "location" : undefined}
-              className="flex min-h-11 items-center text-ui leading-6 font-normal whitespace-nowrap text-ink/70 hover:text-ink aria-[current=location]:text-black xl:min-h-0 xl:pointer-coarse:min-h-11"
+              className="flex min-h-11 items-center text-ui leading-6 font-normal tracking-[-0.145px] whitespace-nowrap text-subtext hover:text-ink aria-[current=location]:text-ink xl:min-h-0 xl:pointer-coarse:min-h-11"
             >
               {label}
             </a>
