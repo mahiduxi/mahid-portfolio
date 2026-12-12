@@ -20,134 +20,135 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
   ];
 
   return (
-    <div
-      data-case-study
-      className="container-page grid gap-y-7 pb-section xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 xl:pt-17 2xl:gap-x-18.75"
-    >
+    <div data-case-study className="grid gap-y-7 pb-section xl:pt-17">
       <CaseStudyNavigation links={storyNavigation(story)} />
-      <article className="mx-auto w-full max-w-reading min-w-0">
-        <header className="flex flex-col items-center gap-7 sm:gap-10">
-          <div className="flex max-w-prose flex-col gap-2.5 text-center">
-            <p className="text-body text-ink/70">
-              {study.client} – {study.status} • {study.year}
-            </p>
-            <h1 className="text-heading-md font-medium text-balance">{study.title}</h1>
-          </div>
-          <figure className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-card bg-ink-soft">
-            <Image
-              src={study.cover.image}
-              alt={study.cover.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 900px, 94vw"
-              className="object-cover"
-              placeholder={study.cover.blurDataURL ? "blur" : "empty"}
-              blurDataURL={study.cover.blurDataURL}
-            />
-            {study.cover.video && (
-              <LoopVideo
-                mp4={study.cover.video}
-                webm={study.cover.videoWebm}
-                focus={study.cover.focus}
-              />
-            )}
-          </figure>
-        </header>
-
-        <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:justify-between">
-          {details.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-ink/70">{label}</dt>
-              <dd className="mt-1 font-medium">{value}</dd>
+      <div className="container-page xl:col-start-1 xl:row-start-1 xl:grid xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 2xl:gap-x-18.75">
+        <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
+          <header className="flex flex-col items-center gap-7 sm:gap-10">
+            <div className="flex max-w-prose flex-col gap-2.5 text-center">
+              <p className="text-body text-ink/70">
+                {study.client} – {study.status} • {study.year}
+              </p>
+              <h1 className="text-heading-md font-medium text-balance">{study.title}</h1>
             </div>
-          ))}
-        </dl>
+            <figure className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-card bg-ink-soft">
+              <Image
+                src={study.cover.image}
+                alt={study.cover.alt}
+                fill
+                preload
+                sizes="(min-width: 1024px) 900px, 94vw"
+                className="object-cover"
+                placeholder={study.cover.blurDataURL ? "blur" : "empty"}
+                blurDataURL={study.cover.blurDataURL}
+              />
+              {study.cover.video && (
+                <LoopVideo
+                  mp4={study.cover.video}
+                  webm={study.cover.videoWebm}
+                  focus={study.cover.focus}
+                />
+              )}
+            </figure>
+          </header>
 
-        <div className="mt-(--section-gap) flex flex-col gap-16 lg:gap-30">
-          {story.sections.map(({ anchor, label, title, paragraphs, blocks }) => (
-            <section
-              key={anchor}
-              id={anchor}
-              aria-labelledby={`${anchor}-heading`}
-              className={`${anchorStyle} flex flex-col gap-7 sm:gap-10`}
-            >
-              <div className="flex max-w-180 flex-col gap-3">
-                <p className="text-body text-ink/70">{label}</p>
-                <h2
-                  id={`${anchor}-heading`}
-                  className="text-3xl leading-tight font-medium tracking-tight text-pretty"
-                >
-                  {title}
-                </h2>
-                {paragraphs.map((paragraph) => (
-                  <p className="max-w-170 text-body" key={paragraph}>
-                    {paragraph}
-                  </p>
-                ))}
+          <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:justify-between">
+            {details.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-ink/70">{label}</dt>
+                <dd className="mt-1 font-medium">{value}</dd>
               </div>
-              {blocks.map((block, index) => {
-                const key = `${anchor}-${index}`;
-                if (block.kind === "points") {
-                  return (
-                    <ul key={key} className="grid gap-4 text-body sm:grid-cols-3 sm:gap-6">
-                      {block.points.map(({ title, body }) => (
-                        <li key={title} className="border-t border-line pt-4">
-                          <strong className="font-semibold">{title}</strong>
-                          <p className="mt-1 text-ink/70">{body}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  );
-                }
-                if (block.kind === "text" || block.kind === "split") {
-                  const text = (
-                    <div className="max-w-170 space-y-2">
-                      <h3 className="text-xl leading-7 font-medium tracking-tight">
-                        {block.title}
-                      </h3>
-                      <p className="text-body">{block.body}</p>
-                    </div>
-                  );
-                  if (block.kind === "text") {
+            ))}
+          </dl>
+
+          <div className="mt-(--section-gap) flex flex-col gap-16 lg:gap-30">
+            {story.sections.map(({ anchor, label, title, paragraphs, blocks }) => (
+              <section
+                key={anchor}
+                id={anchor}
+                aria-labelledby={`${anchor}-heading`}
+                className={`${anchorStyle} flex flex-col gap-7 sm:gap-10`}
+              >
+                <div className="flex max-w-180 flex-col gap-3">
+                  <p className="text-body text-ink/70">{label}</p>
+                  <h2
+                    id={`${anchor}-heading`}
+                    className="text-3xl leading-tight font-medium tracking-tight text-pretty"
+                  >
+                    {title}
+                  </h2>
+                  {paragraphs.map((paragraph) => (
+                    <p className="max-w-170 text-body" key={paragraph}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+                {blocks.map((block, index) => {
+                  const key = `${anchor}-${index}`;
+                  if (block.kind === "points") {
                     return (
-                      <div key={key} id={block.anchor} className={`${anchorStyle} sm:pt-4`}>
+                      <ul key={key} className="grid gap-4 text-body sm:grid-cols-3 sm:gap-6">
+                        {block.points.map(({ title, body }) => (
+                          <li key={title} className="border-t border-line pt-4">
+                            <strong className="font-semibold">{title}</strong>
+                            <p className="mt-1 text-ink/70">{body}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  if (block.kind === "text" || block.kind === "split") {
+                    const text = (
+                      <div className="max-w-170 space-y-2">
+                        <h3 className="text-xl leading-7 font-medium tracking-tight">
+                          {block.title}
+                        </h3>
+                        <p className="text-body">{block.body}</p>
+                      </div>
+                    );
+                    if (block.kind === "text") {
+                      return (
+                        <div key={key} id={block.anchor} className={`${anchorStyle} sm:pt-4`}>
+                          {text}
+                        </div>
+                      );
+                    }
+                    return (
+                      <div
+                        key={key}
+                        id={block.anchor}
+                        className={`${anchorStyle} grid gap-4 sm:grid-cols-[440fr_420fr] sm:items-center sm:gap-10`}
+                      >
+                        <CaseStudyMedia
+                          directory={story.mediaDirectory}
+                          figure={block.figure}
+                          split
+                        />
                         {text}
                       </div>
                     );
                   }
                   return (
-                    <div
-                      key={key}
-                      id={block.anchor}
-                      className={`${anchorStyle} grid gap-4 sm:grid-cols-[440fr_420fr] sm:items-center sm:gap-10`}
-                    >
-                      <CaseStudyMedia
-                        directory={story.mediaDirectory}
-                        figure={block.figure}
-                        split
-                      />
-                      {text}
-                    </div>
+                    <CaseStudyMedia key={key} directory={story.mediaDirectory} figure={block} />
                   );
-                }
-                return <CaseStudyMedia key={key} directory={story.mediaDirectory} figure={block} />;
-              })}
-            </section>
-          ))}
-        </div>
+                })}
+              </section>
+            ))}
+          </div>
 
-        <div className="mt-(--section-gap) text-center">
-          <ButtonPill
-            href={next ? (`/work/${next.slug}` as Route) : "/work"}
-            variant="accent"
-            className="min-h-16 w-full max-w-112.5 sm:min-h-30"
-          >
-            <span className="text-2xl sm:text-3xl">
-              {next ? "View next case study" : "View all work"}
-            </span>
-          </ButtonPill>
-        </div>
-      </article>
+          <div className="mt-(--section-gap) text-center">
+            <ButtonPill
+              href={next ? (`/work/${next.slug}` as Route) : "/work"}
+              variant="accent"
+              className="min-h-16 w-full max-w-112.5 sm:min-h-30"
+            >
+              <span className="text-2xl sm:text-3xl">
+                {next ? "View next case study" : "View all work"}
+              </span>
+            </ButtonPill>
+          </div>
+        </article>
+      </div>
     </div>
   );
 }
