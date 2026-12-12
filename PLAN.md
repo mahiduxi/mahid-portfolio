@@ -4,20 +4,20 @@ Sources reviewed: the Figma file (Design page: Homepage, Work, Case Study, About
 
 The work happens in **two milestones**:
 
-- **Milestone A: Build complete (not public).** About 10 to 12 working days. All code goes on GitHub, and the site runs on a private Vercel address with dummy case studies. Search engines are told to stay away.
-- **Milestone B: Go live.** About 1 day, whenever the real case studies and the domain are ready. One switch turns on indexing, the sitemap and AI crawler access.
+- **Milestone A: Public review.** Make the GitHub repository public and deploy `main` to a temporary `vercel.app` address. Anyone with the link can review the portfolio, including the dummy case studies. Keep search indexing disabled during review.
+- **Milestone B: Portfolio launch.** Publish the real case studies and resume, connect the custom domain, then enable indexing, the sitemap and AI crawler access.
 
 ---
 
 ## 0. Decisions made
 
-| #   | Decision                                                                       | What it means for the build                                                                                                                                                                                                                        |
-| --- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **The AI designs the mobile version**                                          | The agent builds each section mobile-first, following the responsive spec in section 4. You review on your phone through each PR's preview link. Optionally, the approved mobile screens are pushed back into Figma later so Figma stays complete. |
-| 2   | **Code goes on GitHub now; go live only when the real case studies are ready** | Dummy case studies stay in the repo marked `draft` and appear only on previews. A `SITE_LIVE` switch (section 7.1) keeps the site hidden from Google and AI tools until launch day.                                                                |
-| 3   | **The domain gets bought later**                                               | The site address lives in a single environment variable (`NEXT_PUBLIC_SITE_URL`), so adding the domain later changes no code. Tip: buy it soon anyway, so nobody else takes it.                                                                    |
-| 4   | **Hosting: decided below**                                                     | **Vercel** hosts the site and the small cover loops. **Mux** hosts the showreel. **Vercel Domains** is where to buy the domain. Reasons are in section 2.                                                                                          |
-| 5   | **Allow AI crawlers, with the best setup**                                     | Full setup in section 7.3: let AI search and AI training bots read the site after launch, add `llms.txt`, and make sure no firewall blocks them by default.                                                                                        |
+| #   | Decision                                        | What it means for the build                                                                                                                                                                                                                        |
+| --- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **The AI designs the mobile version**           | The agent builds each section mobile-first, following the responsive spec in section 4. You review on your phone through each PR's preview link. Optionally, the approved mobile screens are pushed back into Figma later so Figma stays complete. |
+| 2   | **Public repository and temporary website now** | Deploy `main` to Vercel with `SITE_LIVE=false` so the dummy case studies are visible for review and search indexing stays off. Enable indexing after the real content and custom domain are ready (section 7.1).                                   |
+| 3   | **The domain gets bought later**                | The site address lives in a single environment variable (`NEXT_PUBLIC_SITE_URL`), so adding the domain later changes no code. Tip: buy it soon anyway, so nobody else takes it.                                                                    |
+| 4   | **Hosting: decided below**                      | **Vercel** hosts the site and the small cover loops. **Mux** hosts the showreel. **Vercel Domains** is where to buy the domain. Reasons are in section 2.                                                                                          |
+| 5   | **Allow AI crawlers, with the best setup**      | Full setup in section 7.3: let AI search and AI training bots read the site after launch, add `llms.txt`, and make sure no firewall blocks them by default.                                                                                        |
 
 ---
 
@@ -52,7 +52,7 @@ There's no contact form, no login and no database. **The site can be fully stati
 | **Showreel**     | **Mux**, played with `@mux/mux-player-react`                                   | The showreel is long and large. Mux streams it at the right quality for each connection (adaptive streaming), makes the poster image automatically, and has an official React player that drops straight into Next.js. A YouTube or Vimeo embed would add their branding and a heavy script. It's pay-as-you-go and one showreel costs little, but check Mux's current pricing when you sign up. **Fallback if you want zero cost:** an unlisted YouTube video behind a click-to-play facade. |
 | **Domain**       | **Buy it from Vercel Domains**                                                 | The domain connects to the site and gets HTTPS automatically, with no DNS setup. Cloudflare Registrar has slightly cheaper renewals but needs manual DNS, and Cloudflare blocks AI crawlers by default (see section 7.3).                                                                                                                                                                                                                                                                     |
 | Analytics        | Vercel Web Analytics and Speed Insights                                        | No cookies, so no consent banner. Track case study clicks, email copies, resume downloads and video plays                                                                                                                                                                                                                                                                                                                                                                                     |
-| Repo             | **Private GitHub repo** until launch, with protected `main`                    | You can make it public after launch if you want to show the code                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Repo             | **Public GitHub repo**, with `main` as the production branch                   | Merge changes through pull requests. Base new feature branches on `main` once the existing phase branches are merged.                                                                                                                                                                                                                                                                                                                                                                         |
 
 ---
 
@@ -149,11 +149,11 @@ cover:
   video: "/case-studies/grove/cover.mp4" # optional; the card shows the image if missing
   videoWebm: "/case-studies/grove/cover.webm"
 order: 1
-draft: true # true = shown only on previews, never on the live site
+draft: true # visible during review, hidden when SITE_LIVE=true
 ---
 ```
 
-- **Now:** the 3 dummy case studies from Figma are built as `draft: true`, so the whole design can be checked on previews.
+- **Now:** the three dummy case studies are marked `draft: true` for review on the temporary site and Vercel previews. Build the case study page after Mahid shares the redesign. The Figma Draft section remains out of scope.
 - **Before launch:** add each real case study as a new MDX file and media folder with `draft: false`, then delete the dummies. No code changes.
 
 ---
@@ -184,16 +184,16 @@ draft: true # true = shown only on previews, never on the live site
 
 **SEO** gets you ranked on Google. **AEO** (answer engine optimization) gets you quoted directly in answers. **GEO** (generative engine optimization) gets you named by ChatGPT, Claude, Perplexity and Google AI Overviews. All three rely on the same base: **crawlable text, clear entities, structured data and consistent identity across the web.**
 
-### 7.1 Hidden until launch (the `SITE_LIVE` switch)
+### 7.1 Public review and search indexing (the `SITE_LIVE` switch)
 
-|                            | `SITE_LIVE=false` (now, through Milestone A) | `SITE_LIVE=true` (launch day)               |
-| -------------------------- | -------------------------------------------- | ------------------------------------------- |
-| `robots.txt`               | `Disallow: /` for every bot                  | Allows search engines and AI crawlers (7.3) |
-| Page meta                  | `noindex, nofollow` on every page            | Normal indexing                             |
-| `sitemap.xml` / `llms.txt` | Not published                                | Published                                   |
-| Draft case studies         | Visible (for review)                         | Hidden                                      |
+|                            | `SITE_LIVE=false` (public review) | `SITE_LIVE=true` (custom-domain launch)     |
+| -------------------------- | --------------------------------- | ------------------------------------------- |
+| `robots.txt`               | `Disallow: /` for every bot       | Allows search engines and AI crawlers (7.3) |
+| Page meta                  | `noindex, nofollow` on every page | Normal indexing                             |
+| `sitemap.xml` / `llms.txt` | Not published                     | Published                                   |
+| Draft case studies         | Visible (for review)              | Hidden                                      |
 
-Vercel also keeps preview links out of search results by default. Turning `SITE_LIVE` on is a single change in the Vercel dashboard plus a redeploy.
+For public review, use the production deployment’s temporary `vercel.app` URL with `SITE_LIVE=false`. Leave `NEXT_PUBLIC_SITE_URL` unset so the site uses Vercel’s production URL. For the custom-domain launch, set `NEXT_PUBLIC_SITE_URL` and `SITE_LIVE=true` in Vercel’s Production environment, then redeploy. Replace the template resume before enabling indexing.
 
 ### 7.2 Technical base (built in code)
 
@@ -264,11 +264,12 @@ How we hit them:
 
 Every task follows the Notion core loop: **small task with acceptance criteria → agent proposes a plan → you approve → agent builds on its own branch → agent runs lint, type check and build → you review the diff and the Vercel preview (desktop and phone) → merge.**
 
-### Milestone A: Build complete (about 10 to 12 days)
+### Milestone A: Public review
 
-**Phase 1: Foundation (1 day)** ✅ done locally, waiting on GitHub and Vercel
+**Phase 1: Foundation (1 day)**
 
-- [ ] Private GitHub repo, protected `main`, Vercel project with preview deploys, `SITE_LIVE=false`.
+- [x] Make the GitHub repository public and merge the existing phase branches into `main` through pull requests.
+- [ ] Verify the temporary Vercel production URL loads without signing in and serves `noindex` with `SITE_LIVE=false`.
 - [ ] Next.js, TypeScript, Tailwind v4, ESLint, Prettier.
 - [ ] `CLAUDE.md` and `AGENTS.md` (section 10).
 - [ ] Tokens extracted from Figma, plus the fluid type and spacing scale from section 4.1. **You review the token file.**
@@ -328,7 +329,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 - [ ] Validate structured data (Rich Results Test) and OG previews.
 - [ ] Checks for common AI-agent mistakes: hardcoded colors, unoptimized images, libraries nobody asked for, heavy animation code.
 
-### Milestone B: Go live (about 1 day, when real case studies are ready)
+### Milestone B: Launch on the custom domain
 
 - [ ] Each real case study: write the MDX (TL;DR first), export images, cover loop and poster, and open one PR per case study for review on its preview.
 - [ ] Delete the dummy case studies.
