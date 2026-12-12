@@ -23,6 +23,7 @@ type CaseStudyCardProps = {
 export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const panel = study.cardTint === "panel-light" ? "bg-panel-light" : "bg-panel";
+  const isApione = study.slug === "apione";
 
   return (
     <Link
@@ -60,13 +61,15 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
               <Image
                 src={study.clientLogo}
                 alt=""
-                width={17}
+                width={isApione ? 12 : 17}
                 height={17}
-                className="h-auto max-h-6 w-auto max-w-5"
+                className={isApione ? "h-4.25 w-auto" : "h-auto max-h-6 w-auto max-w-5"}
                 unoptimized
               />
             </span>
-            <span className="text-title font-bold text-ink">{study.client}</span>
+            <span className={`${isApione ? "text-label" : "text-title"} font-bold text-ink`}>
+              {isApione ? "Apione" : study.client}
+            </span>
           </div>
 
           <div className="flex flex-col items-start gap-7.5">
