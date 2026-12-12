@@ -2,19 +2,23 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { requireMedia } from "@/lib/media";
 import { ButtonPill } from "@/components/ButtonPill";
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema, pageMetadata, profilePageSchema } from "@/lib/seo";
 import {
   aboutBio,
+  aboutFaq,
   aboutStatement,
   education,
   experience,
   type TimelineEntry,
 } from "@/content/about";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: aboutStatement,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  type: "profile",
+});
 
 /**
  * About (Figma "About me", 190:246). 900px column: centered statement, photo,
@@ -24,6 +28,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main" className="container-page flex-1 pt-10 pb-section sm:pt-14 lg:pt-17.5 lg:pb-35">
+      <JsonLd data={profilePageSchema()} />
+      <JsonLd data={faqSchema(aboutFaq)} />
       <div className="mx-auto max-w-reading">
         <h1 className="mx-auto max-w-[900px] text-center text-heading font-medium text-balance">
           {aboutStatement}
@@ -67,6 +73,23 @@ export default function AboutPage() {
               Resume
             </ButtonPill>
           </div>
+        </section>
+
+        <section
+          aria-labelledby="faq"
+          className="mt-section grid gap-6 border-t border-line pt-12 md:grid-cols-[1fr_2fr] md:gap-0 md:pt-12.5"
+        >
+          <h2 id="faq" className="text-heading-md font-medium">
+            FAQ
+          </h2>
+          <dl className="flex flex-col gap-8 md:pt-1">
+            {aboutFaq.map(({ question, answer }) => (
+              <div key={question} className="flex flex-col gap-2">
+                <dt className="text-label font-semibold">{question}</dt>
+                <dd className="text-body text-ink">{answer}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </main>

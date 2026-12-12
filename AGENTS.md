@@ -55,6 +55,12 @@ public/case-studies/<slug>/ images, posters, cover loops
 3. Always run `npm run media` afterwards and commit `src/content/media.json`; the build fails if an image is missing from it.
 4. Every `next/image` with a local file should use `requireMedia(src)` for its blur placeholder.
 
+## SEO (PLAN.md section 7)
+
+- Every page exports `metadata` (or `generateMetadata`) built with `pageMetadata()` from `src/lib/seo.ts`, and renders the matching JSON-LD with `<JsonLd>`.
+- Never state facts that aren't in `src/content/` or `src/lib/site.ts` (FAQ, structured data, llms.txt): answer engines quote them.
+- Indexing, sitemap and llms files follow `isLive`; don't bypass it.
+
 ## Commands
 
 - `npm run dev` — local server at http://localhost:3000

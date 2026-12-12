@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { Showreel } from "@/components/Showreel";
 import { WorkSection } from "@/components/WorkSection";
 import { getCaseStudies } from "@/lib/case-studies";
+import { pageMetadata, workListSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
-    "Selected product design case studies by Mahid Mia: SaaS, analytics and fintech products.",
-  alternates: { canonical: "/work" },
-};
+    "Selected product design case studies by Mahid Mia, a product designer specializing in SaaS and data-driven products.",
+  path: "/work",
+});
 
 /** Work (Figma "Work", 190:404): case studies → showreel. */
 export default function WorkPage() {
+  const studies = getCaseStudies();
   return (
     <main
       id="main"
       className="flex flex-1 flex-col gap-section pt-10 pb-section sm:pt-14 lg:gap-35 lg:pt-20 lg:pb-35"
     >
+      <JsonLd data={workListSchema(studies)} />
       <WorkSection
-        studies={getCaseStudies()}
+        studies={studies}
         headingAs="h1"
         aside="Enjoy a showreel below! ✨"
         priorityFirst

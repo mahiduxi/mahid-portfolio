@@ -198,3 +198,13 @@ export function getCaseStudies(): CaseStudy[] {
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return getCaseStudies().find((study) => study.slug === slug);
 }
+
+/**
+ * Params for generateStaticParams. Cache Components requires at least one entry, so when
+ * nothing is published yet (all drafts on the live site) a placeholder slug is returned;
+ * its page and share image simply 404.
+ */
+export function caseStudyParams(): { slug: string }[] {
+  const params = getCaseStudies().map(({ slug }) => ({ slug }));
+  return params.length > 0 ? params : [{ slug: "coming-soon" }];
+}

@@ -26,10 +26,8 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_US",
-    url: "/",
   },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
   // Hidden from search engines and AI tools until launch (PLAN.md 7.1).
   robots: isLive ? { index: true, follow: true } : { index: false, follow: false },
 };

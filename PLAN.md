@@ -304,10 +304,17 @@ Every task follows the Notion core loop: **small task with acceptance criteria �
 
 - [ ] Agent writes `motion.md` → you approve → implement. Respect reduced motion. Animate only `transform` and `opacity`.
 
-**Phase 6: SEO, AEO and GEO groundwork (1 day)**
+**Phase 6: SEO, AEO and GEO groundwork (1 day)** ✅
 
-- [ ] Metadata, OG images, JSON-LD, sitemap, `robots.txt`, `llms.txt`, all switched by `SITE_LIVE` (7.1 to 7.3).
-- [ ] About page FAQ (with `FAQPage` schema), styled like the About two-column layout.
+- [x] Per-page title, description, canonical URL, Open Graph and X card (`pageMetadata` in `src/lib/seo.ts`).
+- [x] Share images generated from code: a site-wide one, plus one per case study styled like its card.
+- [x] Structured data: Person + WebSite (Home), CollectionPage (Work), ProfilePage + FAQPage (About), CreativeWork + BreadcrumbList (case studies).
+- [x] About page FAQ, written only from facts already on the site.
+- [x] `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, all switched by `SITE_LIVE` (empty / 404 until launch).
+- [x] Favicon and Apple icon ("M." monogram placeholder).
+- [x] Launch guards: the build stops if the resume is still template text, and it builds fine with zero published case studies.
+- [ ] Add real LinkedIn and X URLs (they then appear in `sameAs` and `llms.txt` automatically).
+- [ ] Optional facts for the FAQ and Person data: location or time zone, availability for work.
 
 **Phase 7: Review (1 to 2 days)**
 

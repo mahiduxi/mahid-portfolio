@@ -9,13 +9,14 @@ import {
   resumeSkills,
   resumeTools,
 } from "@/content/resume";
+import { pageMetadata } from "@/lib/seo";
 import { isLive, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Resume",
-  description: `Resume of ${site.name}, ${site.jobTitle}.`,
-  alternates: { canonical: "/resume" },
-};
+  description: `Resume of ${site.name}, ${site.jobTitle}: experience, skills, tools and education.`,
+  path: "/resume",
+});
 
 /**
  * Resume (Figma "Resume" page, 189:2), adapted from the A4 layout to the site:
@@ -23,6 +24,13 @@ export const metadata: Metadata = {
  * Prints cleanly (nav and footer are hidden in print).
  */
 export default function ResumePage() {
+  // Safety net: the template resume must never go live (it lists experience that isn't Mahid's).
+  if (isLive && resumePlaceholder) {
+    throw new Error(
+      "[resume] src/content/resume.ts still has the Figma template text. Replace it with the real resume and set resumePlaceholder = false before launching.",
+    );
+  }
+
   const contacts = [
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
     { label: "LinkedIn", value: "LinkedIn profile", href: site.social.linkedin },
