@@ -12,6 +12,8 @@ const anchorStyle = "scroll-mt-36 xl:scroll-mt-28";
 export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: CaseStudyStory }) {
   const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
   const next = studies[studies.findIndex(({ slug }) => slug === study.slug) + 1];
+  const [titleStart, titleEnd] =
+    study.slug === "apione" ? study.title.split(/ (?=AI model$)/) : [study.title];
   const details = [
     ["Role", study.role],
     ["Collaborators", story.collaborators],
@@ -29,7 +31,16 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
-              <h1 className="text-heading-md font-medium text-balance">{study.title}</h1>
+              <h1 className="text-heading-md font-medium text-balance">
+                {titleStart}
+                {titleEnd && (
+                  <>
+                    {" "}
+                    <br className="hidden min-[390px]:inline" />
+                    {titleEnd}
+                  </>
+                )}
+              </h1>
             </div>
             <figure className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-card bg-ink-soft">
               <Image
