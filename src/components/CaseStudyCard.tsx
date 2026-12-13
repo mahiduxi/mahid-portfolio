@@ -69,7 +69,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
                 unoptimized
               />
             </span>
-            <span className={`${isApione ? "text-label" : "text-title"} font-bold text-ink`}>
+            <span className="text-title font-semibold text-ink">
               {isApione ? "Apione" : study.client}
             </span>
           </div>
