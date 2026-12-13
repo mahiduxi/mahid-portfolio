@@ -53,7 +53,7 @@ export default function AboutPage() {
           aria-labelledby="know-me"
           className="mt-12 grid gap-6 md:mt-12.5 md:grid-cols-[1fr_2fr] md:gap-0"
         >
-          <h2 id="know-me" className="reveal text-heading-md font-medium">
+          <h2 id="know-me" className="text-heading-md font-medium">
             Know me
           </h2>
 
@@ -79,7 +79,7 @@ export default function AboutPage() {
           aria-labelledby="faq"
           className="mt-section grid gap-6 border-t border-line pt-12 md:grid-cols-[1fr_2fr] md:gap-0 md:pt-12.5"
         >
-          <h2 id="faq" className="reveal text-heading-md font-medium">
+          <h2 id="faq" className="text-heading-md font-medium">
             FAQ
           </h2>
           <dl className="flex flex-col gap-8 md:pt-1">

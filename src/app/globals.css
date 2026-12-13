@@ -85,23 +85,17 @@
   --blur-nav: 25px;
 
   /* ---------- Motion (motion.md M1) ---------- */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entering, press release, reveals */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* mobile menu and press release */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* moving on screen */
   --ease-soft: ease; /* color changes on hover */
 
-  --animate-rise: rise var(--duration-reveal) var(--ease-out) both;
-  --animate-settle: settle 900ms var(--ease-out) both;
+  --animate-rise: rise 300ms var(--ease-out) both;
   --animate-fade-in: fade-in 200ms var(--ease-out) both;
 
   @keyframes rise {
     from {
       opacity: 0;
       translate: 0 var(--rise, 12px);
-    }
-  }
-  @keyframes settle {
-    from {
-      scale: 1.03;
     }
   }
   @keyframes fade-in {
@@ -125,7 +119,6 @@
   --duration-hover: 150ms;
   --duration-ui: 250ms;
   --duration-exit: 150ms;
-  --duration-reveal: 600ms;
   --duration-image: 600ms;
 
   --gutter: 1.25rem;
@@ -182,35 +175,6 @@
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
-  }
-}
-/*
- * Scroll reveal (motion.md M4): fades and rises as the element enters the screen.
- * Scroll-driven CSS, no JavaScript. Browsers without support (and reduced motion) just show it.
- * Set --rise to change the distance (default 16px).
- */
-@utility reveal {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: rise linear both;
-      animation-duration: auto;
-      animation-timing-function: var(--ease-out);
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-      --rise: 16px;
-    }
-  }
-}
-@utility reveal-lg {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: rise linear both;
-      animation-duration: auto;
-      animation-timing-function: var(--ease-out);
-      animation-timeline: view();
-      animation-range: entry 0% entry 50%;
-      --rise: 24px;
-    }
   }
 }
 /* Pressable elements: shared transition (press 160ms, colors 150ms). */

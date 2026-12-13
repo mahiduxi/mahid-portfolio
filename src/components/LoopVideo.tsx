@@ -17,7 +17,7 @@ type LoopVideoProps = {
  * - Downloads nothing until the card scrolls near the screen (preload="none").
  * - Plays only while visible; pauses when it scrolls away.
  * - Never plays with "reduce motion" or Data Saver on: the poster stays.
- * - Fades in only once frames are actually playing, so there's no flash.
+ * - Keeps the poster visible until the video starts playing.
  */
 export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -71,7 +71,7 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
       tabIndex={-1}
       onPlaying={({ currentTarget }) => currentTarget.setAttribute("data-playing", "")}
       onPause={({ currentTarget }) => currentTarget.removeAttribute("data-playing")}
-      className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 transition-opacity duration-400 data-playing:opacity-100 ${className}`}
+      className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 data-playing:opacity-100 ${className}`}
       style={{ objectPosition: focus ?? "50% 50%" }}
     >
       {webm && <source src={webm} type="video/webm" />}
