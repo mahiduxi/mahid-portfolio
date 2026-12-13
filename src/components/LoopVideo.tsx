@@ -7,6 +7,7 @@ type LoopVideoProps = {
   webm?: string;
   /** CSS object-position, same as the poster image underneath. */
   focus?: string;
+  fit?: "cover" | "contain";
   className?: string;
 };
 
@@ -18,7 +19,7 @@ type LoopVideoProps = {
  * - Never plays with "reduce motion" or Data Saver on: the poster stays.
  * - Fades in only once frames are actually playing, so there's no flash.
  */
-export function LoopVideo({ mp4, webm, focus, className = "" }: LoopVideoProps) {
+export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [allowed, setAllowed] = useState(false);
 
@@ -70,7 +71,7 @@ export function LoopVideo({ mp4, webm, focus, className = "" }: LoopVideoProps) 
       tabIndex={-1}
       onPlaying={({ currentTarget }) => currentTarget.setAttribute("data-playing", "")}
       onPause={({ currentTarget }) => currentTarget.removeAttribute("data-playing")}
-      className={`absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-400 data-playing:opacity-100 ${className}`}
+      className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 transition-opacity duration-400 data-playing:opacity-100 ${className}`}
       style={{ objectPosition: focus ?? "50% 50%" }}
     >
       {webm && <source src={webm} type="video/webm" />}
