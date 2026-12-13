@@ -43,6 +43,7 @@ export type CaseStudySummary = {
   summary: string;
   outcomes: string[];
   cover: CaseStudyCover;
+  cardCover?: CaseStudyCover;
   cardTint?: "panel" | "panel-light";
   order: number;
   draft: boolean;
@@ -98,6 +99,44 @@ function requirePublicFile(src: string, key: string, file: string) {
   }
 }
 
+/** A card can provide its own framing while the case study uses the original cover. */
+function parseCover(
+  coverData: unknown,
+  key: "cover" | "cardCover",
+  fileName: string,
+): CaseStudyCover {
+  if (!coverData || typeof coverData !== "object") {
+    throw new ContentError(fileName, `"${key}" is required (image and alt).`);
+  }
+  const cover = coverData as Record<string, unknown>;
+  const context = `${fileName} → ${key}`;
+  const image = requireString(cover, "image", context);
+  requirePublicFile(image, `${key}.image`, fileName);
+  const video = optionalString(cover, "video", context);
+  const videoWebm = optionalString(cover, "videoWebm", context);
+  if (video) requirePublicFile(video, `${key}.video`, fileName);
+  if (videoWebm) requirePublicFile(videoWebm, `${key}.videoWebm`, fileName);
+
+  const media: MediaInfo | undefined = getMedia(image);
+  if (!media) {
+    throw new ContentError(
+      fileName,
+      `no size recorded for ${image}. Run "npm run media" and commit src/content/media.json.`,
+    );
+  }
+
+  return {
+    image,
+    alt: requireString(cover, "alt", context),
+    focus: optionalString(cover, "focus", context),
+    video,
+    videoWebm,
+    width: media.width,
+    height: media.height,
+    blurDataURL: media.blurDataURL,
+  };
+}
+
 function parseCaseStudy(fileName: string): CaseStudy {
   const slug = fileName.replace(/\.mdx$/, "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -140,26 +179,6 @@ function parseCaseStudy(fileName: string): CaseStudy {
     throw new ContentError(fileName, `"cardTint" must be "panel" or "panel-light".`);
   }
 
-  const coverData = data.cover;
-  if (!coverData || typeof coverData !== "object") {
-    throw new ContentError(fileName, `"cover" is required (image and alt).`);
-  }
-  const c = coverData as Record<string, unknown>;
-  const image = requireString(c, "image", `${fileName} → cover`);
-  requirePublicFile(image, "cover.image", fileName);
-  const video = optionalString(c, "video", `${fileName} → cover`);
-  const videoWebm = optionalString(c, "videoWebm", `${fileName} → cover`);
-  if (video) requirePublicFile(video, "cover.video", fileName);
-  if (videoWebm) requirePublicFile(videoWebm, "cover.videoWebm", fileName);
-
-  const media: MediaInfo | undefined = getMedia(image);
-  if (!media) {
-    throw new ContentError(
-      fileName,
-      `no size recorded for ${image}. Run "npm run media" and commit src/content/media.json.`,
-    );
-  }
-
   const clientLogo = requireString(data, "clientLogo", fileName);
   requirePublicFile(clientLogo, "clientLogo", fileName);
   const story = stories[slug];
@@ -176,16 +195,9 @@ function parseCaseStudy(fileName: string): CaseStudy {
     platform: requireString(data, "platform", fileName),
     summary: requireString(data, "summary", fileName),
     outcomes: outcomes as string[],
-    cover: {
-      image,
-      alt: requireString(c, "alt", `${fileName} → cover`),
-      focus: optionalString(c, "focus", `${fileName} → cover`),
-      video,
-      videoWebm,
-      width: media.width,
-      height: media.height,
-      blurDataURL: media.blurDataURL,
-    },
+    cover: parseCover(data.cover, "cover", fileName),
+    cardCover:
+      data.cardCover == null ? undefined : parseCover(data.cardCover, "cardCover", fileName),
     cardTint: cardTint as CaseStudySummary["cardTint"],
     order,
     draft: data.draft,
