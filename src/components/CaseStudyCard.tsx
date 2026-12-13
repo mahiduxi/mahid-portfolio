@@ -16,8 +16,8 @@ type CaseStudyCardProps = {
 /**
  * Case study card (Figma "The work" → 1/2/3, 462:2234).
  * Desktop (≥1024px): 1260×540; media on the left 640px, flat panel on the right.
- * Mobile: media on top (4:3), panel below. The whole card is one link; the
- * "View Case Study" pill is visual only.
+ * Mobile: media on top, panel below. NiceCloud uses the cover’s native aspect ratio.
+ * The whole card is one link; the "View Case Study" pill is visual only.
  * With cover.video set, a muted loop plays over the poster while the card is on screen.
  */
 export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
@@ -29,10 +29,17 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
+      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:grid-cols-[640fr_620fr] ${isNiceCloud ? "" : "lg:aspect-[7/3]"}`}
     >
       <div
-        className={`relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full ${isNiceCloud ? "bg-[#dfcbd3]" : "bg-canvas"}`}
+        className={
+          isNiceCloud
+            ? "relative w-full self-start overflow-hidden"
+            : "relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full"
+        }
+        style={
+          isNiceCloud ? { aspectRatio: `${study.cover.width} / ${study.cover.height}` } : undefined
+        }
       >
         <div
           className={`absolute inset-0 ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
@@ -59,7 +66,9 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 lg:py-10 lg:pr-12 lg:pl-15">
+      <div
+        className={`flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 ${isNiceCloud ? "lg:px-8 lg:py-4 xl:py-6 xl:pr-12 xl:pl-15" : "lg:py-10 lg:pr-12 lg:pl-15"}`}
+      >
         <div className="flex flex-col gap-5.5">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-soft">
