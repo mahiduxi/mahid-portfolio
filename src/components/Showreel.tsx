@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ShowreelPlayer } from "@/components/ShowreelPlayer";
 import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
@@ -9,10 +8,9 @@ const POSTER_ALT = "Hand holding a phone showing a chat app interface (showreel 
 /**
  * "Here's your showreel!" (Figma 190:467): heading + 3:2 video.
  * With site.showreelPlaybackId set: poster + play button, Mux player loads on click.
- * Without it: poster with a "Showreel coming soon" label.
+ * Without it: the centered “Dropping soon!” placeholder.
  */
 export function Showreel() {
-  const { blurDataURL } = requireMedia(POSTER);
   const playbackId = site.showreelPlaybackId;
 
   return (
@@ -21,29 +19,18 @@ export function Showreel() {
         Here’s your showreel!
       </h2>
 
-      <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-card bg-canvas sm:mt-7.5">
+      <div className="relative mt-6 grid aspect-[3/2] place-items-center overflow-hidden rounded-card bg-showreel-placeholder sm:mt-7.5">
         {playbackId ? (
           <ShowreelPlayer
             playbackId={playbackId}
             poster={POSTER}
             posterAlt={POSTER_ALT}
-            blurDataURL={blurDataURL}
+            blurDataURL={requireMedia(POSTER).blurDataURL}
           />
         ) : (
-          <>
-            <Image
-              src={POSTER}
-              alt={POSTER_ALT}
-              fill
-              placeholder="blur"
-              blurDataURL={blurDataURL}
-              sizes="(min-width: 1440px) 1260px, 100vw"
-              className="object-cover"
-            />
-            <p className="absolute bottom-4 left-4 rounded-full bg-glass px-4 py-2 text-button text-ink backdrop-blur-nav sm:bottom-6 sm:left-6">
-              Showreel coming soon
-            </p>
-          </>
+          <p className="text-[1.875rem]/[1.3] font-normal tracking-[-0.05em] text-ink">
+            Dropping soon!
+          </p>
         )}
       </div>
     </section>
