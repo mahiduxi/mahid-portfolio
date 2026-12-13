@@ -29,7 +29,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:grid-cols-[640fr_620fr] ${isNiceCloud ? "" : "lg:aspect-[7/3]"}`}
+      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid ${isNiceCloud ? "lg:grid-cols-[minmax(0,640fr)_minmax(32rem,620fr)]" : "lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]"}`}
     >
       <div
         className={
@@ -67,7 +67,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       </div>
 
       <div
-        className={`flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 ${isNiceCloud ? "lg:px-8 lg:py-4 xl:py-6 xl:pr-12 xl:pl-15" : "lg:py-10 lg:pr-12 lg:pl-15"}`}
+        className={`flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 ${isNiceCloud ? "lg:py-4 lg:pr-6 lg:pl-8 xl:py-6 xl:pl-15" : "lg:py-10 lg:pr-12 lg:pl-15"}`}
       >
         <div className="flex flex-col gap-5.5">
           <div className="flex items-center gap-2.5">
@@ -88,7 +88,9 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
           </div>
 
           <div className="flex flex-col items-start gap-7.5">
-            <Heading className="max-w-[485px] text-heading font-medium text-balance text-ink">
+            <Heading
+              className={`text-heading font-medium text-balance text-ink ${isNiceCloud ? "w-full" : "max-w-[485px]"}`}
+            >
               {study.title}
             </Heading>
             <ButtonPill
