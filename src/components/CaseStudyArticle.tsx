@@ -11,6 +11,7 @@ const anchorStyle = "scroll-mt-36 xl:scroll-mt-28";
 
 export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: CaseStudyStory }) {
   const wideLayout = story.layout === "wide";
+  const isNiceCloud = study.slug === "nicecloud";
   const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
   const next = studies[studies.findIndex(({ slug }) => slug === study.slug) + 1];
   const [titleStart, titleEnd] =
@@ -52,7 +53,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 fill
                 preload
                 sizes="(min-width: 1024px) 900px, 94vw"
-                className="object-cover"
+                className={isNiceCloud ? "object-contain" : "object-cover"}
                 placeholder={study.cover.blurDataURL ? "blur" : "empty"}
                 blurDataURL={study.cover.blurDataURL}
               />
@@ -61,6 +62,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   mp4={study.cover.video}
                   webm={study.cover.videoWebm}
                   focus={study.cover.focus}
+                  fit={isNiceCloud ? "contain" : "cover"}
                 />
               )}
             </figure>

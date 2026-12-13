@@ -24,14 +24,19 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const panel = study.cardTint === "panel-light" ? "bg-panel-light" : "bg-panel";
   const isApione = study.slug === "apione";
+  const isNiceCloud = study.slug === "nicecloud";
 
   return (
     <Link
       href={`/work/${study.slug}` as Route}
       className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
-        <div className="absolute inset-0 transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]">
+      <div
+        className={`relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full ${isNiceCloud ? "bg-[#dfcbd3]" : "bg-canvas"}`}
+      >
+        <div
+          className={`absolute inset-0 ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
+        >
           <Image
             src={study.cover.image}
             alt={study.cover.alt}
@@ -40,7 +45,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
             placeholder={study.cover.blurDataURL ? "blur" : "empty"}
             blurDataURL={study.cover.blurDataURL}
             sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
-            className="object-cover"
+            className={isNiceCloud ? "object-contain" : "object-cover"}
             style={{ objectPosition: study.cover.focus ?? "50% 50%" }}
           />
           {study.cover.video && (
@@ -48,6 +53,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
               mp4={study.cover.video}
               webm={study.cover.videoWebm}
               focus={study.cover.focus}
+              fit={isNiceCloud ? "contain" : "cover"}
             />
           )}
         </div>
