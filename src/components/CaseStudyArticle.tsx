@@ -85,7 +85,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               >
                 <div
                   className={
-                    wideLayout ? "flex max-w-220 flex-col" : "flex max-w-180 flex-col gap-3"
+                    wideLayout ? "flex max-w-220 flex-col" : "flex max-w-220 flex-col gap-3"
                   }
                 >
                   <p className="text-body text-ink/70">{label}</p>
@@ -102,10 +102,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   {paragraphs.length > 0 && (
                     <div className={wideLayout ? "mt-5 flex flex-col gap-4" : "contents"}>
                       {paragraphs.map((paragraph) => (
-                        <p
-                          className={wideLayout ? "text-body" : "max-w-170 text-body"}
-                          key={paragraph}
-                        >
+                        <p className="text-body" key={paragraph}>
                           {paragraph}
                         </p>
                       ))}
@@ -128,7 +125,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   }
                   if (block.kind === "text" || block.kind === "split") {
                     const text = (
-                      <div className={wideLayout ? "max-w-220 space-y-3" : "max-w-170 space-y-2"}>
+                      <div className={`max-w-220 ${wideLayout ? "space-y-3" : "space-y-2"}`}>
                         <h3 className="text-xl leading-7 font-medium tracking-tight">
                           {block.title}
                         </h3>
