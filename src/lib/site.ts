@@ -24,6 +24,10 @@ export const site = {
   tagline: "Mahid Mia is a product designer specializing in SaaS and data-driven products.",
   heroLine: "Designing products that work for users and the business behind them.",
   email: "mahid.uxi@gmail.com",
+  portrait: {
+    src: "/images/mahid-portrait-studio.webp",
+    alt: "Mahid Mia wearing a navy shirt and giving a thumbs-up",
+  },
   /**
    * Mux playback ID of the showreel (Mux dashboard → Assets → your video → Playback ID).
    * Empty = "Showreel coming soon". Not secret. Can also be set with NEXT_PUBLIC_SHOWREEL_PLAYBACK_ID.

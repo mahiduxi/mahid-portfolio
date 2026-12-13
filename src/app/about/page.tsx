@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { requireMedia } from "@/lib/media";
+import { site } from "@/lib/site";
 import { ButtonPill } from "@/components/ButtonPill";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema, pageMetadata, profilePageSchema } from "@/lib/seo";
@@ -37,15 +38,15 @@ export default function AboutPage() {
 
         <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:aspect-[9/5] lg:mt-12.5">
           <Image
-            src="/images/mahid-portrait.jpg"
+            src={site.portrait.src}
             placeholder="blur"
-            blurDataURL={requireMedia("/images/mahid-portrait.jpg").blurDataURL}
-            alt="Mahid Mia smiling and giving a thumbs up beside a movie poster"
+            blurDataURL={requireMedia(site.portrait.src).blurDataURL}
+            alt={site.portrait.alt}
             fill
             priority
             sizes="(min-width: 1080px) 900px, 100vw"
             className="object-cover"
-            style={{ objectPosition: "50% 53%" }}
+            style={{ objectPosition: "50% 51.47%" }}
           />
         </div>
 

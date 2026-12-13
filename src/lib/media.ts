@@ -9,7 +9,7 @@ export type MediaInfo = { width: number; height: number; blurDataURL?: string };
 
 const entries = manifest as Record<string, MediaInfo>;
 
-/** Look up a file in public/ by its URL path, e.g. "/images/mahid-portrait.jpg". */
+/** Look up a file in public/ by its URL path, e.g. "/images/mahid-portrait-studio.webp". */
 export function getMedia(src: string): MediaInfo | undefined {
   return entries[src];
 }
