@@ -45,7 +45,14 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               </h1>
             </div>
             <figure
-              className={`relative isolate w-full overflow-hidden rounded-card bg-ink-soft ${story.layout === "wide" ? "aspect-[900/506]" : "aspect-[3/2]"}`}
+              className="relative isolate w-full overflow-hidden rounded-card bg-ink-soft"
+              style={{
+                aspectRatio: isNiceCloud
+                  ? `${study.cover.width} / ${study.cover.height}`
+                  : wideLayout
+                    ? "900 / 506"
+                    : "3 / 2",
+              }}
             >
               <Image
                 src={study.cover.image}
