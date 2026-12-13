@@ -90,7 +90,7 @@ export function personSchema() {
     jobTitle: site.jobTitle,
     description: site.tagline,
     url: siteUrl,
-    image: absoluteUrl("/images/mahid-portrait.jpg"),
+    image: absoluteUrl(site.portrait.src),
     email: `mailto:${site.email}`,
     knowsAbout: [
       "Product design",

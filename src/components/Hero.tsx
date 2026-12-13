@@ -20,17 +20,17 @@ export function Hero() {
       <div className="flex flex-col gap-8 lg:-ml-1.25 lg:gap-9">
         <p className="max-w-[581px] text-heading-md text-ink">{site.heroLine}</p>
 
-        {/* Photo crop matches Figma: image 122% of the frame width, anchored right. */}
+        {/* Match the Figma crop of the 705px-wide portrait within the 581px frame. */}
         <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-canvas lg:ml-1.25 lg:aspect-[581/400]">
-          <div className="absolute top-1/2 right-0 aspect-[3/4] w-[122.2%] -translate-y-[calc(50%+11.5px)]">
+          <div className="absolute top-[48.5%] left-[49.14%] aspect-[357/320] w-[121.34%] -translate-1/2">
             <Image
-              src="/images/mahid-portrait.jpg"
+              src={site.portrait.src}
               placeholder="blur"
-              blurDataURL={requireMedia("/images/mahid-portrait.jpg").blurDataURL}
-              alt="Mahid Mia smiling and giving a thumbs up beside a movie poster"
+              blurDataURL={requireMedia(site.portrait.src).blurDataURL}
+              alt={site.portrait.alt}
               fill
               priority
-              sizes="(min-width: 1440px) 710px, (min-width: 1024px) 50vw, 122vw"
+              sizes="(min-width: 1440px) 705px, (min-width: 1024px) 56vw, 121vw"
               className="object-cover"
             />
           </div>
