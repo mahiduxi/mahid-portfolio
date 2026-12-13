@@ -16,7 +16,7 @@ type CaseStudyCardProps = {
 /**
  * Case study card (Figma "The work" → 1/2/3, 462:2234).
  * Desktop (≥1024px): 1260×540; media on the left 640px, flat panel on the right.
- * Mobile: media on top, panel below. NiceCloud uses the cover’s native aspect ratio.
+ * Mobile: 4:3 media on top, text panel below.
  * The whole card is one link; the "View Case Study" pill is visual only.
  * With cover.video set, a muted loop plays over the poster while the card is on screen.
  */
@@ -25,43 +25,30 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   const panel = study.cardTint === "panel-light" ? "bg-panel-light" : "bg-panel";
   const isApione = study.slug === "apione";
   const isNiceCloud = study.slug === "nicecloud";
+  const cover = study.cardCover ?? study.cover;
 
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid ${isNiceCloud ? "lg:grid-cols-[minmax(0,640fr)_minmax(32rem,620fr)]" : "lg:aspect-[7/3] lg:grid-cols-[640fr_620fr]"}`}
+      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:aspect-[7/3] ${isNiceCloud ? "lg:grid-cols-[minmax(0,640fr)_minmax(32rem,620fr)]" : "lg:grid-cols-[640fr_620fr]"}`}
     >
-      <div
-        className={
-          isNiceCloud
-            ? "relative w-full self-start overflow-hidden"
-            : "relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full"
-        }
-        style={
-          isNiceCloud ? { aspectRatio: `${study.cover.width} / ${study.cover.height}` } : undefined
-        }
-      >
+      <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
         <div
           className={`absolute inset-0 ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
         >
           <Image
-            src={study.cover.image}
-            alt={study.cover.alt}
+            src={cover.image}
+            alt={cover.alt}
             fill
             priority={priority}
-            placeholder={study.cover.blurDataURL ? "blur" : "empty"}
-            blurDataURL={study.cover.blurDataURL}
+            placeholder={cover.blurDataURL ? "blur" : "empty"}
+            blurDataURL={cover.blurDataURL}
             sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
-            className={isNiceCloud ? "object-contain" : "object-cover"}
-            style={{ objectPosition: study.cover.focus ?? "50% 50%" }}
+            className="object-cover"
+            style={{ objectPosition: cover.focus ?? "50% 50%" }}
           />
-          {study.cover.video && (
-            <LoopVideo
-              mp4={study.cover.video}
-              webm={study.cover.videoWebm}
-              focus={study.cover.focus}
-              fit={isNiceCloud ? "contain" : "cover"}
-            />
+          {cover.video && (
+            <LoopVideo mp4={cover.video} webm={cover.videoWebm} focus={cover.focus} />
           )}
         </div>
       </div>

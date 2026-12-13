@@ -34,9 +34,9 @@ export function WorkSection({
       </div>
 
       {studies.length > 0 ? (
-        <ul className="mt-6 flex flex-col gap-5 sm:mt-7.5 sm:gap-7.5">
+        <ul className="mt-6 grid auto-rows-fr gap-5 sm:mt-7.5 sm:gap-7.5">
           {studies.map((study, index) => (
-            <li key={study.slug}>
+            <li key={study.slug} className="grid">
               <CaseStudyCard
                 study={study}
                 headingLevel={cardHeadingLevel}
