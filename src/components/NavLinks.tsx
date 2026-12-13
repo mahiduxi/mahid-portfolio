@@ -41,7 +41,6 @@ export function NavLinkList({
               layout === "sheet"
                 ? ({
                     "--rise": "8px",
-                    animationDuration: "300ms",
                     animationDelay: `${60 + index * 40}ms`,
                   } as CSSProperties)
                 : undefined

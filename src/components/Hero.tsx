@@ -13,18 +13,16 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="container-page grid gap-6 pt-10 sm:pt-14 lg:grid-cols-[679fr_581fr] lg:gap-0 lg:pt-20"
     >
-      <h1 id="hero-heading" className="animate-rise text-display font-semibold">
+      <h1 id="hero-heading" className="text-display font-semibold">
         <span className="block">Hello!</span> I’m <span className="lg:block">Mahid.</span>
       </h1>
 
       <div className="flex flex-col gap-8 lg:-ml-1.25 lg:gap-9">
-        <p className="max-w-[581px] animate-rise text-heading-md text-ink [animation-delay:80ms]">
-          {site.heroLine}
-        </p>
+        <p className="max-w-[581px] text-heading-md text-ink">{site.heroLine}</p>
 
         {/* Photo crop matches Figma: image 122% of the frame width, anchored right. */}
         <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-canvas lg:ml-1.25 lg:aspect-[581/400]">
-          <div className="absolute top-1/2 right-0 aspect-[3/4] w-[122.2%] -translate-y-[calc(50%+11.5px)] motion-safe:animate-settle">
+          <div className="absolute top-1/2 right-0 aspect-[3/4] w-[122.2%] -translate-y-[calc(50%+11.5px)]">
             <Image
               src="/images/mahid-portrait.jpg"
               placeholder="blur"
