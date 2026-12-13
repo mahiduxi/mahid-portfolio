@@ -21,8 +21,8 @@
   --color-line: rgb(42 42 42 / 0.1); /* nav bottom border, dividers */
   --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill, client logo chip */
   --color-glass: rgb(250 250 250 / 0.5); /* nav background (with backdrop blur) */
-  --color-panel: #edebe6; /* case study card text panel (default) */
-  --color-panel-light: #f2f0ea; /* lighter card panel variant (card 3 in Figma) */
+  --color-panel: #ededed; /* case study card text panel */
+  --color-panel-light: var(--color-panel);
 
   /* ---------- Typography ---------- */
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
