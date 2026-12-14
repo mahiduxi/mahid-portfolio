@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import {
+  isResumeAvailable,
   resumeEducation,
   resumeExperience,
   resumeIntro,
@@ -10,7 +12,7 @@ import {
   resumeTools,
 } from "@/content/resume";
 import { pageMetadata } from "@/lib/seo";
-import { isLive, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Resume",
@@ -24,12 +26,7 @@ export const metadata: Metadata = pageMetadata({
  * Prints cleanly (nav and footer are hidden in print).
  */
 export default function ResumePage() {
-  // Safety net: the template resume must never go live (it lists experience that isn't Mahid's).
-  if (isLive && resumePlaceholder) {
-    throw new Error(
-      "[resume] src/content/resume.ts still has the Figma template text. Replace it with the real resume and set resumePlaceholder = false before launching.",
-    );
-  }
+  if (!isResumeAvailable) notFound();
 
   const contacts = [
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
@@ -39,7 +36,7 @@ export default function ResumePage() {
   return (
     <main id="main" className="container-page flex-1 pt-10 pb-section sm:pt-14 lg:pt-20 print:py-0">
       <div className="mx-auto max-w-reading">
-        {resumePlaceholder && !isLive && (
+        {resumePlaceholder && (
           <p className="mb-8 rounded-control bg-ink-soft px-4 py-3 text-button text-ink print:hidden">
             Placeholder: this resume text comes from the Figma template and still needs your real
             experience.

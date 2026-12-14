@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { CSSProperties } from "react";
-import { navItems } from "@/lib/nav";
+import type { NavItem } from "@/lib/nav";
 
 /** True when `pathname` is the item's page or one of its children (/work/grove → Work). */
 export function isActivePath(pathname: string | null, href: string) {
@@ -12,6 +12,7 @@ export function isActivePath(pathname: string | null, href: string) {
 }
 
 type NavLinksProps = {
+  items: NavItem[];
   /** "bar" = desktop row in the nav; "sheet" = large links in the mobile menu. */
   layout: "bar" | "sheet";
   onNavigate?: () => void;
@@ -25,13 +26,14 @@ export function NavLinks(props: NavLinksProps) {
 
 /** Hook-free list, also used as the Suspense fallback (no active state). */
 export function NavLinkList({
+  items,
   layout,
   onNavigate,
   pathname,
 }: NavLinksProps & { pathname: string | null }) {
   return (
     <ul className={layout === "bar" ? "flex items-center gap-7" : "flex flex-col gap-2"}>
-      {navItems.map(({ label, href }, index) => {
+      {items.map(({ label, href }, index) => {
         const active = isActivePath(pathname, href);
         return (
           <li

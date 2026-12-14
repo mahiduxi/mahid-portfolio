@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NavLinks } from "@/components/NavLinks";
 import { ButtonPill } from "@/components/ButtonPill";
-import { contactHref } from "@/lib/nav";
+import { contactHref, type NavItem } from "@/lib/nav";
 import { site } from "@/lib/site";
 
 /**
@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
  * Uses the native <dialog> element: it traps focus, closes on Escape and
  * makes the rest of the page inert. Page scroll is locked while open.
  */
-export function MobileMenu() {
+export function MobileMenu({ items }: { items: NavItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -95,7 +95,7 @@ export function MobileMenu() {
           </div>
 
           <nav aria-label="Main" className="flex-1 pt-10">
-            <NavLinks layout="sheet" onNavigate={close} />
+            <NavLinks items={items} layout="sheet" onNavigate={close} />
           </nav>
 
           <div className="flex flex-col items-start gap-4 border-t border-line py-8">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { isResumeAvailable } from "@/content/resume";
 import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 import { ButtonPill } from "@/components/ButtonPill";
@@ -23,7 +24,7 @@ export const metadata: Metadata = pageMetadata({
 
 /**
  * About (Figma "About me", 190:246). 900px column: centered statement, photo,
- * then "Know me" label on the left (300px) with bio, timeline and Resume on the right (600px).
+ * then "Know me" label on the left (300px) with bio and timeline on the right (600px).
  * Mobile: single column, labels above content.
  */
 export default function AboutPage() {
@@ -70,9 +71,11 @@ export default function AboutPage() {
               <Timeline title="Education" entries={education} />
             </div>
 
-            <ButtonPill href="/resume" variant="dark" className="mt-12 w-40 sm:mt-13.5">
-              Resume
-            </ButtonPill>
+            {isResumeAvailable && (
+              <ButtonPill href="/resume" variant="dark" className="mt-12 w-40 sm:mt-13.5">
+                Resume
+              </ButtonPill>
+            )}
           </div>
         </section>
 

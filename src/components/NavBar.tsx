@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { ButtonPill } from "@/components/ButtonPill";
 import { MobileMenu } from "@/components/MobileMenu";
 import { NavLinkList, NavLinks } from "@/components/NavLinks";
-import { contactHref } from "@/lib/nav";
+import { isResumeAvailable } from "@/content/resume";
+import { contactHref, navItems } from "@/lib/nav";
 import { site } from "@/lib/site";
 
 /**
@@ -12,6 +13,8 @@ import { site } from "@/lib/site";
  * Mobile: logo · Contact pill + menu button (opens MobileMenu).
  */
 export function NavBar() {
+  const items = isResumeAvailable ? navItems : navItems.filter(({ href }) => href !== "/resume");
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-glass backdrop-blur-nav print:hidden">
       <div className="container-navigation grid grid-cols-[1fr_auto] items-center gap-4 py-4.5 md:grid-cols-[1fr_auto_1fr]">
@@ -25,8 +28,8 @@ export function NavBar() {
         <nav aria-label="Main" className="hidden md:block">
           {/* Fallback keeps the links visible (without the active state) if the pathname
               isn't known at prerender time. */}
-          <Suspense fallback={<NavLinksFallback />}>
-            <NavLinks layout="bar" />
+          <Suspense fallback={<NavLinkList items={items} layout="bar" pathname={null} />}>
+            <NavLinks items={items} layout="bar" />
           </Suspense>
         </nav>
 
@@ -35,14 +38,10 @@ export function NavBar() {
             Contact
           </ButtonPill>
           <Suspense fallback={null}>
-            <MobileMenu />
+            <MobileMenu items={items} />
           </Suspense>
         </div>
       </div>
     </header>
   );
-}
-
-function NavLinksFallback() {
-  return <NavLinkList layout="bar" pathname={null} />;
 }
