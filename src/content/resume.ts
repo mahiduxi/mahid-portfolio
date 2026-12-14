@@ -1,11 +1,14 @@
+import { isLive } from "@/lib/site";
+
 /**
  * Resume content (Figma "Resume" page, 189:2).
  *
  * ⚠️ PLACEHOLDER: this text comes from the Figma resume template and does not match the
- * About page (different companies, education and years). Replace every entry with your
- * real resume before launch. The phone number is intentionally left off the website.
+ * About page (different companies, education and years). The route is only shown for
+ * review until you replace every entry and clear the placeholder flag.
  */
 export const resumePlaceholder = true;
+export const isResumeAvailable = !isLive || !resumePlaceholder;
 
 export const resumeIntro =
   "Product designer with 6+ years shaping B2B SaaS and fintech products from research to release. I turn complex workflows into clear, measurable interfaces and build systems that help teams ship faster.";
