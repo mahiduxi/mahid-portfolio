@@ -21,9 +21,9 @@
   --color-line: rgb(42 42 42 / 0.1); /* nav bottom border, dividers */
   --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill, client logo chip */
   --color-glass: rgb(250 250 250 / 0.5); /* nav background (with backdrop blur) */
-  --color-panel: #ededed; /* case study card text panel */
+  --color-panel: #f0f0f0; /* case study card text panel */
   --color-panel-light: var(--color-panel);
-  --color-showreel-placeholder: #edeef0;
+  --color-showreel-placeholder: var(--color-panel);
 
   /* ---------- Typography ---------- */
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
