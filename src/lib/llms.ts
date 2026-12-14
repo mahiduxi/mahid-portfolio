@@ -1,4 +1,4 @@
-import { aboutBio, aboutFaq, education, experience } from "@/content/about";
+import { aboutBio, education, experience } from "@/content/about";
 import { resumePlaceholder } from "@/content/resume";
 import { getCaseStudies } from "@/lib/case-studies";
 import { absoluteUrl } from "@/lib/seo";
@@ -44,7 +44,7 @@ export function llmsTxt() {
     "",
     "## Pages",
     "",
-    `- [About](${absoluteUrl("/about")}): background, experience, education and FAQ`,
+    `- [About](${absoluteUrl("/about")}): background, experience and education`,
     `- [Work](${absoluteUrl("/work")}): all case studies`,
     ...(resumePlaceholder ? [] : [`- [Resume](${absoluteUrl("/resume")})`]),
     `- [Full text for AI tools](${absoluteUrl("/llms-full.txt")})`,
@@ -68,9 +68,6 @@ export function llmsFullTxt() {
     "",
     ...education.map((e) => `- ${e.title}: ${e.place} (${e.years})`),
     "",
-    "## FAQ",
-    "",
-    ...aboutFaq.flatMap(({ question, answer }) => [`### ${question}`, "", answer, ""]),
     "## Case studies",
     "",
     ...studies.flatMap((s) => [
