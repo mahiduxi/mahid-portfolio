@@ -122,22 +122,17 @@
   --duration-exit: 150ms;
   --duration-image: 600ms;
 
-  --gutter: 1.25rem;
+  --gutter: clamp(1.25rem, calc(1.25rem + (100vw - 23.4375rem) * 0.0305), 2rem);
   --section-gap: clamp(4rem, 3.207rem + 3.38vw, 6.25rem); /* 64 → 100 */
 }
 @media (width >= 48rem) {
   :root {
-    --gutter: 2rem;
+    --gutter: clamp(2rem, calc(2rem + (100vw - 48rem) * 0.0625), 3rem);
   }
 }
 @media (width >= 64rem) {
   :root {
-    --gutter: 3rem;
-  }
-}
-@media (width >= 90rem) {
-  :root {
-    --gutter: 5.625rem;
+    --gutter: clamp(3rem, calc(3rem + (100vw - 64rem) * 0.101), 5.625rem);
   }
 }
 

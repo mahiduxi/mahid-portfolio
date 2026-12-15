@@ -24,12 +24,12 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
   ];
 
   return (
-    <div data-case-study className="grid gap-y-7 pb-section xl:pt-17">
+    <div data-case-study className="grid grid-cols-1 gap-y-7 pb-section xl:pt-17">
       <CaseStudyNavigation links={storyNavigation(story)} size={story.outlineSize} />
       <div className="container-page xl:col-start-1 xl:row-start-1 xl:grid xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 2xl:gap-x-18.75">
         <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
           <header className="flex flex-col items-center gap-7 sm:gap-10">
-            <div className="flex max-w-prose flex-col gap-2.5 text-center">
+            <div className="flex w-full max-w-prose min-w-0 flex-col gap-2.5 text-center">
               <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
@@ -38,7 +38,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 {titleEnd && (
                   <>
                     {" "}
-                    <br className="hidden min-[390px]:inline" />
+                    <br className="hidden md:inline" />
                     {titleEnd}
                   </>
                 )}
@@ -75,7 +75,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
             </figure>
           </header>
 
-          <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:justify-between">
+          <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:flex-wrap sm:justify-between">
             {details.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-ink/70">{label}</dt>
@@ -152,7 +152,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                       <div
                         key={key}
                         id={block.anchor}
-                        className={`${anchorStyle} grid gap-4 sm:grid-cols-[440fr_420fr] sm:items-center sm:gap-10`}
+                        className={`${anchorStyle} grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,440fr)_minmax(0,420fr)] md:items-center md:gap-10`}
                       >
                         <CaseStudyMedia
                           directory={story.mediaDirectory}
@@ -177,7 +177,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               variant="accent"
               className="min-h-16 w-full max-w-112.5 sm:min-h-30"
             >
-              <span className="text-2xl sm:text-3xl">
+              <span className="text-2xl whitespace-normal sm:text-3xl">
                 {next ? "View next case study" : "View all work"}
               </span>
             </ButtonPill>

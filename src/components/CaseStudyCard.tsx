@@ -15,8 +15,8 @@ type CaseStudyCardProps = {
 
 /**
  * Case study card (Figma "The work" → 1/2/3, 462:2234).
- * Desktop (≥1024px): 1260×540; media on the left 640px, flat panel on the right.
- * Mobile: 4:3 media on top, text panel below.
+ * Tablet and desktop: matching media and text columns across all cards.
+ * Mobile: media above the text panel.
  * The whole card is one link; the "View Case Study" pill is visual only.
  * With cover.video set, a muted loop plays over the poster while the card is on screen.
  */
@@ -30,9 +30,9 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} lg:grid lg:aspect-[7/3] ${isNiceCloud ? "lg:grid-cols-[minmax(0,640fr)_minmax(32rem,620fr)]" : "lg:grid-cols-[640fr_620fr]"}`}
+      className={`group relative isolate flex min-w-0 flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-canvas lg:aspect-auto lg:h-full">
+      <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas sm:aspect-video md:aspect-auto md:before:block md:before:aspect-[32/27]">
         <div
           className={`absolute inset-0 ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
         >
@@ -43,7 +43,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
             priority={priority}
             placeholder={cover.blurDataURL ? "blur" : "empty"}
             blurDataURL={cover.blurDataURL}
-            sizes="(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 100vw"
+            sizes="(min-width: 1440px) 640px, (min-width: 768px) 47vw, 94vw"
             className="object-cover"
             style={{ objectPosition: cover.focus ?? "50% 50%" }}
           />
@@ -54,9 +54,9 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       </div>
 
       <div
-        className={`flex flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 ${isNiceCloud ? "lg:py-4 lg:pr-6 lg:pl-8 xl:py-6 xl:pl-15" : "lg:py-10 lg:pr-12 lg:pl-15"}`}
+        className={`flex min-w-0 flex-1 flex-col justify-center px-6 pt-7 pb-5 sm:px-10 sm:pt-10 md:px-6 md:py-7 lg:py-10 lg:pl-10 xl:pl-15 ${isNiceCloud ? "xl:pr-6" : "xl:pr-12"}`}
       >
-        <div className="flex flex-col gap-5.5">
+        <div className="flex flex-col gap-5.5 md:max-lg:gap-4">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-soft">
               {/* Decorative: the client name is printed next to it. */}
@@ -74,7 +74,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
             </span>
           </div>
 
-          <div className="flex flex-col items-start gap-7.5">
+          <div className="flex flex-col items-start gap-7.5 md:max-lg:gap-5">
             <Heading
               className={`text-heading font-medium text-balance text-ink ${isNiceCloud ? "w-full" : "max-w-[485px]"}`}
             >
@@ -90,7 +90,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
           </div>
         </div>
 
-        <p className="mt-8 self-end text-caption text-ink lg:absolute lg:right-5 lg:bottom-4 lg:mt-0">
+        <p className="mt-auto self-end pt-8 text-caption text-ink md:mt-0 md:pt-5 lg:absolute lg:right-5 lg:bottom-4 lg:pt-0">
           {study.status} • {study.year}
         </p>
       </div>
