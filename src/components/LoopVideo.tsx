@@ -14,8 +14,8 @@ type LoopVideoProps = {
 /**
  * Muted, looping cover video (PLAN.md section 6). Sits on top of the poster image,
  * which stays the real content for SEO and the fallback.
- * - Downloads nothing until the card scrolls near the screen (preload="none").
- * - Plays only while visible; pauses when it scrolls away.
+ * - Defers loading with preload="none" until playback starts.
+ * - Loops in view and rewinds when scrolled off screen.
  * - Never plays with "reduce motion" or Data Saver on: the poster stays.
  * - Keeps the poster visible until the video starts playing.
  */
@@ -34,26 +34,39 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
     return () => reduce.removeEventListener("change", update);
   }, []);
 
-  // Play while on screen, pause when off screen.
   useEffect(() => {
     const video = videoRef.current;
     if (!allowed || !video) return;
 
+    let inView = false;
+    // A small positive threshold excludes the instant that the edges only touch.
+    const visibleThreshold = 0.001;
+
+    const updatePlayback = () => {
+      if (inView && !document.hidden) {
+        void video.play().catch(() => {
+          /* Autoplay refused (e.g. iOS Low Power Mode): keep showing the poster. */
+        });
+        return;
+      }
+
+      video.pause();
+      if (!inView && video.currentTime > 0) video.currentTime = 0;
+    };
+
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {
-            /* Autoplay refused (e.g. iOS Low Power Mode): keep showing the poster. */
-          });
-        } else {
-          video.pause();
-        }
+      (entries) => {
+        const entry = entries.at(-1);
+        inView = (entry?.intersectionRatio ?? 0) >= visibleThreshold;
+        updatePlayback();
       },
-      { rootMargin: "200px 0px", threshold: 0.15 },
+      { threshold: visibleThreshold },
     );
     observer.observe(video);
+    document.addEventListener("visibilitychange", updatePlayback);
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
       video.pause();
     };
   }, [allowed]);
