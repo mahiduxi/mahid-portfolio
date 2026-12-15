@@ -142,7 +142,7 @@ export function CaseStudyMedia({
                 <StillImage
                   src={`${directory}/${file}`}
                   alt={alt}
-                  sizes={split ? "(min-width: 640px) 404px, 90vw" : sizes}
+                  sizes={split ? "(min-width: 768px) 404px, 90vw" : sizes}
                   className="h-auto w-full"
                 />
               </div>

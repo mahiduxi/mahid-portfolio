@@ -51,13 +51,13 @@ export default function AboutPage() {
 
         <section
           aria-labelledby="know-me"
-          className="mt-12 grid gap-6 md:mt-12.5 md:grid-cols-[1fr_2fr] md:gap-0"
+          className="mt-12 grid grid-cols-1 gap-6 lg:mt-12.5 lg:grid-cols-[1fr_2fr] lg:gap-0"
         >
           <h2 id="know-me" className="text-heading-md font-medium">
             Know me
           </h2>
 
-          <div className="md:pt-1">
+          <div className="min-w-0 lg:pt-1">
             <div className="flex flex-col gap-6 text-body text-ink">
               {aboutBio.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
