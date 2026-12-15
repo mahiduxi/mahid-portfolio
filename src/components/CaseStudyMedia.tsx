@@ -71,7 +71,7 @@ export function CaseStudyMedia({
   split?: boolean;
 }) {
   if (figure.kind === "motion") {
-    const src = `${directory}/${figure.file}.jpg`;
+    const src = `${directory}/${figure.file}-opening.jpg`;
     const { width, height, blurDataURL } = requireMedia(src);
     return (
       <figure
