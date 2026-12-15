@@ -28,7 +28,7 @@ export function Showreel() {
             blurDataURL={requireMedia(POSTER).blurDataURL}
           />
         ) : (
-          <p className="text-[1.5625rem]/[1.3] font-normal tracking-[-0.05em] text-ink">
+          <p className="text-title font-normal tracking-[-0.05em] text-ink sm:text-[1.5625rem]/[1.3]">
             Dropping soon!
           </p>
         )}

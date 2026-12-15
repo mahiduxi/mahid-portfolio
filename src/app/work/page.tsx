@@ -18,7 +18,7 @@ export default function WorkPage() {
   return (
     <main
       id="main"
-      className="flex flex-1 flex-col gap-section pt-10 pb-section sm:pt-14 lg:gap-35 lg:pt-20 lg:pb-35"
+      className="flex flex-1 flex-col gap-section pt-8 pb-section sm:pt-14 lg:gap-35 lg:pt-20 lg:pb-35"
     >
       <JsonLd data={workListSchema(studies)} />
       <WorkSection

@@ -28,14 +28,14 @@ export const metadata: Metadata = pageMetadata({
  */
 export default function AboutPage() {
   return (
-    <main id="main" className="container-page flex-1 pt-10 pb-section sm:pt-14 lg:pt-17.5">
+    <main id="main" className="container-page flex-1 pt-8 pb-section sm:pt-14 lg:pt-17.5">
       <JsonLd data={profilePageSchema()} />
       <div className="mx-auto max-w-reading">
-        <h1 className="mx-auto max-w-[900px] text-center text-heading font-medium text-balance">
+        <h1 className="mx-auto max-w-[900px] text-center text-heading-md font-medium text-balance sm:text-heading">
           {aboutStatement}
         </h1>
 
-        <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:aspect-[9/5] lg:mt-12.5">
+        <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:mt-8 sm:aspect-[9/5] lg:mt-12.5">
           <Image
             src={site.portrait.src}
             placeholder="blur"
@@ -51,20 +51,20 @@ export default function AboutPage() {
 
         <section
           aria-labelledby="know-me"
-          className="mt-12 grid grid-cols-1 gap-6 lg:mt-12.5 lg:grid-cols-[1fr_2fr] lg:gap-0"
+          className="mt-9 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:mt-12.5 lg:grid-cols-[1fr_2fr] lg:gap-0"
         >
           <h2 id="know-me" className="text-heading-md font-medium">
             Know me
           </h2>
 
           <div className="min-w-0 lg:pt-1">
-            <div className="flex flex-col gap-6 text-body text-ink">
+            <div className="flex flex-col gap-4 text-body text-ink sm:gap-6">
               {aboutBio.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-12 flex flex-col gap-10 sm:mt-15 sm:flex-row sm:justify-between sm:gap-6">
+            <div className="mt-9 flex flex-col gap-8 sm:mt-15 sm:flex-row sm:justify-between sm:gap-6">
               <Timeline title="Experience" entries={experience} />
               <Timeline title="Education" entries={education} />
             </div>

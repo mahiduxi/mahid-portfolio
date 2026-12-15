@@ -37,7 +37,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
     <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
       <a
         href={`mailto:${email}`}
-        className="text-display-xl font-semibold whitespace-nowrap text-ink decoration-2 underline-offset-[0.12em] hover:underline"
+        className="max-w-full text-display-xl font-semibold wrap-anywhere text-ink decoration-2 underline-offset-[0.12em] hover:underline max-sm:[font-size:clamp(1.9375rem,9vw,3.3125rem)] sm:whitespace-nowrap"
       >
         {email}
       </a>
@@ -46,7 +46,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
         <button
           type="button"
           onClick={copy}
-          className="touch-target inline-flex items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink pressable hover:bg-ink/10 motion-safe:active:scale-[0.97] sm:size-11 sm:justify-center sm:rounded-control sm:p-0 lg:size-15"
+          className="touch-target inline-flex min-h-11 items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink pressable hover:bg-ink/10 motion-safe:active:scale-[0.97] sm:size-11 sm:justify-center sm:rounded-control sm:p-0 lg:size-15"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG from Figma */}
           <img
