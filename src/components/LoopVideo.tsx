@@ -17,7 +17,7 @@ type LoopVideoProps = {
  * - Defers loading with preload="none" until playback starts.
  * - Loops in view and rewinds when scrolled off screen.
  * - Never plays with "reduce motion" or Data Saver on: the poster stays.
- * - Keeps the poster visible until the video starts playing.
+ * - Keeps the opening frame visible until the video starts playing.
  */
 export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,12 +44,15 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
 
     const updatePlayback = () => {
       if (inView && !document.hidden) {
-        void video.play().catch(() => {
-          /* Autoplay refused (e.g. iOS Low Power Mode): keep showing the poster. */
-        });
+        if (!video.seeking && video.paused) {
+          void video.play().catch(() => {
+            /* Autoplay refused (e.g. iOS Low Power Mode): keep showing the poster. */
+          });
+        }
         return;
       }
 
+      video.removeAttribute("data-playing");
       video.pause();
       if (!inView && video.currentTime > 0) video.currentTime = 0;
     };
@@ -63,9 +66,12 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
       { threshold: visibleThreshold },
     );
     observer.observe(video);
+    // A fast scroll back can make the clip visible before it has finished rewinding.
+    video.addEventListener("seeked", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     return () => {
       observer.disconnect();
+      video.removeEventListener("seeked", updatePlayback);
       document.removeEventListener("visibilitychange", updatePlayback);
       video.pause();
     };
@@ -82,7 +88,11 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
       preload="none"
       aria-hidden="true"
       tabIndex={-1}
-      onPlaying={({ currentTarget }) => currentTarget.setAttribute("data-playing", "")}
+      onPlaying={({ currentTarget }) => {
+        if (!currentTarget.paused && !currentTarget.seeking) {
+          currentTarget.setAttribute("data-playing", "");
+        }
+      }}
       onPause={({ currentTarget }) => currentTarget.removeAttribute("data-playing")}
       className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 data-playing:opacity-100 ${className}`}
       style={{ objectPosition: focus ?? "50% 50%" }}
