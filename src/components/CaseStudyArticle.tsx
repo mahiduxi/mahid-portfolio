@@ -28,12 +28,12 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
       <CaseStudyNavigation links={storyNavigation(story)} size={story.outlineSize} />
       <div className="container-page xl:col-start-1 xl:row-start-1 xl:grid xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 2xl:gap-x-18.75">
         <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
-          <header className="flex flex-col items-center gap-7 sm:gap-10">
+          <header className="flex flex-col items-center gap-5 sm:gap-10">
             <div className="flex w-full max-w-prose min-w-0 flex-col gap-2.5 text-center">
               <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
-              <h1 className="text-heading-md font-medium text-balance">
+              <h1 className="text-heading font-medium text-balance sm:text-heading-md">
                 {titleStart}
                 {titleEnd && (
                   <>
@@ -84,13 +84,13 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
             ))}
           </dl>
 
-          <div className="mt-(--section-gap) flex flex-col gap-16 lg:gap-30">
+          <div className="mt-(--section-gap) flex flex-col gap-section sm:gap-16 lg:gap-30">
             {story.sections.map(({ anchor, label, title, paragraphs, blocks }) => (
               <section
                 key={anchor}
                 id={anchor}
                 aria-labelledby={`${anchor}-heading`}
-                className={`${anchorStyle} flex flex-col gap-7 sm:gap-10`}
+                className={`${anchorStyle} flex flex-col gap-5 sm:gap-10`}
               >
                 <div
                   className={
@@ -102,8 +102,8 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                     id={`${anchor}-heading`}
                     className={
                       wideLayout
-                        ? "mt-3 text-3xl leading-tight font-medium tracking-tight text-pretty"
-                        : "text-3xl leading-tight font-medium tracking-tight text-pretty"
+                        ? "mt-3 text-2xl leading-tight font-medium tracking-tight text-pretty sm:text-3xl"
+                        : "text-2xl leading-tight font-medium tracking-tight text-pretty sm:text-3xl"
                     }
                   >
                     {title}

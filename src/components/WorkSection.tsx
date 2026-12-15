@@ -30,11 +30,11 @@ export function WorkSection({
         <Heading id="work-heading" className="text-heading-lg leading-[1.04] font-semibold">
           The work
         </Heading>
-        {aside && <p className="pb-1 text-body text-subtext">{aside}</p>}
+        {aside && <p className="pb-1 text-body text-ink/70">{aside}</p>}
       </div>
 
       {studies.length > 0 ? (
-        <ul className="mt-6 grid auto-rows-fr gap-5 sm:mt-7.5 sm:gap-7.5">
+        <ul className="mt-5 grid auto-rows-fr gap-4 sm:mt-7.5 sm:gap-7.5">
           {studies.map((study, index) => (
             <li key={study.slug} className="grid">
               <CaseStudyCard
