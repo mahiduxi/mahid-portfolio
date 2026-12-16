@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { buttonPillClasses } from "@/components/ButtonPill";
 import { PrintButton } from "@/components/PrintButton";
 import {
   isResumeAvailable,
@@ -21,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Resume (Figma "Resume" page, 189:2), adapted from the A4 layout to the site:
+ * Resume (Figma "Resume" page, 572:438), adapted to the site:
  * header with contact details, intro, then sections with a label column and a content column.
  * Prints cleanly (nav and footer are hidden in print).
  */
@@ -29,8 +30,13 @@ export default function ResumePage() {
   if (!isResumeAvailable) notFound();
 
   const contacts = [
+    { label: "Portfolio", value: "mahidmia.com", href: "/" },
+    {
+      label: "LinkedIn",
+      value: "linkedin.com/in/mahidmia",
+      href: "https://www.linkedin.com/in/mahidmia/",
+    },
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { label: "LinkedIn", value: "LinkedIn profile", href: site.social.linkedin },
   ];
 
   return (
@@ -62,11 +68,17 @@ export default function ResumePage() {
           </dl>
         </header>
 
-        <p className="mt-8 max-w-[720px] text-body text-ink">{resumeIntro}</p>
-
         <div className="mt-6 flex print:hidden">
-          <PrintButton />
+          {resumePlaceholder ? (
+            <PrintButton />
+          ) : (
+            <a href="/Mahid-Mia-Resume.pdf" download className={buttonPillClasses()}>
+              Download PDF
+            </a>
+          )}
         </div>
+
+        <p className="mt-8 max-w-[720px] text-body text-ink">{resumeIntro}</p>
 
         <ResumeSection title="Experience">
           <ul className="flex flex-col gap-8">
@@ -100,7 +112,7 @@ export default function ResumePage() {
         </ResumeSection>
 
         <ResumeSection title="Tools">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-body sm:grid-cols-3">
+          <ul className="grid grid-flow-col grid-cols-3 grid-rows-3 gap-x-3 gap-y-1 text-body sm:gap-x-6">
             {resumeTools.map((tool) => (
               <li key={tool}>{tool}</li>
             ))}

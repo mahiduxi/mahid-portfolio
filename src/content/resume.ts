@@ -1,17 +1,14 @@
 import { isLive } from "@/lib/site";
 
 /**
- * Resume content (Figma "Resume" page, 189:2).
- *
- * ⚠️ PLACEHOLDER: this text comes from the Figma resume template and does not match the
- * About page (different companies, education and years). The route is only shown for
- * review until you replace every entry and clear the placeholder flag.
+ * Approved resume content (Figma "Resume" page, frame 572:438).
+ * Update the downloadable PDF whenever the resume content changes.
  */
-export const resumePlaceholder = true;
+export const resumePlaceholder = false;
 export const isResumeAvailable = !isLive || !resumePlaceholder;
 
 export const resumeIntro =
-  "Product designer with 6+ years shaping B2B SaaS and fintech products from research to release. I turn complex workflows into clear, measurable interfaces and build systems that help teams ship faster.";
+  "Product designer who makes complex B2B SaaS and fintech products feel simple. I've spent 4+ years turning dense data, compliance workflows and dashboards into clear decisions, and I build what I design in code.";
 
 export type ResumeJob = {
   title: string;
@@ -22,66 +19,69 @@ export type ResumeJob = {
 
 export const resumeExperience: ResumeJob[] = [
   {
-    title: "Senior Product Designer",
-    company: "Fieldnote · B2B analytics SaaS · Remote",
-    dates: "Jan 2023 – Present",
+    title: "Product Designer",
+    company: "My145 · Aviation compliance SaaS · Freelance",
+    dates: "2024 - 2026",
     highlights: [
-      "Led the end-to-end redesign of the analytics dashboard used by 40,000+ weekly users, cutting average time-to-insight by 32%.",
-      "Built a 180-component Figma design system and linked it to Claude Code via Figma MCP, doubling delivery speed across three squads.",
-      "Ran 30+ usability sessions a quarter, using AI to synthesise findings in hours, and shaped a roadmap that lifted activation from 41% to 58%.",
+      "Designing a compliance platform for Part 145 aviation repair stations that turns manuals, certifications, vendors and audits into one command center for quality managers.",
+      "Designed Audit145 and the CAPA145 module, taking each finding from audit to root cause to a closed action plan, so stations can prove compliance on demand.",
+      "Built one design system across the web app and a companion mobile app for field access to controlled manuals, and worked with engineering on scope and build decisions.",
     ],
   },
   {
     title: "Product Designer",
-    company: "Orbitly · Fintech mobile app · Hybrid",
-    dates: "Mar 2021 – Dec 2022",
+    company: "Apione · B2B data API · Freelance",
+    dates: "2026 - 2026",
     highlights: [
-      "Redesigned the onboarding and KYC flow for a 200k-user mobile banking app, raising day‑7 retention by 18%.",
-      "Partnered with PMs and engineers in two-week sprints to ship 25+ features on web and mobile.",
-      "Introduced WCAG 2.1 AA standards and an accessibility review step, resolving 120+ issues before launch.",
+      "Designed the developer dashboard for a B2B data enrichment API covering GCC and MENA companies, cutting time to first successful call from 40 to under 10 minutes.",
+      "Designed credit based plans and a live usage view so teams see their spend before they hit limits, which lifted free to paid upgrades by 18%.",
+      "Created the MCP setup flow that lets AI agents pull company, people and email data with one API key. 1 in 4 new accounts now use it.",
     ],
   },
   {
     title: "UI/UX Designer",
-    company: "Parcel Studio · Digital product agency · On-site",
-    dates: "Jun 2019 – Feb 2021",
+    company: "NiceCloud · Cloud billing fintech · Freelance",
+    dates: "2025 - 2025",
     highlights: [
-      "Designed websites and product UI for 20+ clients across SaaS, e-commerce and real estate.",
-      "Produced wireframes, interactive prototypes and developer handoff specs, reducing revision rounds by about 40%.",
+      "Designed a top up flow across 7 cloud providers that shows the price paid next to the credit received before checkout. Quote to payment conversion rose 24%.",
+      "Redesigned the landing page and savings calculator so visitors grasp up to 30% savings in seconds, which cut presales support questions by about a third.",
     ],
   },
 ];
 
 export const resumeSkills: { group: string; items: string[] }[] = [
+  { group: "Product Design", items: ["Dashboard design", "Complex workflows", "Design systems"] },
   {
     group: "Product Strategy",
-    items: ["Problem framing", "Design thinking", "Data-informed design"],
+    items: ["Problem framing", "Data informed design", "Usability testing"],
   },
-  { group: "UX Research", items: ["User interviews", "Usability testing", "Journey mapping"] },
-  { group: "UI & Interaction", items: ["Interaction design", "Prototyping", "Design systems"] },
+  {
+    group: "Design Engineering",
+    items: ["HTML, CSS, JavaScript", "React, TypeScript", "Tailwind CSS"],
+  },
 ];
 
 export const resumeTools = [
   "Figma",
-  "FigJam",
   "Framer",
-  "Adobe Illustrator",
-  "Adobe Photoshop",
-  "Maze",
   "Notion",
-  "Jira",
-  "Webflow",
+  "Claude Code",
+  "Codex",
+  "VS Code",
+  "GitHub",
+  "Slack",
+  "Mobbin",
 ];
 
 export const resumeEducation: { qualification: string; institution: string; dates: string }[] = [
   {
-    qualification: "B.Sc. in Computer Science and Engineering",
-    institution: "State University of Technology",
-    dates: "2015 – 2019",
+    qualification: "BBA in Business Analytics",
+    institution: "United International University • CGPA - 3.72",
+    dates: "2022 - 2026",
   },
   {
-    qualification: "Google UX Design Professional Certificate",
-    institution: "Coursera",
-    dates: "2020",
+    qualification: "Professional UI/UX Design Course",
+    institution: "Creative IT Institute",
+    dates: "2021 - 2021",
   },
 ];
