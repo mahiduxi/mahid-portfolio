@@ -33,7 +33,7 @@ export function NavLinkList({
 }: NavLinksProps & { pathname: string | null }) {
   return (
     <ul className={layout === "bar" ? "flex items-center gap-7" : "flex flex-col gap-2"}>
-      {items.map(({ label, href }, index) => {
+      {items.map(({ label, href, newTab }, index) => {
         const active = isActivePath(pathname, href);
         return (
           <li
@@ -51,6 +51,8 @@ export function NavLinkList({
             <Link
               href={href}
               onClick={onNavigate}
+              target={newTab ? "_blank" : undefined}
+              rel={newTab ? "noopener" : undefined}
               aria-current={active ? "page" : undefined}
               className={
                 layout === "bar"
@@ -63,6 +65,7 @@ export function NavLinkList({
               }
             >
               {label}
+              {newTab && <span className="sr-only"> (opens in a new tab)</span>}
             </Link>
           </li>
         );

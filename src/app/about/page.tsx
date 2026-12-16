@@ -70,8 +70,15 @@ export default function AboutPage() {
             </div>
 
             {isResumeAvailable && (
-              <ButtonPill href="/resume" variant="dark" className="mt-12 w-40 sm:mt-13.5">
+              <ButtonPill
+                href="/resume"
+                target="_blank"
+                rel="noopener"
+                variant="dark"
+                className="mt-12 w-40 sm:mt-13.5"
+              >
                 Resume
+                <span className="sr-only"> (opens in a new tab)</span>
               </ButtonPill>
             )}
           </div>
