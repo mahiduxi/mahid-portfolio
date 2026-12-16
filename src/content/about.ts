@@ -20,14 +20,14 @@ export const experience: TimelineEntry[] = [
 
 export const education: TimelineEntry[] = [
   {
-    title: "United International University",
-    place: "BBA in Business Analytics",
+    title: "BBA in Business Analytics",
+    place: "United International University",
     years: "2022 - 2026 • CGPA - 3.72",
   },
   {
-    title: "Creative IT Institute",
-    place: "Professional UI/UX Design Course",
+    title: "Professional UI/UX Design Course",
+    place: "Creative IT Institute",
     years: "2021 - 2021",
   },
-  { title: "Solimuddin Chowdhury College", place: "Humanities (HSC)", years: "2018 - 2020" },
+  { title: "Humanities (HSC)", place: "Solimuddin Chowdhury College", years: "2018 - 2020" },
 ];
