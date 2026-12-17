@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { NavBar } from "@/components/NavBar";
 import { isLive, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -46,9 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <NavBar />
         {children}
-        <Footer />
       </body>
     </html>
   );
