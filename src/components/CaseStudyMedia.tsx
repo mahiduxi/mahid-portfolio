@@ -55,6 +55,8 @@ function StillImage({
       height={height}
       sizes={sizes}
       className={className}
+      // UI mockups carry small text, which the default quality (75) visibly softens.
+      quality={90}
       placeholder={blurDataURL ? "blur" : "empty"}
       blurDataURL={blurDataURL}
     />
@@ -142,7 +144,13 @@ export function CaseStudyMedia({
                 <StillImage
                   src={`${directory}/${file}`}
                   alt={alt}
-                  sizes={split ? "(min-width: 768px) 404px, 90vw" : sizes}
+                  sizes={
+                    split
+                      ? `(min-width: 768px) ${frame.width === 440 ? 440 : 404}px, 100vw`
+                      : frame.inset === 0
+                        ? "(min-width: 1024px) 900px, 100vw"
+                        : sizes
+                  }
                   className="h-auto w-full"
                 />
               </div>

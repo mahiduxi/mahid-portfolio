@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first (smallest), WebP fallback. PLAN.md section 8.
     formats: ["image/avif", "image/webp"],
+    // 90 is for UI mockups with small text (case study stills); everything else uses 75.
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {
