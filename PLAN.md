@@ -315,7 +315,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria â
 - [x] `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, all switched by `SITE_LIVE` (empty / 404 until launch).
 - [x] Favicon and Apple icon ("M." monogram placeholder).
 - [x] Launch guards: the build stops if the resume is still template text, and it builds fine with zero published case studies.
-- [ ] Add real LinkedIn and X URLs (they then appear in `sameAs` and `llms.txt` automatically).
+- [x] Add real LinkedIn and X URLs (they then appear in `sameAs` and `llms.txt` automatically).
 - [ ] Optional facts for the FAQ and Person data: location or time zone, availability for work.
 
 **Phase 7: Review (1 to 2 days)**

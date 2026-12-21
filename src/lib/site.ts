@@ -34,8 +34,7 @@ export const site = {
    */
   showreelPlaybackId: process.env.NEXT_PUBLIC_SHOWREEL_PLAYBACK_ID ?? "",
   social: {
-    // TODO: replace with the real profile URLs before launch.
-    linkedin: "https://www.linkedin.com/",
-    x: "https://x.com/",
+    linkedin: "https://www.linkedin.com/in/mahidmia/",
+    x: "https://x.com/mahidmia7",
   } satisfies Record<string, `https://${string}`>,
 } as const;
