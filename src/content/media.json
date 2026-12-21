@@ -234,6 +234,156 @@
     "height": 686,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABcElEQVR4nDWN30vCcADElxooCuVL9Sf1w7Ao+kFgE4yMNL//hI9CVEQFEfUiUkjgg0jZpvTgSEGXWDmcMpKUmcaiSU27TOrgHu7DcUf5o4+dAFvBDitgN1FCmM0hcHIZq+YKSMfiSF5zEAoS9kLRGJuXEM5UEeHrCGVfcJoqdygu/4BSTUZVrvUtCCL29w+YV7mBr/YnNE2Dqqo4DYYZ8VlGUWqhrnxDVjXwogTqLpNGvSFDURS02208ihVs9wZayju07je6WgdK6w3B4AVTLj/3O81mEx9aF4XeGZWIR5G8iSF5FUGWS0BI3+I44GcKqTSEDI/qPY8il8LZ0SEjFZ+Q4EWcX6cQ57Jg73hQXje9RTwu4nM7ydY6TTZcTjI7NTHjdqySTdpJPE6a+NZcZHLSZnc4aJ9tYcU7PrvonZ5b8trnlzcoq9U6ZjKZRgwGg5n6k9lsHvplRqNxWKfT6X+ZXq8ftFgsoz1m6cWB/+4PoHz065k+AXwAAAAASUVORK5CYII="
   },
+  "/case-studies/sumivy/add-a-cost-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA4klEQVR4nHWR226DMAyG+/6P1uv1btVQhRSxkAOQ5gCD9BNGrVZtFkSJ/X+245zGyVmnh2GIMaaUWH/+MaLjOJ74jTEAnPu+t9bO87yua61127a6GyGcOecDcM5N01RKUUqxQd22LQr28GBaa9T4D4AAOQAIUyrvxhEnuRCEEMR5AN57qUCjpCEla64XE84wZHlvSe4gQNltWZa8ffr4sZQ5hjtRAPwHIPMR3ZuRNe32N3C9fjXNjY5FhJo7PMf9aukJpN+GQn931vRyAQq+xiqYUp21no/3MK7tdCMjkcakwgPMjMtprrIPkQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/ai-spend.webp": {
+    "width": 1800,
+    "height": 1160,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA9ElEQVR4nIVSQW7DIBDk///pI3pML1VvURQ5VIBtYYOFsTVhiDay41Q9jEDLzuwwoKzTuQDeewzDgBACpmn6FzFGcrIise/7ShzHEW3bIueMdV3/xLIstZciimRjTBVgQWtdRbjfouu6XZ9g5yCldJyOK6z/gnOuCstVrbUPARY5lQcUmOe5roIJn7i6D1y0wen7B+dLg9uvKxxTBBIUrW0dUGCHXERSRJoDQvTPEHn2zIB2KEA0TVMF6YhBSZ2D6PaQgTydPB+DEjIdsU7BbYjyEgcBEkjmnhbZxFDZyPUVHKiK/Ux1ITJtyWTzYd5+puIy3wEwc2kZDhK5vwAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/ai-vendor-panel.webp": {
+    "width": 880,
+    "height": 880,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABGklEQVR4nK1S22qDUBD0/3+hn9AP6FNf+yohEEkg1YpX9Ch4xVumZyxbItomKRWWPZ6zMzt7MVL9FUWBvxixBg/jOKKqKoRhCNd1EQQBbNvGNE2/GrGGsDmOgzzPEccpkkSh67oVgImGYZjPfP8mIND3fQ2O5+xt297MvlBAsGnuYFlH7PcHKJWjrutNFZsEzEgvD1TkeR6bNCtib6Io+pmgaZqFbP4/VMI9wTenQJmUfW8DN3vAXWDzyrKc7d9K4Pzp+77HhDd8qOc1wfWCiOcdTe7Y3AtecQ6f1gRSuwQzG8HMPmeWN5gI8pc1gQRde1GwINA+y7IlgdQo/qEpKKVSbbCOJ5zO73rjEj2Br0lwKkVRad9sLhexn/d+4dpQefaiAAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/allocation-rule-panel.webp": {
+    "width": 880,
+    "height": 880,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABDElEQVR4nKVTa4+DIBD0//9Fox+MSI1SCS/jK1tmc3g1bTW9MxkXhRl2mSXr42OMob8A3MwbTXPwFKyhm6ipqioSQnBsmobH4zjStm0vgAgLjM6SvrXkekVt20flO3Wd4ihlGxc6mqaJlmVhgIxvFsBrGAbGu13OsAus68rKiJhAfB5fCoAspeS0MIGanXO8wFpL8zyfC4BQFAWVZYmTJaVUPIPuB4qhtSbvPQMciB5KwI9vAM4ugB91XXO6SA27YJz8/lTGQQCeI/0kAOueEUL4LPCtfW9dEELGMppDCQmXAv/OABah98+a5lQAbYxGAnB5rojomeRSFpumTxcD3fdbe3LitcQ8z3kNuA//I+EsMPq+5wAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/brightline.webp": {
+    "width": 1800,
+    "height": 1160,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA6UlEQVR4nH2SS46EMAxEc//T9XqWSAgQCSA+QRCQm+dptwjSzKJk7LLLlQTnQ50uyDiOMs+zxhijrOv6L+i5epNjYBgGWZZFh9u2VXLfdzmOQ87zzEAdnn6iY5ghCn3fS1mW2siWoih0AK6qKhW0JdaTOUARsuu6zC6c917j8xjqIISg5LZtuoGYUvratfwJFcA2W22waRolsUg04Tuo+/El8fj5dXC3hxAgtxpDuAEmMsda4taKm6bp24yluq71MqmT/wXjMwGU+9DJMs3ZWe3CzD7/i92Pu+wnNpptvml4vsL9BVj6iekNyf5qiBMwAOUAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/check-a-receipt-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAArElEQVR4nH2QiwrDIAxF+/8fOiils76dnW4H04cdrBeVKDm5iYOx6qkmrXVoev9XjNEYM7DneQbgPo6j9/7VVGv97KJQbNoApZS1liRO51zOmTg3pZSozSkvG0AeNE/BeZZUxYEMeAnWpg1YlkUciCHrLjJoppRCgM8JyAwAuqkHGAmAli4OMhMAVj1AVZqRli4OB6D0w4WpnwGe+HeGA6i3wuT8VsHWW8m3fgFqZ9FADvW0mQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/clear-the-inbox-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAArElEQVR4nH2QiwrDIAxF+/8fOiils76dnW4H04cdrBeVKDm5iYOx6qkmrXVoev9XjNEYM7DneQbgPo6j9/7VVGv97KJQbNoApZS1liRO51zOmTg3pZSozSkvG0AeNE/BeZZUxYEMeAnWpg1YlkUciCHrLjJoppRCgM8JyAwAuqkHGAmAli4OMhMAVj1AVZqRli4OB6D0w4WpnwGe+HeGA6i3wuT8VsHWW8m3fgFqZ9FADvW0mQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/compare-to-last-month-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA4klEQVR4nHWR226DMAyG+/6P1uv1btVQhRSxkAOQ5gCD9BNGrVZtFkSJ/X+245zGyVmnh2GIMaaUWH/+MaLjOJ74jTEAnPu+t9bO87yua61127a6GyGcOecDcM5N01RKUUqxQd22LQr28GBaa9T4D4AAOQAIUyrvxhEnuRCEEMR5AN57qUCjpCEla64XE84wZHlvSe4gQNltWZa8ffr4sZQ5hjtRAPwHIPMR3ZuRNe32N3C9fjXNjY5FhJo7PMf9aukJpN+GQn931vRyAQq+xiqYUp21no/3MK7tdCMjkcakwgPMjMtprrIPkQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/cost-goes-margin-month.webp": {
+    "width": 1800,
+    "height": 720,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAiUlEQVR4nKWQSQ5CIRBEuf/lPIB7QqIIYQxTSqsN6nepi5cmXfRjUCmlUWvFL3BWcWGMgdYazjmUUl4ws9ZKHmNEzvkAcxF472nDGANrLam9d9nAyt43c863gCdT8ilorYl0iwh7fd6QisHFn1DX+SkIIYhgX5ODe4iCA+PxvBoRkkbtV6h/P/EOcpF0XJ3L7qgAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/cover-opening.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA1klEQVR4nJ2Q3Y6EIBSDff9XnKwEdaMigiio8Xc/JXsxmbmZaWIi57SlJek/RPKNIIRgjKnrep7ncRz73iult207jsN7z9bfGIbhEkxWe13Hc7gBdd/3x+Mnz3/RZ1mGHWKGzrmEDzbe3JCmadu2Xde5G/ixgreuqxCiqqpLwNT94zUxQ3PDWovRt6WllFrrsiynaSJ0bDJGBG9aTRgaEuwScOmyLByapuEfKmWUUlQ/zxMLVrCxe+pAOUZFUZA1PqiUuRAyFiN9fIw3HWJLeyMy3nT4CH+Z7h9rIiyr8wAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/day0-to-first-profit-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAsklEQVR4nKWQzQ7CIBCE+/6P13hqvDeNlN8Ilor4hcWDUXtxkpJldmbY7eCD0ebinIsxppQ47z9A13s/8K3rioG7Ukpr/fjA7YVuMMaEELZtQ70sy7UBXiLmeXYujOMJWTegpoeBDGttzpnBIBmDLinW+mk6w3QDInkBGzHMAMOQpRRI2W1veNuBXm5Ah0hqzLVWnuKE7wbJwEAGLD0p0FHIlfqLoR7iD4P8L2z7IVgJ2RN4Ms++4oM5ggAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/fee-to-health-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA20lEQVR4nHWRCw6DIBBEe/8L9gKNvyoIaOVTpK+stkmTTpCMsDPMwsU6rfTdGPOo8N4//2DbNmvthW+e52VZQgh936NJFaWUfd9Lxbqu7OJ1CLTWzjmW2rZlzjk3TYMGF6UUsq7rcsUhoJrjKB3HcZqmcIJ1BP4EK99IcoJ0QgbMJJsYl+JDsukZrTNvwTAMGHMIGZilRfS1l+x9TOWm3DWmcAgwk0i6gl+6lAwfSMER6SOws2HAY4xSxBZcdiG/Akm1VxBdssFJBmH+XqvIuBM08g74SSq4EHmHFwuazkXZyB63AAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/find-the-waste-opening.jpg": {
+    "width": 960,
+    "height": 960,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAVElEQVR4nN2RQQqAMAwE+/9XtvXWSMqaRK/m2lYKIoI4t4Gd04btJuGzAQAiYmYR2a8wsyaoFSktMeZSVtdjwJsmcB9Hfw9U1ab4oD8OUx4//WJwAliB2e0m3j2hAAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/home.webp": {
+    "width": 1800,
+    "height": 1162,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA6klEQVR4nH2SbYqEMBBEc//77CH2CsKAP1bMoFHRGNHg9Mxr6ODs149CqXS9LoOuDz6/JPM8S4xRlmVRbdv2r1JKZLIbx1H6vlcAwa7rZJom2fddzvP8oZyzrOtaII5hQpjAmqbRMAN1XeuTM3zCLPLeK4wzhwGEIYjA8H6pW+bMKw1CCHrAZra86XGXYb5pCIjBC4DaRgZwHIcO2HOTT/kKH5LiqhqGQYPWWBtwiX82OEeJyZfPAYDPrAK4ecJGNJhVRFb/6pcGVwDvVVVJ27Zy9RGbEZuvC91rY+YebIP9SN/FjH2/iR/pCRYbaILq84mpAAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/low-confidence-panel.webp": {
+    "width": 880,
+    "height": 880,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABGElEQVR4nJ1Ta0vEMBC8//+zRARRUKqfcmi50NBKryT0kdAXaybQ0K319K4wJE12ZyeTzeHsv7qu6RYg94DJNE1kB0sndaLj8ZOE+AijlIrmeWZA7DIiNxCM40jaajLO+MU2oGk6MqbxY0PW2piEWMyHYeAEfd8zIGCN7T5yIgECuq6LQEWtNVVVFRSgItbWMUzBHoFzWHOx2tUESFrk36Rg6/7VBG3bMrcvEuB6tq7/BdYHaZrS49MzvSZvlCTvwcDtEfYQCSB3aU/IW5y/BKYAktTXPcn8jmTxQKV5YefdA/MAFYUQ4ShKKf8GZECWZfEfc+znef6TAJLKsgxd55z7F2Ir+3Y944rWd48WLooiVIW630xE7jcfZdwD7xzSHgAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/margin-preview.webp": {
+    "width": 880,
+    "height": 880,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAyElEQVR4nK2TiQqEMAxE/f/PFKyWHopWixdZJ5BFcSusKjxaQjNNJjWz29e2Ld0BuRk267reArkHAa01GWOoqirq+/5/Aeccg2RBKcWCzljy1tH+/EkA+67rqGmaQ6+IgRACTdOUFnjNA6y3PBiGgWKMzDiODMoGEJR4UgC913X9FQHbqNlYxL33LJYUwC2oQm4UEJMKLlt4bGJZljxzrKhinuefJAWk3335eZ5TURRkvSNtzfVDkt7l0ewngBVeLMvysgdPf+cP9Bji09NzgqkAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/net-profit-by-month.webp": {
+    "width": 1800,
+    "height": 692,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAfUlEQVR4nKWQOw4DMQhE9/5HSpsqXa5hWXFjPlqwRTIUK9npkuIJ8MAYcRCRq2r8AmYPJKWUqLWGiCwwc7TWUu+9L9pnOE3SwN1jzhljjIyoX/QI8uel7aB3MZBTL1glCt2iz3tqAD9iG2xiZt8GO6dxmEvmaN7Bexr8e8Q3yWF1LD9Mb24AAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/notes-banners.webp": {
+    "width": 1800,
+    "height": 522,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAECAYAAACHtL/sAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAY0lEQVR4nJ2PMQ6AMAhFe/9TNZ7GoY0EsE1x+BZMFzcdXiABXj5JVa/WGnrvn/Hb1IfioIJSdxBXiEjgUjMDMwfeL3w2xgjJFDBEK/SUB9UQeHXW8luQ8zYFhuQx/sQnonjhBsfG93xztHxvAAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/onboarding.webp": {
+    "width": 1800,
+    "height": 1162,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAkUlEQVR4nJ2SzQrDIBCE8/6v6E30IAUt/lJXmXaFhLQkoD0MKsx+zCxu1j0opidKKcuKMdLGl977l7z3eNUEagWttUO/Pp69BBhjIKWEUgpaazjnkFKaB+ScUWsFER268t0CQggDsr85/hKAh8/dlwG8RO5trR0ne86JphLs3XkXXEkIMQ+Y1QB86PTPJ2Lx7BuANnJNZYgsJgAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/period-notes.webp": {
+    "width": 1800,
+    "height": 474,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAECAYAAACHtL/sAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAW0lEQVR4nJWP2wrAIAxD/f//rOCrlopWyWxBYYwx9hBCLyeQwMxaa0Vr7beMDQanlEBEyDn7Yc75qgXBmO0nIMaIUgp671BV9zHGI8B+bgFr4RVE5GjPX9WMvQCOq/kteYUhJQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/push-to-xero-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAtUlEQVR4nHWQiw6CMAxF+f8fBTJwsPdE1BOKG6DehGbretpbGmP1Tat5nkMIzrllWR5/FGM0xjR80zRRmnPuug5yXdfXWWRolFLaAaWU1poGxGEY7l/iSTrugLWWlNwxVjyUaiKvdQKWYEjhh/j8CCdg1HGAqcA4jlLKXCZcAPLE0w4UiSUWYI30S977ukMBgncp1h3oKk6uOxRALB3/vTgh5k07gA3B2rbt+x7MH+Q2UcCZ+Aa16s7/3VcZBAAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/receipt-to-row-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAYUlEQVR4nJWQsQqAMAxE+/8/qaCDBSc1JE1b46FLcUn7hoODewQSjkHCrxMRX2dJkl5QHYGZt3na1wVrM0P1hZwzpsiv+oKIlnKrqoj0Xqi1ImOMXYI1+ALekhr8L7kMCw8R88ikLcyVHQAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/reports.webp": {
+    "width": 1800,
+    "height": 1160,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA1klEQVR4nIWSbQ+DIBCD+f9/dBpBjK9RNIznlhoWl+xDA5xtrxw6H5pUkMdxzNM05XVd87ZtfwGvaJJDOAxDXpbFTGKM+TgOw3me+bquB+BiABziruvuYtN80ohQg85t21pS8c3Ae3+LQv/Kyxpv0b7vJoTHWVzxzSCEYI4Q6z1QN3VkxRSYAXfWDCiycneBWkrJwB4u+68ZEEsGJGCAGhgkBNT4Ps+znfUSro6oBOoooiKrAej7/mlAgSv9egENtH5OzF2JnxAxVf0Lv34cvhG/rpVzegOQi2tq2swx1AAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/row-states.webp": {
+    "width": 1800,
+    "height": 780,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAhElEQVR4nJ2Q2woDIQxE/f8PXRRaKqIRjTLdEeJu+9Y+jJcxZ6K6nLO21vCPyDqtghxf8N5DVTHn3OJ+jIGU0prNI8x1rRWuNkGRjMfzgI7yEdB7XwADLJwewSvgHGKM27yLnQieV93nFlBKuQJCCKvL9xtFBNaAgHkGrwB+BE0r/kVk35JldmEUAUr7AAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/sign-in-with-a-code-opening.jpg": {
+    "width": 960,
+    "height": 960,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAvUlEQVR4nL2S0QqCMBiFfd660rqpJ4rAinoT6V6CzUlsbigMw4kdHIUuG3hRhzH+/f/50DMNypkK/gVUVVV7BcMI0Fp3vaSUWZbn+Z1zTggRQtg+DC5gjNG6FkLCTSlL0xsWAIzatp0AuoHsaww7EwAcKLA/xkJn+gmU0t0+jo/nw+mCfVgwxj6BOkmui2XUr3C13obR5nWMMILhawaktxlQ+DLYQdM0qHHrRVEopd7RXQAO7ZX74Wb/Gj8EnnTryEiy8WW7AAAAAElFTkSuQmCC"
+  },
+  "/case-studies/sumivy/sort-clients-opening.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAuUlEQVR4nHWRCRKDIAxFvf9Jtcjixlppn41O1Wn/aAZCXhZoxskaq4Zh8N6HEJ7/xek4jg2/c26e55SSUgobY3xdta5rzhn/DvR9D8N++ohFKUWy5o/wkIjFDhBEOVyPro3Bn3OLn9BaK1m+LcFsQNs5Y2mgHiJUql0ArTVDAxjdpxjqSVKhHNoBuZ8NsJrvDEg/hIq9A8xAhZ8zyE3cAa7VWnurIM1cKhAkmDGG6ctJbJdl4Qgr7/AGlYLQUjRBmjcAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/stack.webp": {
+    "width": 1800,
+    "height": 1162,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA7ElEQVR4nIVSWw6DMAzj/vfZIXaG/Q4Boi+VPlQKynC2VnRD2odVNUkd22on5JgPkLWWlmXhM8b4FyEEzOYOD4wx5L1ngnme+b6uK+37fgn0MAuSDsN4BAJgmqbaPANzUkqeOdcbBSkl2ratBY2k3YP84sgozeRQ4Zx7EyilaBgG9g4CAI3ql+70lDeyzpMylnsgrgq01o0C+GuQE8UUuHcVJGcghKgZ9H3PhJAIlDoWIYPvbDp4KkNghSWcpV4CDIcF4LzshwAyrTaUQqx2cs5NJiBDrVo4GDPkIUSQCCTtQ83l82EuP9OxPL8Ac5lp1iyOFjIAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/subscription-panel.webp": {
+    "width": 880,
+    "height": 880,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABPElEQVR4nJ1Ta2uEMBC8///b+qEccj1aOHtifKBRMRrxxdTZkuOK4kmFMSHOzu7OmlO+PHVd4z9g7KmtKwy2hTU1EhUiCAIopWSNokj2XddhnucVKCICXWNQJSmaXCPLNNI0h9al7MuyxDRNEjCOo4D7vu9/BfgiSWuNJEkQxzGstZsZNyvgi2Wezx4ulys870OyN03zyPxSYBgGRNk7gvgNtSlgOyNV7IExfwQC9SmgcWEYCtgOV545Q7nyfCXgiCRVVYW2bXexEuCoCLpMgjFGzHXnux6wJ5rGlcYVRbGMMBMCx0XBXQFmeCYxO/t0M385BWZ+FqAHrIJ+HBJgBczKct0H9s82DgmQePu+4x4qfN38ZZwRfP++VGI223CmPwRIYnYHR+B+728UgeUO5JwAq+BdYPCRe0Aw9gewTtt0Z+QP4AAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/sumivy/tabs-empty-inbox.webp": {
+    "width": 1800,
+    "height": 688,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAa0lEQVR4nI2QSwrAIAxEvf9JdaMiftAIYxNoKSW2XTyYmMwkaHLO1FrDnVornm8a7DUs5pwgIqGUgpSShPTepT71GOOaYw97JYCHNI4Nwq6/DWBTjBHOOVhrRWtBnxeEEOC9f79A+8S/sHcBsNh0A8FwCDcAAAAASUVORK5CYII="
+  },
+  "/case-studies/sumivy/where-november-went-opening.jpg": {
+    "width": 960,
+    "height": 960,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAWklEQVR4nM3RwQ6AIAiAYd//SV1MraALkMW6MavVOuR/dHxyIMwvC90CIlpuswEHSpliHABAVWutm289ciClkvMoIszcAsseHUBE29vOXYLTX/8F+KBvh+sJ7KcK3/+ZQi/CAAAAAElFTkSuQmCC"
+  },
   "/images/mahid-portrait-studio.webp": {
     "width": 2142,
     "height": 1920,

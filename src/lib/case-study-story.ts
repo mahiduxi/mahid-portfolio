@@ -19,8 +19,15 @@ export type CaseStudyFigure =
       durationSeconds?: number;
     };
 
+export type CaseStudyStat = { value: string; label: string; source: number };
+export type CaseStudySource = { label: string; url: string };
+
 type CaseStudyBlock =
   | CaseStudyFigure
+  /** Large figures with numbered sources, listed as footnotes under them. */
+  | { kind: "stats"; stats: CaseStudyStat[]; sources: CaseStudySource[] }
+  /** A diagram built in HTML (real text, not an image). */
+  | { kind: "visual"; name: "sumivy-cost-map" }
   | ({ kind: "text"; title: string; body: string } & Anchor)
   | ({ kind: "split"; title: string; body: string; figure: CaseStudyFigure } & Anchor)
   | { kind: "points"; points: { title: string; body: string }[] };
@@ -29,8 +36,18 @@ export type CaseStudyStory = {
   mediaDirectory: string;
   collaborators?: string;
   layout?: "wide";
+  /** Header cover shape, e.g. "3 / 2". Defaults depend on the layout. */
+  coverAspect?: string;
+  /** Length of the cover film, for its VideoObject. */
+  coverDurationSeconds?: number;
   outlineSize?: "regular";
-  publication?: { date: string; clientUrl: string; shareCover: boolean };
+  publication?: {
+    date: string;
+    clientUrl: string;
+    shareCover: boolean;
+    /** What the case study is about: a client organization (default) or Mahid's own app. */
+    aboutType?: "Organization" | "SoftwareApplication";
+  };
   sections: {
     anchor: string;
     label: string;
@@ -64,6 +81,16 @@ export function storyMarkdown(story: CaseStudyStory) {
         }
         if (block.kind === "points") {
           return [block.points.map(({ title, body }) => `- ${title}. ${body}`).join("\n")];
+        }
+        if (block.kind === "stats") {
+          return [
+            block.stats
+              .map(({ value, label, source }) => {
+                const { label: name, url } = block.sources[source];
+                return `- ${value}: ${label} (source: ${name}, ${url})`;
+              })
+              .join("\n"),
+          ];
         }
         return [];
       }),

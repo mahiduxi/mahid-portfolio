@@ -4,6 +4,7 @@ import { ButtonPill } from "@/components/ButtonPill";
 import { CaseStudyMedia } from "@/components/CaseStudyMedia";
 import { CaseStudyNavigation } from "@/components/CaseStudyNavigation";
 import { LoopVideo } from "@/components/LoopVideo";
+import { SumivyCostMap } from "@/components/SumivyCostMap";
 import { storyNavigation, type CaseStudyStory } from "@/lib/case-study-story";
 import { getPortfolioCaseStudies, type CaseStudy } from "@/lib/case-studies";
 
@@ -13,7 +14,9 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
   const wideLayout = story.layout === "wide";
   const isNiceCloud = study.slug === "nicecloud";
   const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
-  const next = studies[studies.findIndex(({ slug }) => slug === study.slug) + 1];
+  // The last case study points back to the first, so every page ends on "View next case study".
+  const index = studies.findIndex(({ slug }) => slug === study.slug);
+  const next = studies.length > 1 ? studies[(index + 1) % studies.length] : undefined;
   const [titleStart, titleEnd] =
     study.slug === "apione" ? study.title.split(/ (?=AI model$)/) : [study.title];
   const details = [
@@ -49,9 +52,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               style={{
                 aspectRatio: isNiceCloud
                   ? `${study.cover.width} / ${study.cover.height}`
-                  : wideLayout
-                    ? "900 / 506"
-                    : "3 / 2",
+                  : (story.coverAspect ?? (wideLayout ? "900 / 506" : "3 / 2")),
               }}
             >
               <Image
@@ -131,6 +132,51 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                         ))}
                       </ul>
                     );
+                  }
+                  if (block.kind === "stats") {
+                    return (
+                      <div key={key}>
+                        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                          {block.stats.map(({ value, label, source }) => (
+                            <li key={value} className="border-t border-line pt-4">
+                              <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
+                                {value}
+                              </p>
+                              <p className="mt-1 text-body text-ink/70">
+                                {label}
+                                <sup className="ml-0.5">
+                                  <a
+                                    href={`#${anchor}-source-${source + 1}`}
+                                    aria-label={`Source ${source + 1}`}
+                                    className="underline-offset-2 hover:underline"
+                                  >
+                                    {source + 1}
+                                  </a>
+                                </sup>
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
+                        <ol className="mt-6 flex flex-col gap-1 text-caption text-ink/70">
+                          {block.sources.map(({ label, url }, sourceIndex) => (
+                            <li key={url} id={`${anchor}-source-${sourceIndex + 1}`}>
+                              {sourceIndex + 1}.{" "}
+                              <a
+                                href={url}
+                                target="_blank"
+                                rel="noopener"
+                                className="underline underline-offset-2 hover:text-ink"
+                              >
+                                {label}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    );
+                  }
+                  if (block.kind === "visual") {
+                    return <SumivyCostMap key={key} />;
                   }
                   if (block.kind === "text" || block.kind === "split") {
                     const text = (
