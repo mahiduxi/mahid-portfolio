@@ -23,6 +23,7 @@
   --color-glass: rgb(250 250 250 / 0.5); /* nav background (with backdrop blur) */
   --color-panel: #f0f0f0; /* case study card text panel */
   --color-panel-light: var(--color-panel);
+  --color-alert: #b4532a; /* Sumivy case study: "Not billed" (Figma). 4.9:1 on white */
   --color-showreel-placeholder: var(--color-panel);
 
   /* ---------- Typography ---------- */

@@ -176,7 +176,7 @@ export function caseStudySchema(study: CaseStudy) {
                 "@type": "VideoObject",
                 name,
                 description: figure.alt,
-                thumbnailUrl: absoluteUrl(`${asset}.jpg`),
+                thumbnailUrl: absoluteUrl(`${asset}-opening.jpg`),
                 contentUrl: absoluteUrl(`${asset}.mp4`),
                 duration: `PT${figure.durationSeconds}S`,
                 uploadDate: publication.date,
@@ -185,6 +185,18 @@ export function caseStudySchema(study: CaseStudy) {
           }),
         )
       : [];
+  // The cover film is a video too (its poster is the cover image).
+  if (publication && study.cover.video) {
+    video.unshift({
+      "@type": "VideoObject",
+      name: `${study.client} case study: cover film`,
+      description: study.cover.alt,
+      thumbnailUrl: absoluteUrl(study.cover.image),
+      contentUrl: absoluteUrl(study.cover.video),
+      duration: story.coverDurationSeconds ? `PT${story.coverDurationSeconds}S` : undefined,
+      uploadDate: publication.date,
+    } as (typeof video)[number]);
+  }
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -202,7 +214,15 @@ export function caseStudySchema(study: CaseStudy) {
         author: { "@type": "Person", "@id": personId, name: site.name, url: siteUrl },
         creativeWorkStatus: study.status,
         about: publication
-          ? { "@type": "Organization", name: study.client, url: publication.clientUrl }
+          ? publication.aboutType === "SoftwareApplication"
+            ? {
+                "@type": "SoftwareApplication",
+                name: study.client,
+                url: publication.clientUrl,
+                applicationCategory: "BusinessApplication",
+                operatingSystem: "Web",
+              }
+            : { "@type": "Organization", name: study.client, url: publication.clientUrl }
           : study.client,
         ...(publication && { datePublished: publication.date }),
         ...(video.length && { video }),

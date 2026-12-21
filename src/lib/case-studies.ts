@@ -3,6 +3,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { apioneStory } from "@/content/case-studies/apione.story";
 import { nicecloudStory } from "@/content/case-studies/nicecloud.story";
+import { sumivyStory } from "@/content/case-studies/sumivy.story";
 import { storyMarkdown, type CaseStudyStory } from "@/lib/case-study-story";
 import { getMedia, type MediaInfo } from "@/lib/media";
 import { isLive } from "@/lib/site";
@@ -14,8 +15,8 @@ import { isLive } from "@/lib/site";
  * The MDX body is kept for the case study page (built once its design is final).
  */
 
-export type CaseStudyStatus = "Shipped" | "Concept" | "Handed Off";
-const STATUSES: CaseStudyStatus[] = ["Shipped", "Concept", "Handed Off"];
+export type CaseStudyStatus = "Shipped" | "Concept" | "Handed Off" | "Live prototype";
+const STATUSES: CaseStudyStatus[] = ["Shipped", "Concept", "Handed Off", "Live prototype"];
 
 export type CaseStudyCover = {
   image: string;
@@ -59,6 +60,7 @@ export type CaseStudy = CaseStudySummary & {
 const stories: Record<string, CaseStudyStory | undefined> = {
   apione: apioneStory,
   nicecloud: nicecloudStory,
+  sumivy: sumivyStory,
 };
 const CONTENT_DIR = path.join(process.cwd(), "src/content/case-studies");
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
