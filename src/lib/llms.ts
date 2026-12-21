@@ -12,6 +12,8 @@ function header() {
   return [`# ${site.name}`, "", `> ${site.tagline}`, ""];
 }
 
+const socialLabels: Record<string, string> = { linkedin: "LinkedIn", x: "X" };
+
 function contactLines() {
   return [
     "## Contact",
@@ -20,9 +22,7 @@ function contactLines() {
     `- Website: ${absoluteUrl("/")}`,
     ...Object.entries(site.social)
       .filter(([, url]) => new URL(url).pathname.replace(/\/$/, "") !== "")
-      .map(
-        ([name, url]) => `- ${name === "x" ? "X" : name[0].toUpperCase() + name.slice(1)}: ${url}`,
-      ),
+      .map(([name, url]) => `- ${socialLabels[name] ?? name}: ${url}`),
     "",
   ];
 }
