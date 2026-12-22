@@ -186,6 +186,25 @@
     var(--ease-soft), var(--ease-soft);
 }
 
+/*
+ * Video frames (rounded panels that hold a looping video over its poster).
+ * clip-path clips the video layer itself, which overflow + border-radius doesn't do
+ * reliably in Safari and GPU-composited Chrome (black corners and edges).
+ */
+@utility video-frame {
+  clip-path: inset(0 round var(--radius-card));
+  transform: translateZ(0);
+}
+/*
+ * Poster + video stage, 1px larger than the frame on every side. Browsers blend a scaled
+ * video's outermost pixels with black (worst at half-pixel sizes like 580.5px); this pushes
+ * that blend outside the visible frame. Poster and video share it, so nothing shifts.
+ */
+@utility media-bleed {
+  position: absolute;
+  inset: -1px;
+}
+
 @utility py-section {
   padding-block: var(--section-gap);
 }

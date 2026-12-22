@@ -30,11 +30,11 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex min-w-0 flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
+      className={`group relative isolate flex min-w-0 video-frame flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
     >
       <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas sm:aspect-video md:aspect-auto md:before:block md:before:aspect-[32/27]">
         <div
-          className={`absolute inset-0 ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
+          className={`media-bleed ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
         >
           <Image
             src={cover.image}
@@ -43,7 +43,8 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
             priority={priority}
             placeholder={cover.blurDataURL ? "blur" : "empty"}
             blurDataURL={cover.blurDataURL}
-            sizes="(min-width: 1440px) 640px, (min-width: 768px) 47vw, 94vw"
+            sizes="(min-width: 1440px) 640px, (min-width: 768px) 47vw, 100vw"
+            quality={90}
             className="object-cover"
             style={{ objectPosition: cover.focus ?? "50% 50%" }}
           />
