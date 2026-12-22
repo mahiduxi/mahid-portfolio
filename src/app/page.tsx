@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { LetsChat } from "@/components/LetsChat";
-import { ScrollMotion } from "@/components/ScrollMotion";
 import PortfolioLayout from "@/components/PortfolioLayout";
+import { SettleOnScroll } from "@/components/SettleOnScroll";
 import { WorkSection } from "@/components/WorkSection";
 import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { homeSchema, pageMetadata } from "@/lib/seo";
@@ -20,7 +20,7 @@ export default function Home() {
         <Hero />
         <WorkSection studies={getPortfolioCaseStudies()} className="pt-section" />
         <LetsChat />
-        <ScrollMotion />
+        <SettleOnScroll />
       </main>
     </PortfolioLayout>
   );

@@ -84,16 +84,16 @@
   --radius-card: 16px; /* cards, photos */
 
   /* ---------- Blur ---------- */
-  --blur-nav: 12px; /* lower blur + more solid glass: same look, far cheaper to scroll under */
+  --blur-nav: 12px; /* light blur + more solid glass: cheap to scroll under */
 
   /* ---------- Motion (motion.md M1) ---------- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* mobile menu and press release */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* moving on screen */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* headline and page-load entrances */
   --ease-soft: ease; /* color changes on hover */
 
   --animate-rise: rise 300ms var(--ease-out) both;
   --animate-fade-in: fade-in 200ms var(--ease-out) both;
+  --animate-settle: settle 1400ms var(--ease-out) backwards;
 
   @keyframes rise {
     from {
@@ -104,11 +104,6 @@
   @keyframes fade-in {
     from {
       opacity: 0;
-    }
-  }
-  @keyframes mask-rise {
-    from {
-      translate: 0 110%;
     }
   }
   @keyframes settle {
@@ -216,6 +211,18 @@
   inset: -1px;
 }
 
+/*
+ * Films settling as they scroll in (SettleOnScroll.tsx). Paused at 104% until they arrive;
+ * once played the animation lets go, so hover zooms work as usual.
+ */
+[data-settle="wait"],
+[data-settle="in"] {
+  animation: var(--animate-settle);
+}
+[data-settle="wait"] {
+  animation-play-state: paused;
+}
+
 @utility py-section {
   padding-block: var(--section-gap);
 }
@@ -254,62 +261,8 @@
   }
 }
 
-/* Native smooth anchors only where Lenis isn't running (touch devices); Lenis handles the rest. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.lenis):has([data-case-study]) {
+  html:has([data-case-study]) {
     scroll-behavior: smooth;
   }
-}
-
-/*
- * Page-load motion (GSAP-MOTION.md). Pure CSS so it starts on first paint, never waits for
- * JavaScript and can't hurt loading speed. Reduced motion turns it off (base layer rule).
- * --delay staggers items; the curve matches the GSAP "siteExpo"/"siteOut" eases.
- * Fill mode is backwards only, so once played they let go and hover transitions work again.
- */
-@utility line-mask {
-  overflow: clip;
-  vertical-align: top;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-@utility load-line {
-  display: inline-block;
-  animation: mask-rise 950ms var(--ease-out-expo) var(--delay, 0ms) backwards;
-}
-@utility load-rise {
-  --rise: 16px;
-  animation: rise 800ms var(--ease-out) var(--delay, 0ms) backwards;
-}
-@utility load-settle {
-  animation: settle 1400ms var(--ease-out) var(--delay, 0ms) backwards;
-}
-
-/* Scroll motion: GSAP + ScrollTrigger + SplitText, smooth scroll by Lenis (src/lib/motion.ts). */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-/*
- * Split headings stay hidden only while the motion script is confirmed alive (html.motion,
- * set in <head> with a watchdog that removes it), so content can never be stranded.
- */
-html.motion [data-split]:not([data-split-ready]) {
-  visibility: hidden;
-}
-/* Room for descenders inside the line masks; pulled back so the layout doesn't change. */
-.split-line {
-  padding-bottom: 0.12em;
-}
-.split-line-mask {
-  margin-bottom: -0.12em;
 }

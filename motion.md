@@ -14,6 +14,20 @@ Figma has no motion specified (no prototype animations or animated layers on the
 6. **Never hurt loading speed.** The largest image on a page (the hero and About photos) is never faded in, because that would delay Google's "Largest Contentful Paint" score.
 7. **Reduced motion is respected.** Visitors who turn on "reduce motion" get no movement, only short fades (see M12).
 
+## Scroll motion (current, December 2026)
+
+Replaces M3 and M4 below, and the GSAP + Lenis version that was live for a short time
+(pull request #52). Mahid's feedback on that version: laggy, too much motion, and titles and
+cards rising or fading in looked unprofessional.
+
+1. **Content never waits for motion.** No fade-ins, rises, masks, wipes or count-ups on text,
+   titles or cards. Everything is fully visible the moment it's on screen.
+2. **Native scrolling only.** No smooth-scroll library: Lenis kept the page gliding for 1.2
+   seconds after the wheel stopped, which reads as lag.
+3. **One effect:** films and photos ease from 104% to 100% inside their fixed frame, once
+   (`animate-settle` on load, `data-settle` + `<SettleOnScroll />` on scroll).
+4. **Measure scroll delay, not only frame rate.** The page must stop when the wheel stops.
+
 ## Motion tokens (M1)
 
 Added to `globals.css`, so every animation uses the same curves and timings.

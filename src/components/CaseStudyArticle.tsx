@@ -4,7 +4,7 @@ import { ButtonPill } from "@/components/ButtonPill";
 import { CaseStudyMedia } from "@/components/CaseStudyMedia";
 import { CaseStudyNavigation } from "@/components/CaseStudyNavigation";
 import { LoopVideo } from "@/components/LoopVideo";
-import { ScrollMotion } from "@/components/ScrollMotion";
+import { SettleOnScroll } from "@/components/SettleOnScroll";
 import { SumivyCostMap } from "@/components/SumivyCostMap";
 import { storyNavigation, type CaseStudyStory } from "@/lib/case-study-story";
 import { getPortfolioCaseStudies, type CaseStudy } from "@/lib/case-studies";
@@ -34,10 +34,10 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
         <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
           <header className="flex flex-col items-center gap-5 sm:gap-10">
             <div className="flex w-full max-w-prose min-w-0 flex-col gap-2.5 text-center">
-              <p className="load-rise text-body text-ink/70">
+              <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
-              <h1 data-split className="text-heading font-medium text-balance sm:text-heading-md">
+              <h1 className="text-heading font-medium text-balance sm:text-heading-md">
                 {titleStart}
                 {titleEnd && (
                   <>
@@ -56,7 +56,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   : (story.coverAspect ?? (wideLayout ? "900 / 506" : "3 / 2")),
               }}
             >
-              <div className="media-bleed load-settle">
+              <div className="media-bleed animate-settle">
                 <Image
                   src={study.cover.image}
                   alt={study.cover.alt}
@@ -80,10 +80,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
             </figure>
           </header>
 
-          <dl
-            data-reveal="stagger"
-            className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:flex-wrap sm:justify-between"
-          >
+          <dl className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 text-body sm:flex sm:flex-wrap sm:justify-between">
             {details.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-ink/70">{label}</dt>
@@ -101,7 +98,6 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 className={`${anchorStyle} flex flex-col gap-5 sm:gap-10`}
               >
                 <div
-                  data-reveal
                   className={
                     wideLayout ? "flex max-w-220 flex-col" : "flex max-w-220 flex-col gap-3"
                   }
@@ -131,11 +127,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   const key = `${anchor}-${index}`;
                   if (block.kind === "points") {
                     return (
-                      <ul
-                        key={key}
-                        data-reveal="stagger"
-                        className="grid gap-4 text-body sm:grid-cols-3 sm:gap-6"
-                      >
+                      <ul key={key} className="grid gap-4 text-body sm:grid-cols-3 sm:gap-6">
                         {block.points.map(({ title, body }) => (
                           <li key={title} className="border-t border-line pt-4">
                             <strong className="font-semibold">{title}</strong>
@@ -148,13 +140,10 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   if (block.kind === "stats") {
                     return (
                       <div key={key}>
-                        <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
                           {block.stats.map(({ value, label, source }) => (
                             <li key={value} className="border-t border-line pt-4">
-                              <p
-                                data-count
-                                className="text-2xl leading-tight font-medium tracking-tight tabular-nums sm:text-3xl"
-                              >
+                              <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
                                 {value}
                               </p>
                               <p className="mt-1 text-body text-ink/70">
@@ -172,10 +161,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                             </li>
                           ))}
                         </ul>
-                        <ol
-                          data-reveal
-                          className="mt-6 flex flex-col gap-1 text-caption text-ink/70"
-                        >
+                        <ol className="mt-6 flex flex-col gap-1 text-caption text-ink/70">
                           {block.sources.map(({ label, url }, sourceIndex) => (
                             <li key={url} id={`${anchor}-source-${sourceIndex + 1}`}>
                               {sourceIndex + 1}.{" "}
@@ -194,19 +180,11 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                     );
                   }
                   if (block.kind === "visual") {
-                    return (
-                      <div key={key} data-reveal="media">
-                        <SumivyCostMap />
-                      </div>
-                    );
+                    return <SumivyCostMap key={key} />;
                   }
                   if (block.kind === "text" || block.kind === "split") {
                     const text = (
-                      <div
-                        data-reveal={block.kind === "split" ? "" : undefined}
-                        data-reveal-delay={block.kind === "split" ? "0.1" : undefined}
-                        className={`max-w-220 ${wideLayout ? "space-y-3" : "space-y-2"}`}
-                      >
+                      <div className={`max-w-220 ${wideLayout ? "space-y-3" : "space-y-2"}`}>
                         <h3 className="text-xl leading-7 font-medium tracking-tight">
                           {block.title}
                         </h3>
@@ -215,12 +193,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                     );
                     if (block.kind === "text") {
                       return (
-                        <div
-                          key={key}
-                          id={block.anchor}
-                          data-reveal
-                          className={`${anchorStyle} sm:pt-4`}
-                        >
+                        <div key={key} id={block.anchor} className={`${anchorStyle} sm:pt-4`}>
                           {text}
                         </div>
                       );
@@ -248,7 +221,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
             ))}
           </div>
 
-          <div data-reveal="pop" className="mt-(--section-gap) text-center">
+          <div className="mt-(--section-gap) text-center">
             <ButtonPill
               href={next ? (`/work/${next.slug}` as Route) : "/work"}
               variant="accent"
@@ -261,7 +234,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
           </div>
         </article>
       </div>
-      <ScrollMotion />
+      <SettleOnScroll />
     </div>
   );
 }

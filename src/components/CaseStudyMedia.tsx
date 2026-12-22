@@ -77,11 +77,10 @@ export function CaseStudyMedia({
     const { width, height, blurDataURL } = requireMedia(src);
     return (
       <figure
-        data-reveal="media"
         className={`relative isolate video-frame overflow-hidden rounded-card bg-ink-soft ${figure.square ? "aspect-square" : "aspect-[8/5]"}`}
         style={figure.nativeAspect ? { aspectRatio: `${width} / ${height}` } : undefined}
       >
-        <div data-reveal-inner className="media-bleed">
+        <div data-settle="" className="media-bleed">
           <Image
             src={src}
             alt={figure.alt}
@@ -103,10 +102,7 @@ export function CaseStudyMedia({
 
   if (figure.style === "states") {
     return (
-      <figure
-        data-reveal="media"
-        className="grid justify-items-center gap-5 rounded-card bg-ink-soft p-3 sm:grid-cols-3 sm:gap-7.5 sm:p-6 md:px-10"
-      >
+      <figure className="grid justify-items-center gap-5 rounded-card bg-ink-soft p-3 sm:grid-cols-3 sm:gap-7.5 sm:p-6 md:px-10">
         {figure.images.map(({ file, alt }) => (
           <StillImage
             key={file}
@@ -122,7 +118,6 @@ export function CaseStudyMedia({
 
   return (
     <figure
-      data-reveal="media"
       className={
         figure.style === "responsive" ? "grid gap-6 sm:grid-cols-[578fr_298fr]" : undefined
       }
