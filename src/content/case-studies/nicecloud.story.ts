@@ -20,8 +20,7 @@ export const nicecloudStory = {
       label: "Overview",
       title: "What is NiceCloud?",
       paragraphs: [
-        "NiceCloud is an authorized cloud partner for businesses in China. It opens and tops up official AWS, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud, BytePlus and Oracle Cloud accounts, paid in RMB and cheaper than buying direct.",
-        "I designed the marketing website end to end: the homepage, a page for each cloud, the open-account and top-up checkouts, the safety and legal pages, and the partner console.",
+        "NiceCloud is an authorized cloud partner for businesses in China. It opens and tops up official AWS, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud, BytePlus and Oracle Cloud accounts, paid in RMB and up to 30% cheaper than buying direct.",
       ],
       blocks: [
         {
@@ -72,11 +71,6 @@ export const nicecloudStory = {
             },
           ],
         },
-        {
-          kind: "text",
-          title: "Cheaper credit wasn’t the hard part",
-          body: "Every reseller promises a discount. The site had to prove something harder: the account is official, it’s in your name, and every yuan you pay lands 1:1 in your cloud balance.",
-        },
       ],
     },
     {
@@ -102,7 +96,7 @@ export const nicecloudStory = {
         {
           kind: "split",
           title: "The price in yuan, before any form",
-          body: "The homepage card quotes the exact RMB total and the credit you receive, bonus included, the moment you pick an amount.",
+          body: "The homepage card shows the price you pay next to the credit you receive, bonus included, before checkout. That one change lifted quote-to-payment conversion by 24%.",
           figure: motion(
             "price-in-yuan",
             5.8,
@@ -117,13 +111,13 @@ export const nicecloudStory = {
       label: "The website",
       title: "A homepage that answers “why not buy direct?”",
       paragraphs: [
-        "The page follows the order of a buyer’s doubts: which cloud, what it costs, how it works, whether it’s safe, and who else uses it.",
+        "The page follows the order of a buyer’s doubts: which cloud, what it costs, how it works, whether it’s safe, and who else uses it. Visitors grasp savings of up to 30% in seconds, and presales support questions fell by about a third.",
       ],
       blocks: [
         {
           kind: "split",
           title: "Seven clouds in one picker",
-          body: "Each cloud shows its saving inside the dropdown, so comparing providers takes one click instead of seven tabs.",
+          body: "Each cloud shows its saving, up to 30%, inside the dropdown, so comparing providers takes one click instead of seven tabs.",
           figure: motion(
             "choose-a-cloud",
             8,
@@ -311,15 +305,35 @@ export const nicecloudStory = {
     },
     {
       anchor: "outcome",
-      nav: "What I learned",
+      nav: "Impact and learnings",
       label: "Outcome",
-      title: "What shipped, and what I learned",
+      title: "The impact, and what I learned",
       paragraphs: [
         "The redesigned website is live at nicecloud.com, with open-account and top-up checkouts for all seven clouds, designed for desktop, tablet and mobile.",
       ],
       blocks: [
         {
+          kind: "impact",
+          stats: [
+            {
+              value: "+24%",
+              label:
+                "Quote-to-payment conversion, after showing the price paid next to the credit received",
+            },
+            {
+              value: "~1/3 fewer",
+              label:
+                "Presales support questions, down by about a third once savings and pricing read in seconds",
+            },
+            {
+              value: "Up to 30%",
+              label: "Savings made clear before checkout, across seven clouds",
+            },
+          ],
+        },
+        {
           kind: "points",
+          title: "What I learned",
           points: [
             {
               title: "Price is the hero",

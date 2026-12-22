@@ -32,7 +32,7 @@ type CaseStudyBlock =
   | { kind: "visual"; name: "sumivy-cost-map" }
   | ({ kind: "text"; title: string; body: string } & Anchor)
   | ({ kind: "split"; title: string; body: string; figure: CaseStudyFigure } & Anchor)
-  | { kind: "points"; points: { title: string; body: string }[] };
+  | { kind: "points"; title?: string; points: { title: string; body: string }[] };
 
 export type CaseStudyStory = {
   mediaDirectory: string;
@@ -82,7 +82,10 @@ export function storyMarkdown(story: CaseStudyStory) {
           return [`### ${block.title}`, block.body];
         }
         if (block.kind === "points") {
-          return [block.points.map(({ title, body }) => `- ${title}. ${body}`).join("\n")];
+          return [
+            ...(block.title ? [`### ${block.title}`] : []),
+            block.points.map(({ title, body }) => `- ${title}. ${body}`).join("\n"),
+          ];
         }
         if (block.kind === "impact") {
           return [block.stats.map(({ value, label }) => `- ${value}: ${label}`).join("\n")];

@@ -126,15 +126,27 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                 {blocks.map((block, index) => {
                   const key = `${anchor}-${index}`;
                   if (block.kind === "points") {
-                    return (
+                    const points = (
                       <ul key={key} className="grid gap-4 text-body sm:grid-cols-3 sm:gap-6">
                         {block.points.map(({ title, body }) => (
-                          <li key={title} className="border-t border-line pt-4">
+                          <li
+                            key={title}
+                            className={block.title ? "" : "border-t border-line pt-4"}
+                          >
                             <strong className="font-semibold">{title}</strong>
                             <p className="mt-1 text-ink/70">{body}</p>
                           </li>
                         ))}
                       </ul>
+                    );
+                    if (!block.title) return points;
+                    return (
+                      <div key={key} className="space-y-6 sm:pt-4">
+                        <h3 className="text-xl leading-7 font-medium tracking-tight">
+                          {block.title}
+                        </h3>
+                        {points}
+                      </div>
                     );
                   }
                   if (block.kind === "impact") {
