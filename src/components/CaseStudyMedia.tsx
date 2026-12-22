@@ -26,12 +26,12 @@ const stillStyles: Record<
   menu: {
     panel: "aspect-square items-center p-[7%]",
     image: "w-full rounded-media",
-    sizes: "(min-width: 768px) 380px, 90vw",
+    sizes: "(min-width: 768px) 397px, 90vw",
   },
   "sign-in": {
     panel: "aspect-square items-center p-[7%]",
     image: "w-[91%] rounded-media",
-    sizes: "(min-width: 768px) 345px, 90vw",
+    sizes: "(min-width: 768px) 361px, 90vw",
   },
 };
 
@@ -85,7 +85,7 @@ export function CaseStudyMedia({
             src={src}
             alt={figure.alt}
             fill
-            sizes={split ? "(min-width: 768px) 440px, 100vw" : "(min-width: 1024px) 900px, 100vw"}
+            sizes={split ? "(min-width: 768px) 460px, 100vw" : "(min-width: 1024px) 900px, 100vw"}
             quality={90}
             className="object-cover"
             placeholder={blurDataURL ? "blur" : "empty"}
@@ -149,7 +149,7 @@ export function CaseStudyMedia({
                   alt={alt}
                   sizes={
                     split
-                      ? `(min-width: 768px) ${frame.width === 440 ? 440 : 404}px, 100vw`
+                      ? `(min-width: 768px) ${frame.width === 440 ? 460 : 422}px, 100vw`
                       : frame.inset === 0
                         ? "(min-width: 1024px) 900px, 100vw"
                         : sizes

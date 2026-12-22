@@ -202,7 +202,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                       <div
                         key={key}
                         id={block.anchor}
-                        className={`${anchorStyle} grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,440fr)_minmax(0,420fr)] md:items-center md:gap-10`}
+                        className={`${anchorStyle} grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,460fr)_minmax(0,400fr)] md:items-center md:gap-10`}
                       >
                         <CaseStudyMedia
                           directory={story.mediaDirectory}
