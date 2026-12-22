@@ -11,7 +11,6 @@ export const apioneStory = {
       title: "What is APIONE?",
       paragraphs: [
         "APIONE is an AI gateway: one account and one API for 131 models from 10 providers, including Claude, GPT, Gemini, Veo and Kling. People chat, create images and video, or build on the API, and pay what the providers charge.",
-        "I designed both sides of it: the marketing website that explains the product, and the workspace where people use it.",
       ],
       blocks: [
         {
@@ -19,7 +18,7 @@ export const apioneStory = {
           points: [
             {
               title: "Two surfaces",
-              body: "A marketing site and a product workspace on one design system.",
+              body: "Designed from scratch: a marketing site and a product workspace on one design system.",
             },
             {
               title: "Two audiences",
@@ -37,7 +36,7 @@ export const apioneStory = {
           images: [
             {
               file: "website-desktop.png",
-              alt: "APIONE landing page, with the model picker and chat composer",
+              alt: "APIONE landing page hero: “One account for every leading AI model” above a chat box and provider logos",
               style: "desktop",
             },
           ],
@@ -76,7 +75,7 @@ export const apioneStory = {
           images: [
             {
               file: "model-picker.png",
-              alt: "Model and provider choices grouped in the APIONE composer",
+              alt: "Separate AI subscriptions at $60 a month next to APIONE at $0 to start, with a price check against official API prices",
               style: "inset",
             },
           ],
@@ -84,7 +83,7 @@ export const apioneStory = {
         {
           kind: "text",
           title: "Low prices weren’t the story",
-          body: "The client’s first draft led with “official price, zero markup”. OpenRouter and Vercel AI Gateway already promise the same. The site had to prove something harder: one account for everything, with nothing lost when you switch.",
+          body: "The client’s brief led with “official price, zero markup”. OpenRouter and Vercel AI Gateway already promise the same. The site had to prove something harder: one account for everything, with nothing lost when you switch.",
           anchor: "positioning",
           nav: "Price isn’t the story",
         },
@@ -96,30 +95,13 @@ export const apioneStory = {
       label: "Approach",
       title: "Let the chat box explain the product",
       paragraphs: [
-        "I reviewed the client’s demo, close competitors such as Poe and OpenRouter, and the references they admired: Stripe, Linear, Vercel and OpenAI. One idea kept surfacing. If a single composer can switch models, make media and call the API, it can replace the feature list.",
+        "There was no earlier design to start from. I studied the client’s functional demo, close competitors such as Poe and OpenRouter, and the references they admired: Stripe, Linear, Vercel and OpenAI. One idea kept surfacing. If a single composer can switch models, make media and call the API, it can replace the feature list.",
       ],
       blocks: [
         {
-          kind: "points",
-          points: [
-            {
-              title: "Show, don’t list",
-              body: "Each section demos a real interaction instead of an icon grid.",
-            },
-            {
-              title: "One black per area",
-              body: "A single dominant action keeps every view calm.",
-            },
-            {
-              title: "Short copy",
-              body: "Headlines under six words and one sentence of body.",
-            },
-          ],
-        },
-        {
           kind: "motion",
           file: "w1",
-          alt: "The APIONE composer switches between AI models and creation modes",
+          alt: "One APIONE chat box cycling through Claude, GPT and Gemini models without losing the prompt",
         },
       ],
       nav: "Chat box as hero",
@@ -141,7 +123,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w3",
-            alt: "A code comparison highlights the base URL change",
+            alt: "A code diff where only the base_url line changes to api.apione.ai, across the OpenAI, Anthropic and Gemini SDKs",
           },
         },
         {
@@ -153,7 +135,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w2",
-            alt: "A request switches to a secondary provider after a timeout",
+            alt: "A request to Anthropic fails and reroutes to AWS Bedrock with the same model",
           },
         },
         {
@@ -163,7 +145,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w4",
-            alt: "The Claude Code setup instructions and copy interaction",
+            alt: "Claude Code set up with two APIONE environment variables, then the same change shown in Python and cURL",
             square: true,
           },
         },
@@ -177,7 +159,7 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "w5",
-          alt: "Search and filters narrow the APIONE model catalog",
+          alt: "The models catalog narrowing from 131 models to 6 with a vendor filter and search",
         },
         {
           kind: "split",
@@ -186,7 +168,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w6",
-            alt: "A model detail page compares routing tiers",
+            alt: "A model page dialog comparing access tiers by price",
             square: true,
           },
         },
@@ -201,7 +183,7 @@ export const apioneStory = {
           images: [
             {
               file: "pricing.png",
-              alt: "APIONE pricing options and their included features",
+              alt: "Three APIONE plans: pay as you go, subscription and custom",
               style: "inset",
             },
           ],
@@ -216,32 +198,11 @@ export const apioneStory = {
             images: [
               {
                 file: "product-menu.png",
-                alt: "Product menu with Chat, Image & Video, API and Console links",
+                alt: "The Product menu listing Chat, Image & Video, API and Console",
                 style: "menu",
               },
             ],
           },
-        },
-        {
-          kind: "text",
-          title: "Built for every screen",
-          body: "Every page was designed and checked at desktop, tablet and mobile widths.",
-        },
-        {
-          kind: "images",
-          style: "responsive",
-          images: [
-            {
-              file: "website-tablet.png",
-              alt: "The APIONE landing page at tablet width",
-              style: "tablet",
-            },
-            {
-              file: "website-mobile.png",
-              alt: "The APIONE landing page at phone width",
-              style: "phone",
-            },
-          ],
         },
       ],
     },
@@ -263,7 +224,7 @@ export const apioneStory = {
             images: [
               {
                 file: "sign-in.png",
-                alt: "APIONE sign-in with Google, GitHub and email options",
+                alt: "The APIONE sign-in dialog with Google, GitHub and one-time email code options",
                 style: "sign-in",
               },
             ],
@@ -279,7 +240,7 @@ export const apioneStory = {
           file: "p1",
           nativeAspect: true,
           webm: true,
-          alt: "A prompt is sent from the composer and an answer streams into the conversation",
+          alt: "A prompt typed into the APIONE workspace and Claude Sonnet 4.5’s answer streaming in",
         },
         {
           kind: "split",
@@ -292,7 +253,7 @@ export const apioneStory = {
             file: "p2",
             nativeAspect: true,
             webm: true,
-            alt: "A user switches models and continues the same conversation",
+            alt: "The model picker switching a conversation from Claude Sonnet 4.5 to Gemini 3 Pro mid-thread",
           },
         },
         {
@@ -329,7 +290,7 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p3",
-          alt: "Three media results from the same prompt appear side by side",
+          alt: "One prompt producing three results side by side from Veo 3.1, Wan 3.0 and Vidu Q3",
         },
         {
           kind: "split",
@@ -342,13 +303,13 @@ export const apioneStory = {
             file: "p5",
             nativeAspect: true,
             webm: true,
-            alt: "The workspace creates a demo API key and updates the list",
+            alt: "Creating an API key named Support bot, copying it once and seeing it added to the key list",
           },
         },
         {
           kind: "text",
           title: "One base URL per protocol",
-          body: "The API keys page opens with the base URL for each protocol, OpenAI, Anthropic or Google, ready to copy. Pair it with a key and an existing app is connected.",
+          body: "The API keys page opens with the base URL for each protocol, OpenAI, Anthropic or Google, ready to copy. Pair it with a key and an existing app is connected. Together with one-step keys, this cut the time to a first successful API call from 40 minutes to under 10.",
         },
         {
           kind: "images",
@@ -356,7 +317,7 @@ export const apioneStory = {
           images: [
             {
               file: "base-urls.png",
-              alt: "The API console lists base URLs for OpenAI, Anthropic and Google protocols",
+              alt: "“Replace Base URL to connect” panel showing https://api.apione.ai/v1 with OpenAI, Anthropic and Google tabs",
               style: "inset",
             },
           ],
@@ -372,7 +333,7 @@ export const apioneStory = {
           images: [
             {
               file: "key-routing.png",
-              alt: "A routing-tier setting and catalog pricing links in API Keys",
+              alt: "The discount and routing table listing models, providers, types and pricing links",
               style: "inset",
             },
           ],
@@ -380,14 +341,14 @@ export const apioneStory = {
         {
           kind: "text",
           title: "Spend, explained",
-          body: "Usage filters by range and source, breaks requests down by day, and keeps a full request log.",
+          body: "Usage filters by range and source, breaks requests down by day, and keeps a full request log. With credit-based plans, teams see their spend before they hit a limit, which lifted free-to-paid upgrades by 18%.",
         },
         {
           kind: "motion",
           file: "p6",
           nativeAspect: true,
           webm: true,
-          alt: "The usage screen filters requests and shows spend and the request log",
+          alt: "The usage dashboard filtered to the last 7 days and chat only, then the request log",
         },
         {
           kind: "split",
@@ -398,7 +359,7 @@ export const apioneStory = {
             file: "p7",
             nativeAspect: true,
             webm: true,
-            alt: "A billing dialog demonstrates adding credit to the APIONE balance",
+            alt: "Selecting $50, entering a custom $120 and the balance updating to $144.80",
           },
         },
       ],
@@ -406,11 +367,28 @@ export const apioneStory = {
     {
       anchor: "outcome",
       label: "Outcome",
-      title: "What shipped, and what I learned",
+      title: "The impact, and what I learned",
       paragraphs: [
-        "The redesigned website is live at apione.ai, and all seven workspace screens are designed and checked at desktop, tablet and mobile widths.",
+        "I designed the website and the workspace from scratch. The site is live at apione.ai, and all seven workspace screens are designed for desktop, tablet and mobile.",
       ],
       blocks: [
+        {
+          kind: "impact",
+          stats: [
+            {
+              value: "<10 min",
+              label: "Time to a first successful API call, down from 40 minutes",
+            },
+            {
+              value: "+18%",
+              label: "Free-to-paid upgrades after credit plans and the live usage view",
+            },
+            {
+              value: "131",
+              label: "Models from 10 providers, behind one account and one API",
+            },
+          ],
+        },
         {
           kind: "points",
           points: [

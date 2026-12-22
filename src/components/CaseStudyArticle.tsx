@@ -137,6 +137,20 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                       </ul>
                     );
                   }
+                  if (block.kind === "impact") {
+                    return (
+                      <ul key={key} className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                        {block.stats.map(({ value, label }) => (
+                          <li key={value} className="rounded-card bg-ink-soft p-6">
+                            <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
+                              {value}
+                            </p>
+                            <p className="mt-2 text-body text-ink/70">{label}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
                   if (block.kind === "stats") {
                     return (
                       <div key={key}>
