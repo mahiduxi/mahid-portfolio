@@ -157,11 +157,6 @@ export const apioneStory = {
           nav: "131 models, one catalog",
         },
         {
-          kind: "motion",
-          file: "w5",
-          alt: "The models catalog narrowing from 131 models to 6 with a vendor filter and search",
-        },
-        {
           kind: "split",
           title: "Choose a price tier per model",
           body: "Each model page compares access tiers by price and uptime, so people pick a route with the numbers in front of them.",

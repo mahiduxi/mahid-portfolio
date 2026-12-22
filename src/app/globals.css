@@ -213,7 +213,7 @@
 
 /*
  * Films settling as they scroll in (SettleOnScroll.tsx). Paused at 104% until they arrive;
- * once played the animation lets go, so hover zooms work as usual.
+ * once played the animation lets go of the scale.
  */
 [data-settle="wait"],
 [data-settle="in"] {

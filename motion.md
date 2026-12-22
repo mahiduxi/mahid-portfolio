@@ -42,7 +42,7 @@ Added to `globals.css`, so every animation uses the same curves and timings.
 | `--duration-ui`     | `250ms`                           | Menu, toast, small popovers               |
 | `--duration-exit`   | `150ms`                           | Anything leaving                          |
 | `--duration-reveal` | `600ms`                           | Scroll reveals, hero entrance             |
-| `--duration-image`  | `600ms`                           | Image zoom on card hover                  |
+| `--duration-image`  | `600ms`                           | Image zoom on the showreel hover          |
 
 Why custom curves: the browser's built-in `ease-out` is weak. These start fast, so the interface responds instantly, and settle softly.
 
@@ -89,11 +89,10 @@ Why custom curves: the browser's built-in `ease-out` is weak. These start fast, 
 
 | Element             | Motion                                                      |
 | ------------------- | ----------------------------------------------------------- |
-| Cover image / video | Zooms to 103%, 600ms `--ease-out` (now 700ms, weaker curve) |
+| Cover image / video | None. The zoom was removed on December 23, 2026 (Mahid)       |
 | "View Case Study"   | White becomes ink with white text, 150ms                    |
-| Leaving the card    | Same, but 400ms back (slightly faster than entering)        |
 
-**Why:** signals "this whole card is clickable" without moving the layout. Already built; this tunes the timing. Phones never see hover effects (Tailwind already limits them to real pointers).
+**Why:** signals "this whole card is clickable" without moving the layout. Phones never see hover effects (Tailwind already limits them to real pointers).
 
 ### M6 — Nav links and Contact button
 
@@ -141,7 +140,7 @@ Replaces today's blanket "turn every transition off" rule with a gentler one:
 | With "reduce motion" on | Behavior                                                 |
 | ----------------------- | -------------------------------------------------------- |
 | Hero entrance, reveals  | None: content is simply there                            |
-| Movement and scaling    | None (including card zoom and press scaling)             |
+| Movement and scaling    | None (including press scaling)                           |
 | Color and opacity fades | Kept, at most 150ms (they help comprehension, no motion) |
 | Loop videos             | Never play; the still image stays (already built)        |
 
@@ -162,7 +161,7 @@ Replaces today's blanket "turn every transition off" rule with a gentler one:
 | ------------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
 | Tailwind's default `ease-out` everywhere          | `--ease-out` custom curve                     | The default curve feels sluggish at the start      |
 | Buttons: one 200ms transition for color and press | Press 160ms `--ease-out`, colors 150ms `ease` | Press feedback should be faster than color changes |
-| Card image zoom 700ms both ways                   | 600ms in, 400ms out                           | Exits faster than entrances                        |
+| Card image zoom 700ms both ways                   | Removed (December 23, 2026)                   | The cover films already move                       |
 | Mobile menu 300ms open and close                  | 250ms open, 150ms close                       | Snappier; closing shouldn't keep people waiting    |
 | Play button hover scale 110%                      | 106%                                          | 110% reads as a jump, not a response               |
 | Global reduced-motion rule kills every transition | Targeted rule (M12)                           | Reduced motion means gentler, not broken feedback  |
