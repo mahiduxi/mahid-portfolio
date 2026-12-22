@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/work/**": ["./src/content/case-studies/**/*", "./src/assets/fonts/*"],
   },
+  // sharp (19 MB) is only used while building: share images and icons are prebuilt, and Vercel
+  // resizes photos with its own service. Leaving it out keeps the server functions small.
+  outputFileTracingExcludes: {
+    "/**": ["./node_modules/sharp/**/*", "./node_modules/@img/**/*"],
+  },
   images: {
     // AVIF first (smallest), WebP fallback. PLAN.md section 8.
     formats: ["image/avif", "image/webp"],

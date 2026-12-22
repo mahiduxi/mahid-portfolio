@@ -34,6 +34,8 @@ export const ogFonts = [
 export function publicImageDataUrl(src: string) {
   const ext = src.split(".").pop()?.toLowerCase();
   const type = ext === "png" ? "image/png" : ext === "svg" ? "image/svg+xml" : "image/jpeg";
-  const data = readFileSync(join(process.cwd(), "public", src));
+  // turbopackIgnore: these images are only read while building. Without it, every file in
+  // public/ (videos included) is packed into each server function on Vercel.
+  const data = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), "public", src));
   return `data:${type};base64,${data.toString("base64")}`;
 }
