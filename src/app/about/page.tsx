@@ -5,7 +5,6 @@ import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 import { ButtonPill } from "@/components/ButtonPill";
 import { JsonLd } from "@/components/JsonLd";
-import { ScrollMotion } from "@/components/ScrollMotion";
 import { pageMetadata, profilePageSchema } from "@/lib/seo";
 import {
   aboutBio,
@@ -32,10 +31,7 @@ export default function AboutPage() {
     <main id="main" className="container-page flex-1 pt-8 pb-section sm:pt-14 lg:pt-17.5">
       <JsonLd data={profilePageSchema()} />
       <div className="mx-auto max-w-reading">
-        <h1
-          data-split
-          className="mx-auto max-w-[900px] text-center text-heading-md font-medium text-balance sm:text-heading"
-        >
+        <h1 className="mx-auto max-w-[900px] text-center text-heading-md font-medium text-balance sm:text-heading">
           {aboutStatement}
         </h1>
 
@@ -48,7 +44,7 @@ export default function AboutPage() {
             fill
             priority
             sizes="(min-width: 1080px) 900px, 100vw"
-            className="load-settle object-cover"
+            className="animate-settle object-cover"
             style={{ objectPosition: "50% 51.47%" }}
           />
         </div>
@@ -57,47 +53,37 @@ export default function AboutPage() {
           aria-labelledby="know-me"
           className="mt-9 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:mt-12.5 lg:grid-cols-[1fr_2fr] lg:gap-0"
         >
-          <h2 id="know-me" data-reveal className="text-heading-md font-medium">
+          <h2 id="know-me" className="text-heading-md font-medium">
             Know me
           </h2>
 
           <div className="min-w-0 lg:pt-1">
-            <div
-              data-reveal
-              data-reveal-delay="0.08"
-              className="flex flex-col gap-4 text-body text-ink sm:gap-6"
-            >
+            <div className="flex flex-col gap-4 text-body text-ink sm:gap-6">
               {aboutBio.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
-            <div
-              data-reveal="stagger"
-              className="mt-9 flex flex-col gap-8 sm:mt-15 sm:flex-row sm:justify-between sm:gap-6"
-            >
+            <div className="mt-9 flex flex-col gap-8 sm:mt-15 sm:flex-row sm:justify-between sm:gap-6">
               <Timeline title="Experience" entries={experience} />
               <Timeline title="Education" entries={education} />
             </div>
 
             {isResumeAvailable && (
-              <div data-reveal>
-                <ButtonPill
-                  href="/resume"
-                  target="_blank"
-                  rel="noopener"
-                  variant="dark"
-                  className="mt-12 w-40 sm:mt-13.5"
-                >
-                  Resume
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </ButtonPill>
-              </div>
+              <ButtonPill
+                href="/resume"
+                target="_blank"
+                rel="noopener"
+                variant="dark"
+                className="mt-12 w-40 sm:mt-13.5"
+              >
+                Resume
+                <span className="sr-only"> (opens in a new tab)</span>
+              </ButtonPill>
             )}
           </div>
         </section>
       </div>
-      <ScrollMotion />
     </main>
   );
 }

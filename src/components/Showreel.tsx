@@ -15,14 +15,11 @@ export function Showreel() {
 
   return (
     <section aria-labelledby="showreel-heading" className="container-page">
-      <h2 id="showreel-heading" data-split className="text-heading-lg leading-[1.04] font-semibold">
+      <h2 id="showreel-heading" className="text-heading-lg leading-[1.04] font-semibold">
         Here’s your showreel!
       </h2>
 
-      <div
-        data-reveal="wipe"
-        className="relative mt-6 grid aspect-[3/2] place-items-center overflow-hidden rounded-card bg-showreel-placeholder sm:mt-7.5"
-      >
+      <div className="relative mt-6 grid aspect-[3/2] place-items-center overflow-hidden rounded-card bg-showreel-placeholder sm:mt-7.5">
         {playbackId ? (
           <ShowreelPlayer
             playbackId={playbackId}

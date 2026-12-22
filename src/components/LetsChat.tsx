@@ -11,12 +11,11 @@ export function LetsChat() {
     >
       <h2
         id="contact-heading"
-        data-split
         className="text-heading-md font-semibold text-subtext sm:text-heading-lg"
       >
         Let’s Chat!
       </h2>
-      <div data-reveal data-reveal-delay="0.15" className="mt-3 sm:mt-5">
+      <div className="mt-3 sm:mt-5">
         <EmailCopy email={site.email} />
       </div>
     </section>

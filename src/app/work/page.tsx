@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { ScrollMotion } from "@/components/ScrollMotion";
+import { SettleOnScroll } from "@/components/SettleOnScroll";
 import { Showreel } from "@/components/Showreel";
 import { WorkSection } from "@/components/WorkSection";
 import { getPortfolioCaseStudies } from "@/lib/case-studies";
@@ -29,7 +29,7 @@ export default function WorkPage() {
         priorityFirst
       />
       <Showreel />
-      <ScrollMotion />
+      <SettleOnScroll />
     </main>
   );
 }
