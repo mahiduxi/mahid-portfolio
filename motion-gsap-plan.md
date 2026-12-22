@@ -3,6 +3,7 @@
 Status: approved and built, 22 Dec 2026. Implementation: `src/lib/motion.ts` + CSS load utilities in `globals.css`; rules in GSAP-MOTION.md.
 
 Changes made while building:
+
 - Page-load motion (hero lines, portrait and cover settle) is pure CSS, so it starts on first paint and can't slow loading.
 - About portrait settles but has no scroll drift (drifting needs the photo enlarged, which would visibly jump when the script starts).
 - The top card on Work settles and its text rises on load; the wipe plays for cards that scroll in.
@@ -24,24 +25,24 @@ It's the one place where motion carries weight, because the cards are what the s
 
 ## Page by page
 
-| Page / section | Motion | Kind | Phones |
-|---|---|---|---|
-| **Home: hero** | On load, once: "Hello! I'm Mahid." rises line by line from a mask (SplitText, 85ms stagger), the hero line follows, and the portrait settles from 104% to 100%. All of it is legible in under 1.4s. | load | yes |
-| Home: hero, scrolling away | The portrait drifts slightly slower than the page (parallax) | parallax | no |
-| Home: "The work" | Heading rises | reveal | yes |
-| **Home / Work: cards** | Signature wipe (above) | clip-wipe | simplified fade-up |
-| Home: Let's Chat | "Let's Chat!" and the email rise from a mask as one group | reveal | yes |
-| Work: showreel | Frame wipes open like the cards | clip-wipe | fade-up |
-| About: statement | Lines rise from a mask on load | load | yes |
-| About: portrait | Settles from 104% to 100% and drifts slightly on scroll | parallax | settle only |
-| About: Know me, timeline | Heading and bio rise as one unit; Experience and Education columns follow 100ms apart | reveal | yes |
-| Case study: header | Title rises from a mask; the cover settles from 104% to 100% (kept visible so loading speed isn't hurt) | load | yes |
-| Case study: role, timeline, platform row | Four items rise 60ms apart | reveal | yes |
-| Case study: each section intro | Label, heading and paragraphs rise as one unit | reveal | yes |
-| Case study: images and videos | Rise 24px with a slow settle inside the frame | reveal | rise only |
-| Case study: three-point rows | Points rise 80ms apart | reveal | yes |
-| Sumivy: stats (13%, 12%, $2,408) | Numbers count up once when they come into view | counter | yes |
-| "View next case study" | Rises with a slight scale | reveal | yes |
+| Page / section                           | Motion                                                                                                                                                                                              | Kind      | Phones             |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------ |
+| **Home: hero**                           | On load, once: "Hello! I'm Mahid." rises line by line from a mask (SplitText, 85ms stagger), the hero line follows, and the portrait settles from 104% to 100%. All of it is legible in under 1.4s. | load      | yes                |
+| Home: hero, scrolling away               | The portrait drifts slightly slower than the page (parallax)                                                                                                                                        | parallax  | no                 |
+| Home: "The work"                         | Heading rises                                                                                                                                                                                       | reveal    | yes                |
+| **Home / Work: cards**                   | Signature wipe (above)                                                                                                                                                                              | clip-wipe | simplified fade-up |
+| Home: Let's Chat                         | "Let's Chat!" and the email rise from a mask as one group                                                                                                                                           | reveal    | yes                |
+| Work: showreel                           | Frame wipes open like the cards                                                                                                                                                                     | clip-wipe | fade-up            |
+| About: statement                         | Lines rise from a mask on load                                                                                                                                                                      | load      | yes                |
+| About: portrait                          | Settles from 104% to 100% and drifts slightly on scroll                                                                                                                                             | parallax  | settle only        |
+| About: Know me, timeline                 | Heading and bio rise as one unit; Experience and Education columns follow 100ms apart                                                                                                               | reveal    | yes                |
+| Case study: header                       | Title rises from a mask; the cover settles from 104% to 100% (kept visible so loading speed isn't hurt)                                                                                             | load      | yes                |
+| Case study: role, timeline, platform row | Four items rise 60ms apart                                                                                                                                                                          | reveal    | yes                |
+| Case study: each section intro           | Label, heading and paragraphs rise as one unit                                                                                                                                                      | reveal    | yes                |
+| Case study: images and videos            | Rise 24px with a slow settle inside the frame                                                                                                                                                       | reveal    | rise only          |
+| Case study: three-point rows             | Points rise 80ms apart                                                                                                                                                                              | reveal    | yes                |
+| Sumivy: stats (13%, 12%, $2,408)         | Numbers count up once when they come into view                                                                                                                                                      | counter   | yes                |
+| "View next case study"                   | Rises with a slight scale                                                                                                                                                                           | reveal    | yes                |
 
 ## Deliberately no animation
 
