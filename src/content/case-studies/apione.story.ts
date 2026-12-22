@@ -277,6 +277,8 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p1",
+          nativeAspect: true,
+          webm: true,
           alt: "A prompt is sent from the composer and an answer streams into the conversation",
         },
         {
@@ -288,6 +290,8 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p2",
+            nativeAspect: true,
+            webm: true,
             alt: "A user switches models and continues the same conversation",
           },
         },
@@ -336,6 +340,8 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p5",
+            nativeAspect: true,
+            webm: true,
             alt: "The workspace creates a demo API key and updates the list",
           },
         },
@@ -379,6 +385,8 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p6",
+          nativeAspect: true,
+          webm: true,
           alt: "The usage screen filters requests and shows spend and the request log",
         },
         {
@@ -388,6 +396,8 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p7",
+            nativeAspect: true,
+            webm: true,
             alt: "A billing dialog demonstrates adding credit to the APIONE balance",
           },
         },
