@@ -77,22 +77,25 @@ export function CaseStudyMedia({
     const { width, height, blurDataURL } = requireMedia(src);
     return (
       <figure
-        className={`relative isolate overflow-hidden rounded-card bg-ink-soft ${figure.square ? "aspect-square" : "aspect-[8/5]"}`}
+        className={`relative isolate video-frame overflow-hidden rounded-card bg-ink-soft ${figure.square ? "aspect-square" : "aspect-[8/5]"}`}
         style={figure.nativeAspect ? { aspectRatio: `${width} / ${height}` } : undefined}
       >
-        <Image
-          src={src}
-          alt={figure.alt}
-          fill
-          sizes={split ? "(min-width: 768px) 440px, 94vw" : "(min-width: 1024px) 900px, 94vw"}
-          className="object-cover"
-          placeholder={blurDataURL ? "blur" : "empty"}
-          blurDataURL={blurDataURL}
-        />
-        <LoopVideo
-          mp4={`${directory}/${figure.file}.mp4`}
-          webm={figure.webm ? `${directory}/${figure.file}.webm` : undefined}
-        />
+        <div className="media-bleed">
+          <Image
+            src={src}
+            alt={figure.alt}
+            fill
+            sizes={split ? "(min-width: 768px) 440px, 100vw" : "(min-width: 1024px) 900px, 100vw"}
+            quality={90}
+            className="object-cover"
+            placeholder={blurDataURL ? "blur" : "empty"}
+            blurDataURL={blurDataURL}
+          />
+          <LoopVideo
+            mp4={`${directory}/${figure.file}.mp4`}
+            webm={figure.webm ? `${directory}/${figure.file}.webm` : undefined}
+          />
+        </div>
       </figure>
     );
   }

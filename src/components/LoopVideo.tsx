@@ -17,7 +17,8 @@ type LoopVideoProps = {
  * - Defers loading with preload="none" until playback starts.
  * - Loops in view and rewinds when scrolled off screen.
  * - Never plays with "reduce motion" or Data Saver on: the poster stays.
- * - Keeps the opening frame visible until the video starts playing.
+ * - Starts downloading 600px before it enters the screen, so it plays on arrival.
+ * - Keeps the opening frame visible until the video plays, then crossfades (300ms).
  */
 export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -57,6 +58,18 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
       if (!inView && video.currentTime > 0) video.currentTime = 0;
     };
 
+    // Start downloading shortly before the video scrolls into view, so it plays on arrival.
+    const preloader = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          video.preload = "auto";
+          preloader.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    preloader.observe(video);
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1);
@@ -71,6 +84,7 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
     document.addEventListener("visibilitychange", updatePlayback);
     return () => {
       observer.disconnect();
+      preloader.disconnect();
       video.removeEventListener("seeked", updatePlayback);
       document.removeEventListener("visibilitychange", updatePlayback);
       video.pause();
@@ -94,11 +108,12 @@ export function LoopVideo({ mp4, webm, focus, fit = "cover", className = "" }: L
         }
       }}
       onPause={({ currentTarget }) => currentTarget.removeAttribute("data-playing")}
-      className={`absolute inset-0 size-full ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 data-playing:opacity-100 ${className}`}
+      className={`pointer-events-none absolute inset-0 size-full bg-transparent ${fit === "contain" ? "object-contain" : "object-cover"} opacity-0 transition-opacity duration-300 ease-out data-playing:opacity-100 ${className}`}
       style={{ objectPosition: focus ?? "50% 50%" }}
     >
-      {webm && <source src={webm} type="video/webm" />}
+      {/* H.264 first: hardware-decoded and smooth in every browser. WebM is the fallback. */}
       <source src={mp4} type="video/mp4" />
+      {webm && <source src={webm} type="video/webm" />}
     </video>
   );
 }

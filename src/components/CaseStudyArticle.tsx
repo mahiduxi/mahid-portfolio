@@ -48,31 +48,34 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               </h1>
             </div>
             <figure
-              className="relative isolate w-full overflow-hidden rounded-card bg-ink-soft"
+              className="relative isolate w-full video-frame overflow-hidden rounded-card bg-ink-soft"
               style={{
                 aspectRatio: isNiceCloud
                   ? `${study.cover.width} / ${study.cover.height}`
                   : (story.coverAspect ?? (wideLayout ? "900 / 506" : "3 / 2")),
               }}
             >
-              <Image
-                src={study.cover.image}
-                alt={study.cover.alt}
-                fill
-                preload
-                sizes="(min-width: 1024px) 900px, 94vw"
-                className={isNiceCloud ? "object-contain" : "object-cover"}
-                placeholder={study.cover.blurDataURL ? "blur" : "empty"}
-                blurDataURL={study.cover.blurDataURL}
-              />
-              {study.cover.video && (
-                <LoopVideo
-                  mp4={study.cover.video}
-                  webm={study.cover.videoWebm}
-                  focus={study.cover.focus}
-                  fit={isNiceCloud ? "contain" : "cover"}
+              <div className="media-bleed">
+                <Image
+                  src={study.cover.image}
+                  alt={study.cover.alt}
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 900px, 100vw"
+                  quality={90}
+                  className={isNiceCloud ? "object-contain" : "object-cover"}
+                  placeholder={study.cover.blurDataURL ? "blur" : "empty"}
+                  blurDataURL={study.cover.blurDataURL}
                 />
-              )}
+                {study.cover.video && (
+                  <LoopVideo
+                    mp4={study.cover.video}
+                    webm={study.cover.videoWebm}
+                    focus={study.cover.focus}
+                    fit={isNiceCloud ? "contain" : "cover"}
+                  />
+                )}
+              </div>
             </figure>
           </header>
 
