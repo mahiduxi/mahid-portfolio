@@ -37,7 +37,7 @@ export function EmailCopy({ email }: EmailCopyProps) {
     <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
       <a
         href={`mailto:${email}`}
-        className="max-w-full text-display-xl font-semibold wrap-anywhere text-ink decoration-2 underline-offset-[0.12em] hover:underline max-sm:[font-size:clamp(1.9375rem,9vw,3.3125rem)] sm:whitespace-nowrap"
+        className="max-w-full text-display-xl font-semibold wrap-anywhere text-ink transition-colors duration-150 ease-soft hover:text-accent focus-visible:text-accent max-sm:[font-size:clamp(1.9375rem,9vw,3.3125rem)] sm:whitespace-nowrap"
       >
         {email}
       </a>

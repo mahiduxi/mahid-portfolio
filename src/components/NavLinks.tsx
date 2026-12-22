@@ -57,10 +57,14 @@ export function NavLinkList({
               className={
                 layout === "bar"
                   ? `touch-target inline-flex px-1 py-1.5 text-ui transition-colors duration-150 ease-soft ${
-                      active ? "text-accent" : "text-ink hover:text-ink/60"
+                      active
+                        ? "text-accent"
+                        : "text-ink hover:text-accent focus-visible:text-accent"
                     }`
                   : `inline-flex py-1 text-heading font-medium transition-colors duration-150 ease-soft ${
-                      active ? "text-accent" : "text-ink hover:text-ink/60"
+                      active
+                        ? "text-accent"
+                        : "text-ink hover:text-accent focus-visible:text-accent"
                     }`
               }
             >
