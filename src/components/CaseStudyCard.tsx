@@ -30,11 +30,15 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
+      data-card
       className={`group relative isolate flex min-w-0 video-frame flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
     >
       <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas sm:aspect-video md:aspect-auto md:before:block md:before:aspect-[32/27]">
         <div
-          className={`media-bleed ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
+          data-card-film
+          // Priority card (top of Work, on screen at load): the film settles and the text rises
+          // with the page (CSS). The image never fades, so it shows as early as possible.
+          className={`media-bleed ${priority ? "load-settle" : ""} ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
         >
           <Image
             src={cover.image}
@@ -55,7 +59,8 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       </div>
 
       <div
-        className={`flex min-w-0 flex-1 flex-col p-5 sm:px-7 md:justify-center md:px-6 md:py-7 lg:py-10 lg:pl-10 xl:pl-15 ${isNiceCloud ? "xl:pr-6" : "xl:pr-12"}`}
+        data-card-text
+        className={`flex min-w-0 flex-1 flex-col p-5 ${priority ? "load-rise [--delay:150ms]" : ""} sm:px-7 md:justify-center md:px-6 md:py-7 lg:py-10 lg:pl-10 xl:pl-15 ${isNiceCloud ? "xl:pr-6" : "xl:pr-12"}`}
       >
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink-soft md:size-9">

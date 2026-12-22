@@ -31,7 +31,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     return (
       <main id="main" className="flex-1 scroll-mt-20">
         <JsonLd data={caseStudySchema(study)} />
-        <CaseStudyArticle study={study} story={study.story} />
+        {/* Keyed by slug: moving between case studies mounts a fresh article for the motion layer. */}
+        <CaseStudyArticle key={study.slug} study={study} story={study.story} />
       </main>
     );
   }

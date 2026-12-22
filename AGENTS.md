@@ -5,7 +5,7 @@ Personal product design portfolio. Full plan, responsive spec and launch checkli
 ## Stack
 
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS v4. Every page statically generated. Hosted on Vercel.
-- Content: all editable content lives in `src/content/` — case studies as MDX with YAML frontmatter, About and Resume as TS. Showreel: Mux (`site.showreelPlaybackId`). Motion: CSS first, `motion` only when CSS can't.
+- Content: all editable content lives in `src/content/` — case studies as MDX with YAML frontmatter, About and Resume as TS. Showreel: Mux (`site.showreelPlaybackId`). Motion: GSAP + ScrollTrigger + SplitText with Lenis smooth scroll (`src/lib/motion.ts`), CSS for page-load and hover. **Read GSAP-MOTION.md before any animation work.**
 - Font: Hanken Grotesk via `next/font/google` (self-hosted at build, variable `--font-hanken`).
 
 ## Structure

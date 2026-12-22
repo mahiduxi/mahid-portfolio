@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
+import { motionGateScript } from "@/lib/motion-gate";
 import { isLive, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -36,7 +37,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={hanken.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the motion gate and Lenis add classes to <html> before hydration.
+    <html
+      lang="en"
+      className={hanken.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionGateScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
