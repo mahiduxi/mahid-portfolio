@@ -27,10 +27,14 @@ export function WorkSection({
   return (
     <section aria-labelledby="work-heading" className={`container-page ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <Heading id="work-heading" className="text-heading-lg leading-[1.04] font-semibold">
+        <Heading
+          id="work-heading"
+          data-split
+          className="text-heading-lg leading-[1.04] font-semibold"
+        >
           The work
         </Heading>
-        {aside && <p className="pb-1 text-body text-ink/70">{aside}</p>}
+        {aside && <p className="load-rise pb-1 text-body text-ink/70 [--delay:200ms]">{aside}</p>}
       </div>
 
       {studies.length > 0 ? (

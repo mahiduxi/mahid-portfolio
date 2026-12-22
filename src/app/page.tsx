@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { LetsChat } from "@/components/LetsChat";
+import { ScrollMotion } from "@/components/ScrollMotion";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import { WorkSection } from "@/components/WorkSection";
 import { getPortfolioCaseStudies } from "@/lib/case-studies";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <WorkSection studies={getPortfolioCaseStudies()} className="pt-section" />
         <LetsChat />
+        <ScrollMotion />
       </main>
     </PortfolioLayout>
   );
