@@ -11,14 +11,17 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="container-page grid grid-cols-1 gap-4 pt-8 sm:gap-6 sm:pt-14 md:grid-cols-[minmax(0,679fr)_minmax(0,581fr)] md:gap-0 lg:pt-20"
+      className="container-page grid grid-cols-1 gap-7 pt-8 sm:gap-8 sm:pt-14 md:grid-cols-[minmax(0,679fr)_minmax(0,581fr)] md:gap-0 lg:pt-20"
     >
       <h1 id="hero-heading" className="text-display font-semibold">
         <span className="block">Hello!</span> I’m <span className="lg:block">Mahid.</span>
       </h1>
 
       <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:-ml-1.25 lg:gap-9">
-        <p className="max-w-[581px] text-heading-md text-ink">{site.heroLine}</p>
+        {/* Stacked layout: 2px smaller and more open than the heading token, so it reads as text. */}
+        <p className="max-w-[581px] text-heading-md text-ink max-md:text-[length:calc(var(--text-heading-md)-2px)] max-md:leading-[1.2] max-md:tracking-[-0.03em] max-md:text-pretty">
+          {site.heroLine}
+        </p>
 
         {/* Match the Figma crop of the 705px-wide portrait within the 581px frame. */}
         <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:aspect-[581/400] lg:ml-1.25">
