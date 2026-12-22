@@ -26,6 +26,8 @@ type CaseStudyBlock =
   | CaseStudyFigure
   /** Large figures with numbered sources, listed as footnotes under them. */
   | { kind: "stats"; stats: CaseStudyStat[]; sources: CaseStudySource[] }
+  /** Outcome metrics on panels, reported by the project itself (no outside source). */
+  | { kind: "impact"; stats: Omit<CaseStudyStat, "source">[] }
   /** A diagram built in HTML (real text, not an image). */
   | { kind: "visual"; name: "sumivy-cost-map" }
   | ({ kind: "text"; title: string; body: string } & Anchor)
@@ -81,6 +83,9 @@ export function storyMarkdown(story: CaseStudyStory) {
         }
         if (block.kind === "points") {
           return [block.points.map(({ title, body }) => `- ${title}. ${body}`).join("\n")];
+        }
+        if (block.kind === "impact") {
+          return [block.stats.map(({ value, label }) => `- ${value}: ${label}`).join("\n")];
         }
         if (block.kind === "stats") {
           return [
