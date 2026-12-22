@@ -19,7 +19,7 @@ export function Hero() {
 
       <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:-ml-1.25 lg:gap-9">
         {/* Stacked layout: 2px smaller and more open than the heading token, so it reads as text. */}
-        <p className="max-w-[581px] text-heading-md text-ink max-md:text-[length:calc(var(--text-heading-md)-2px)] max-md:leading-[1.2] max-md:tracking-[-0.03em] max-md:text-pretty">
+        <p className="max-w-[581px] text-heading-md text-ink max-md:text-[length:calc(var(--text-heading-md)-2px)] max-md:leading-[1.12] max-md:tracking-[-0.03em] max-md:text-pretty">
           {site.heroLine}
         </p>
 
