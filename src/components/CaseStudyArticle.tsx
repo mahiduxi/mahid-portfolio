@@ -18,8 +18,13 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
   // The last case study points back to the first, so every page ends on "View next case study".
   const index = studies.findIndex(({ slug }) => slug === study.slug);
   const next = studies.length > 1 ? studies[(index + 1) % studies.length] : undefined;
+  // Titles with a fixed line break on tablet and desktop.
   const [titleStart, titleEnd] =
-    study.slug === "apione" ? study.title.split(/ (?=AI model$)/) : [study.title];
+    study.slug === "apione"
+      ? study.title.split(/ (?=AI model$)/)
+      : isNiceCloud
+        ? study.title.split(/ (?=topped up in RMB$)/)
+        : [study.title];
   const details = [
     ["Role", study.role],
     ...(story.collaborators ? [["Collaborators", story.collaborators]] : []),
@@ -33,7 +38,9 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
       <div className="container-page xl:col-start-1 xl:row-start-1 xl:grid xl:grid-cols-[10.75rem_minmax(0,var(--container-reading))] xl:gap-x-12 2xl:gap-x-18.75">
         <article className="mx-auto w-full max-w-reading min-w-0 xl:col-start-2">
           <header className="flex flex-col items-center gap-5 sm:gap-10">
-            <div className="flex w-full max-w-prose min-w-0 flex-col gap-2.5 text-center">
+            <div
+              className={`flex w-full min-w-0 flex-col gap-2.5 text-center ${isNiceCloud ? "max-w-reading" : "max-w-prose"}`}
+            >
               <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
@@ -157,7 +164,8 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                             <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
                               {value}
                             </p>
-                            <p className="mt-2 text-body text-ink/70">{label}</p>
+                            {/* Runs 6px into the card's padding so labels keep to three lines, as in Figma. */}
+                            <p className="mt-2 -mr-1.5 text-body text-ink/70">{label}</p>
                           </li>
                         ))}
                       </ul>

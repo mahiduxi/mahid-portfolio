@@ -12,7 +12,11 @@ function header() {
   return [`# ${site.name}`, "", `> ${site.tagline}`, ""];
 }
 
-const socialLabels: Record<string, string> = { linkedin: "LinkedIn", x: "X" };
+const socialLabels: Record<string, string> = {
+  linkedin: "LinkedIn",
+  x: "X",
+  dribbble: "Dribbble",
+};
 
 function contactLines() {
   return [

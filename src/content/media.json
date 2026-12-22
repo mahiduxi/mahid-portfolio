@@ -4,7 +4,12 @@
     "height": 275,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAECAYAAACHtL/sAAAACXBIWXMAAAFiAAABEwAeBKhyAAAAAXNSR0IB2cksfwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABGdBTUEAALGPC/xhBQAAAE1JREFUeJydzlEKwCAMA9De/6YtFIpgrVTNnCdwC7yP/IQQM48NIgJVxW1aayilDDKzU3rvx5estUC1VmQm5py/0L6RG94n7n7GbkVEPqdI+6KpZDxpAAAAAElFTkSuQmCC"
   },
-  "/case-studies/apione/cover-idea-to-video-v2-opening.jpg": {
+  "/case-studies/apione/card-cover-opening.jpg": {
+    "width": 1280,
+    "height": 1280,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAcElEQVR4nGP4dK6DJMQwgjV8ONf56UL350sTsSKgFEgBsoan55b8f3/058+ff//+/Y8JPp0AKsDQ8OEYXMHv379//fr148ePt2/ffvny5cfD7egagDZ+PN/18fzED+cmABGQAUEwbhe6kwZhsA4mDQA0w1VTU+XukgAAAABJRU5ErkJggg=="
+  },
+  "/case-studies/apione/cover-v3-opening.jpg": {
     "width": 1920,
     "height": 1200,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAZUlEQVR4nGP4dK6DJMRALw0fznV+utD9+dJErAgoBVKArOHpuSX/3x/9+fPn379//2OCTyeACjA0fDgGV/D79+9fv379+PHj7du3X758+fFwO7oGoI0fz3d9PD8RB+pCd9JgClYAb5J6UIYfzrMAAAAASUVORK5CYII="
@@ -98,11 +103,6 @@
     "width": 1120,
     "height": 1120,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAABAAAAAQBPJcTWAAAAlklEQVR4nM2R2wrDIBBE8///KVIRL/FuG5PRxpALfWgh0PMg66zDzuIwfsnwhwZjjBCCUiql9N6HELYz5/zqxBgh4nE1oMId6rQDBuec74RGNXDO0cAQxhgh5LEDium8bTUSkqSUUGmtYcMpG0opa+3zyLpDKQVD0M4N+DEd4nxh3eHa+MRPBsQ6BUWqU3HY4f6fvt2wAHM73vtGHbr6AAAAAElFTkSuQmCC"
-  },
-  "/case-studies/apione/w5-opening.jpg": {
-    "width": 1600,
-    "height": 1000,
-    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAABAAAAAQBPJcTWAAAA1klEQVR4nI2QzZaDIAyFff+dL+dKx+OmwtAqHORH0M58hS7bztxjMCS5uQmN937/Nyhu+H0VjOP48xcobmKMN3BVfHpdjF6FnLVZQwivCSTatu26bts2FOG7zcbg3xIw59y9IKVUnU8jYVpr2uME76SYpZRnwXEcV/Ut5gvKNfIkUE1X7iRuBbRADcJSUIM55wch7ZFdawOl1DRN0Pq+hwNhGAYGploIUadAIRtjySHCnaU5rbU+uOPM9RmIIPhUwGhAFA4vQ2MSnKteUn6sR5AaYwxSOL9JPc1aEYmrtgAAAABJRU5ErkJggg=="
   },
   "/case-studies/apione/w6-opening.jpg": {
     "width": 1120,
@@ -259,6 +259,11 @@
     "height": 1740,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAA6ElEQVR4nH2SwYqGMAyE+/5Pt+c9CmLFVkVrRatk/bLkR4XdQ4jNZCbTVBeiL1fINE2SUtKcc5Z1Xf8NesZxLA7C9SHLsii56zoF932X4zjkPM9HUAenn+wgQ6IwDIPUda2NTKmqSglgTdOooA2xnocDFAH7vn/YBQshaH5fQx3EGBXctk0nkEspH7t2focKYJupRmzbVkEskk34HtTD9CX5+P51cLeHEMHZapBwQ5hIyl7y1omb5/nTjCXvve6AOue/wvCHAMpD7GWZ0+OutjCzz/9i+3HX/Qt7MNt80/B+hfsLGH5xyg+5imp8IOr5mAAAAABJRU5ErkJggg=="
   },
+  "/case-studies/sumivy/card-cover-opening.jpg": {
+    "width": 1280,
+    "height": 1280,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAtklEQVR4nM2QUQuDMAyE/f+/UxCrXdu11baI7qMZiuDDHAx2D6VJ7pJcmudNNP8pCCFM0xRjTClJqJQqpSzLQui9PwmSNX5QWutxHJFRhrdtm7XWGEPYdZ1zbl1XWrwnEMuEtm2FJ+BPlbG0eFR85GFvIfqvTA8Vfd/nnHEsRkNF9MEZS4mF53k+PGCIFEMhMZ0DiHWU8KjSkfwhkF3J8uISBh/uI3sLR2gXHmzFzrjwcNv0bwUvlPbWV1acO3EAAAAASUVORK5CYII="
+  },
   "/case-studies/sumivy/check-a-receipt-opening.jpg": {
     "width": 1600,
     "height": 1032,
@@ -279,10 +284,10 @@
     "height": 1080,
     "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAjklEQVR4nKWQSQ5CIRBEuf/lPIB7IFGGMIYppYX5mu9SF5UmXV2vARFjHLVW/CJmBQ9aa0gp4ZxDKeUtesYYKKU4jJzzSfQ3wHuPlBLGGFhr7dp73wOs7H1rzvkBWGv3dgZpsLbWNvQAUez1aZGKxs1fUNf1BQghbMBxTQaPEAEnjefzakRIErXfIf79xAdeLXRB30MMIAAAAABJRU5ErkJggg=="
   },
-  "/case-studies/sumivy/cover-opening.jpg": {
-    "width": 1600,
-    "height": 1200,
-    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAr0lEQVR4nJ2Q2w6EIAxE/f//JIKyS7FcjcGdUONmEx9W54nSmZbDsNzU8CQQQkgpxRhzzr1M02TXdd22DSUz/wQKOZ6nVxdiaMO37zsROedQjuPovW+tYcSxAbVsUEqJT4QzuqUUjHh3/cVwjpD8I+i5yxhTa8UHCGjoihy8I7TOLzkYAIQrLIUJ2621gh4WLimji4nfJyEgb5VbUMKBg9ZaTOIR2wUDdZ2OC4Zb+gATpiDkmzml/AAAAABJRU5ErkJggg=="
+  "/case-studies/sumivy/cover-v2-opening.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "blurDataURL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAsklEQVR4nJ2Q2wqEMAxE/f//FLW6trVXRXTPNqAIPqzOQ2mSmSSTanqI6o3Aex9jDCGklCRUSi3Lsq4roXPuIshGu159CpBRhrfvuzFGa03YNI21dts2WpwryYS6roUn4E8p50yLcRzJ/OXBFBz6V6b7gq7r5nnGsSvwBcF5qw2l4yQ/AZ4wRIqhkJjOAcS6n1yOiSodz5UQyK7DMPDiEgaftm2FJByh3XgQlwfjxsMjfAEewSDyFQKPWwAAAABJRU5ErkJggg=="
   },
   "/case-studies/sumivy/day0-to-first-profit-opening.jpg": {
     "width": 1600,

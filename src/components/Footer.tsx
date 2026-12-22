@@ -9,6 +9,7 @@ export function Footer() {
   const socials = [
     { label: "LinkedIn", href: site.social.linkedin },
     { label: "X", href: site.social.x },
+    { label: "Dribbble", href: site.social.dribbble },
   ] as const;
 
   return (

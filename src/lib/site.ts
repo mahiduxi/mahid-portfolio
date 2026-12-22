@@ -36,5 +36,6 @@ export const site = {
   social: {
     linkedin: "https://www.linkedin.com/in/mahidmia/",
     x: "https://x.com/mahidmia7",
+    dribbble: "https://dribbble.com/mahiduxi",
   } satisfies Record<string, `https://${string}`>,
 } as const;

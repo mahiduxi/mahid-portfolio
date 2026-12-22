@@ -19,6 +19,8 @@ type CaseStudyCardProps = {
  * Mobile: media above the text panel.
  * The whole card is one link; the "View Case Study" pill is visual only.
  * With cover.video set, a muted loop plays over the poster while the card is on screen.
+ * Covers are square (cardCover): the film sits full width with its background extended above
+ * and below, so only that background is cut to fit the frame, never the film.
  */
 export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -32,10 +34,10 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       href={`/work/${study.slug}` as Route}
       className={`group relative isolate flex min-w-0 video-frame flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
     >
-      <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas sm:aspect-video md:aspect-auto md:before:block md:before:aspect-[32/27]">
+      <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas md:aspect-auto md:before:block md:before:aspect-[32/27]">
         <div
           data-settle={priority ? undefined : ""}
-          className={`media-bleed ${priority ? "animate-settle" : ""} ${isNiceCloud ? "" : "transition-transform duration-400 ease-out group-hover:duration-600 motion-safe:group-hover:scale-[1.03]"}`}
+          className={`media-bleed ${priority ? "animate-settle" : ""}`}
         >
           <Image
             src={cover.image}
