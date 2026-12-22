@@ -96,7 +96,8 @@ function requirePublicFile(src: string, key: string, file: string) {
   if (!src.startsWith("/")) {
     throw new ContentError(file, `"${key}" must start with "/" (a path inside public/).`);
   }
-  if (!fs.existsSync(path.join(process.cwd(), "public", src))) {
+  // turbopackIgnore keeps public/ out of the server functions (see src/lib/og.tsx).
+  if (!fs.existsSync(path.join(/* turbopackIgnore: true */ process.cwd(), "public", src))) {
     throw new ContentError(file, `"${key}" points to public${src}, which doesn't exist.`);
   }
 }
