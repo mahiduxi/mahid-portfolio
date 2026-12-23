@@ -60,7 +60,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 - Every page exports `metadata` (or `generateMetadata`) built with `pageMetadata()` from `src/lib/seo.ts`, and renders the matching JSON-LD with `<JsonLd>`.
 - Never state facts that aren't in `src/content/` or `src/lib/site.ts` (FAQ, structured data, llms.txt): answer engines quote them.
 - Indexing, sitemap and llms files follow `isLive`; don't bypass it.
-- `public/google7a7dd373a4a6ad31.html` proves ownership to Google Search Console. Never delete or rename it.
+- `public/googlee4b2e0bcf75b5458.html` proves ownership to Google Search Console. Never delete or rename it.
 - When a case study's text or media changes, set `publication.updated` in its `.story.ts` to that day: the sitemap and structured data use it.
 - New or changed images and videos need alt text that matches what is actually shown. Case study videos also need `durationSeconds`.
 
