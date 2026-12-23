@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * The approved résumé (Figma frame 572:438), with its original document layout.
+ * The approved résumé (Figma frame 575:609), with its original document layout.
  */
 export default function ResumePage() {
   if (!isResumeAvailable) notFound();

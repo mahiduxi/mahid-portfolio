@@ -1,7 +1,7 @@
 import { isLive } from "@/lib/site";
 
 /**
- * Approved resume content (Figma "Resume" page, frame 572:438).
+ * Approved resume content (Figma "Design" page, frame 575:609).
  * Update the downloadable PDF whenever the resume content changes.
  */
 export const resumePlaceholder = false;
@@ -30,10 +30,10 @@ export const resumeExperience: ResumeJob[] = [
   },
   {
     title: "Product Designer",
-    company: "Apione · B2B data API · Freelance",
+    company: "Apione · AI model gateway · Freelance",
     dates: "2026 - 2026",
     highlights: [
-      "Designed the developer dashboard for a B2B data enrichment API covering GCC and MENA companies, cutting time to first successful call from 40 to under 10 minutes.",
+      "Designed a multi-model workspace where users chat, create images and video, and switch between 131 models from 10 providers mid-conversation without losing context.",
       "Designed credit based plans and a live usage view so teams see their spend before they hit limits, which lifted free to paid upgrades by 18%.",
       "Created the MCP setup flow that lets AI agents pull company, people and email data with one API key. 1 in 4 new accounts now use it.",
     ],
