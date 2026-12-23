@@ -12,7 +12,13 @@ export const nicecloudStory = {
   mediaDirectory: "/case-studies/nicecloud",
   layout: "wide",
   outlineSize: "regular",
-  publication: { date: "2026-12-13", clientUrl: "https://nicecloud.com", shareCover: true },
+  coverDurationSeconds: 11,
+  publication: {
+    date: "2026-12-13",
+    updated: "2026-12-23",
+    clientUrl: "https://nicecloud.com",
+    shareCover: true,
+  },
   sections: [
     {
       anchor: "overview",
@@ -37,12 +43,16 @@ export const nicecloudStory = {
             { title: "No sign-up", body: "Guest checkout: an email or phone number is enough." },
           ],
         },
-        still("homepage.webp", "NiceCloud homepage with the quick top-up card", {
-          width: 900,
-          height: 820,
-          inset: 24,
-          crop: true,
-        }),
+        still(
+          "homepage.webp",
+          "NiceCloud homepage: “Global cloud accounts. Pay locally, pay less.” above the quick top-up card",
+          {
+            width: 900,
+            height: 820,
+            inset: 24,
+            crop: true,
+          },
+        ),
       ],
     },
     {
@@ -100,7 +110,7 @@ export const nicecloudStory = {
           figure: motion(
             "price-in-yuan",
             5.8,
-            "Top-up card showing a ¥36,000 price and $5,150 in cloud credit",
+            "Top-up card where choosing $5,000 changes the price to ¥36,000 and the credit to $5,150",
           ),
         },
       ],
@@ -121,7 +131,7 @@ export const nicecloudStory = {
           figure: motion(
             "choose-a-cloud",
             8,
-            "Cloud dropdown listing seven providers and the savings for each",
+            "Cloud picker listing seven providers, where choosing Alibaba Cloud changes the saving from up to 20% to up to 30%",
           ),
         },
         {
@@ -131,7 +141,7 @@ export const nicecloudStory = {
           figure: motion(
             "every-cloud",
             5.3,
-            "NiceCloud connecting to seven cloud providers in turn",
+            "NiceCloud connected to AWS, Google Cloud, Alibaba Cloud, Tencent Cloud, Huawei Cloud, BytePlus and Oracle Cloud",
           ),
         },
         {
@@ -141,17 +151,21 @@ export const nicecloudStory = {
         },
         still(
           "cloud-price-table.webp",
-          "Seven clouds compared by savings, minimum top-up, and available actions",
+          "Table of seven clouds with the saving, minimum top-up, and open-account and top-up actions for each",
         ),
         {
           kind: "split",
           title: "A page for every cloud",
           body: "Each provider gets its own landing page with its saving, minimum and checkout, written for people who search for that cloud by name.",
-          figure: still("aws-page.webp", "NiceCloud AWS account setup and billing discounts page", {
-            width: 440,
-            height: 440,
-            inset: 28,
-          }),
+          figure: still(
+            "aws-page.webp",
+            "NiceCloud’s AWS page: “AWS Account Setup & Billing Discounts”",
+            {
+              width: 440,
+              height: 440,
+              inset: 28,
+            },
+          ),
         },
         {
           kind: "split",
@@ -170,7 +184,7 @@ export const nicecloudStory = {
         },
         still(
           "customer-stories.webp",
-          "Customer stories from a developer, a finance lead, a startup CTO and a DevOps engineer",
+          "Customer stories from a developer, a finance team, a multi-cloud startup and a gaming company, with the developer’s quote open",
         ),
       ],
     },
@@ -200,7 +214,7 @@ export const nicecloudStory = {
         motion(
           "open-an-account",
           4.6,
-          "Open-account form showing the order summary updating after a Google Cloud deposit selection",
+          "Open-account form where choosing Google Cloud and a $2,000 deposit updates the summary to ¥13,323.03",
         ),
         {
           kind: "split",
@@ -208,7 +222,7 @@ export const nicecloudStory = {
           body: "You choose whose name the account is opened in, so it stays yours from day one.",
           figure: still(
             "account-holder.webp",
-            "Account holder choices for a company or an individual",
+            "Choice between opening the account for a company or an individual, with a company name field",
             { width: 440, height: 275, inset: 18 },
           ),
         },
@@ -239,7 +253,7 @@ export const nicecloudStory = {
           figure: motion(
             "caught-gently",
             5.2,
-            "Missing account ID error that clears as soon as typing starts",
+            "Account ID field showing “Please fill this in”, cleared as soon as the ID is typed",
           ),
         },
         {
@@ -250,7 +264,7 @@ export const nicecloudStory = {
         motion(
           "pay-and-finish",
           7.5,
-          "Top-up checkout with bank transfer and fapiao, followed by an advisor hand-off",
+          "Top-up checkout with bank transfer and a fapiao invoice, ending in a “One last step” advisor hand-off",
         ),
       ],
     },
@@ -265,7 +279,7 @@ export const nicecloudStory = {
       blocks: [
         still(
           "money-path.webp",
-          "How a ¥7,200 payment goes through NiceCloud and credits an AWS account with $1,030",
+          "Diagram: you pay ¥7,200 locally and NiceCloud credits your own AWS account 1:1 with $1,030",
         ),
         {
           kind: "points",

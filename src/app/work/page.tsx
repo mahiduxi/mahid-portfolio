@@ -7,9 +7,9 @@ import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { pageMetadata, workListSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Work",
+  title: "Product design case studies",
   description:
-    "Selected product design case studies by Mahid Mia, a product designer specializing in SaaS and data-driven products.",
+    "Product design case studies by Mahid Mia: APIONE, an AI gateway, NiceCloud, cloud accounts paid in RMB, and Sumivy, a client profit dashboard for agencies.",
   path: "/work",
 });
 

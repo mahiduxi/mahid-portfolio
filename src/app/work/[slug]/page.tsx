@@ -4,6 +4,7 @@ import { CaseStudyArticle } from "@/components/CaseStudyArticle";
 import { JsonLd } from "@/components/JsonLd";
 import { caseStudyParams, getCaseStudy } from "@/lib/case-studies";
 import { caseStudySchema, pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return caseStudyParams();
@@ -18,7 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     description: study.summary,
     path: `/work/${slug}`,
     type: "article",
-    image: false,
+    // The date makes social apps fetch the share image again after an update.
+    image: {
+      url: `/work/${slug}/opengraph-image?v=${study.story?.publication?.updated ?? study.year}`,
+      alt: `${study.client} case study by ${site.name}: ${study.title}`,
+    },
   });
 }
 

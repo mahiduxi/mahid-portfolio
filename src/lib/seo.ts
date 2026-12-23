@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { aboutBio } from "@/content/about";
+import { aboutBio, education } from "@/content/about";
+import { resumeIntro } from "@/content/resume";
+import { storyVideos } from "@/lib/case-study-story";
 import type { CaseStudy } from "@/lib/case-studies";
 import { site, siteUrl } from "@/lib/site";
 
@@ -16,14 +18,16 @@ export function absoluteUrl(path = "/") {
 
 type PageMetaInput = {
   title?: string;
+  /** Use the title exactly as written, without “— Mahid Mia” after it. */
+  fullTitle?: string;
   description: string;
   path: string;
   type?: "website" | "article" | "profile";
   /**
-   * Share image. Defaults to the site-wide one (app/opengraph-image.tsx). Pass false when the
-   * route has its own opengraph-image file (case studies), which then takes over.
+   * Share image (1200×630). Defaults to the site-wide one (app/opengraph-image.tsx).
+   * Case studies pass their own.
    */
-  image?: false;
+  image?: { url: string; alt: string };
 };
 
 const defaultShareImage = {
@@ -39,15 +43,17 @@ const defaultShareImage = {
  */
 export function pageMetadata({
   title,
+  fullTitle: exactTitle,
   description,
   path,
   type = "website",
   image,
 }: PageMetaInput): Metadata {
-  const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.jobTitle}`;
-  const images = image === false ? undefined : [defaultShareImage];
+  const fullTitle =
+    exactTitle ?? (title ? `${title} — ${site.name}` : `${site.name} — ${site.jobTitle}`);
+  const images = [image ? { ...image, width: 1200, height: 630 } : defaultShareImage];
   return {
-    ...(title ? { title } : {}),
+    ...(exactTitle ? { title: { absolute: exactTitle } } : title ? { title } : {}),
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -57,13 +63,13 @@ export function pageMetadata({
       url: path,
       title: fullTitle,
       description,
-      ...(images ? { images } : {}),
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      ...(images ? { images } : {}),
+      images,
     },
   };
 }
@@ -100,7 +106,12 @@ export function personSchema() {
       "Data-driven products",
       "Dashboards",
       "Design systems",
+      "AI products",
+      "Fintech",
     ],
+    alumniOf: education
+      .filter(({ title }) => title.startsWith("BBA"))
+      .map(({ place }) => ({ "@type": "CollegeOrUniversity", name: place })),
     sameAs: profileLinks(),
   };
 }
@@ -137,12 +148,26 @@ export function profilePageSchema() {
   };
 }
 
+/** Resume page: a web page about the same person, linked to the rest of the site. */
+export function resumeSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/resume"),
+    name: `Resume of ${site.name}`,
+    description: resumeIntro,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    mainEntity: personSchema(),
+  };
+}
+
 export function workListSchema(studies: CaseStudy[]) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     url: absoluteUrl("/work"),
-    name: `Work — ${site.name}`,
+    name: `Product design case studies by ${site.name}`,
     isPartOf: { "@id": websiteId },
     author: { "@id": personId },
     mainEntity: {
@@ -157,46 +182,49 @@ export function workListSchema(studies: CaseStudy[]) {
   };
 }
 
+export type CaseStudyVideo = {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  durationSeconds?: number;
+  uploadDate: string;
+};
+
+/** The cover film and every video in a published case study, with absolute URLs. */
+export function caseStudyVideos(study: CaseStudy): CaseStudyVideo[] {
+  const { story, cover } = study;
+  if (!story?.publication) return [];
+  // Search engines expect a time zone on video dates; publication dates are written in UTC+6.
+  const uploadDate = `${story.publication.date}T00:00:00+06:00`;
+  const videos = storyVideos(story).map(({ file, ...video }) => ({
+    ...video,
+    thumbnailUrl: absoluteUrl(`${file}-opening.jpg`),
+    contentUrl: absoluteUrl(`${file}.mp4`),
+    uploadDate,
+  }));
+  if (!cover.video) return videos;
+  return [
+    {
+      name: `${study.client} case study: cover film`,
+      description: cover.alt,
+      thumbnailUrl: absoluteUrl(cover.image),
+      contentUrl: absoluteUrl(cover.video),
+      durationSeconds: story.coverDurationSeconds,
+      uploadDate,
+    },
+    ...videos,
+  ];
+}
+
 export function caseStudySchema(study: CaseStudy) {
   const url = absoluteUrl(`/work/${study.slug}`);
-  const story = study.story;
-  const publication = story?.publication;
-  const video =
-    story && publication
-      ? story.sections.flatMap(({ title, blocks }) =>
-          blocks.flatMap((block, index) => {
-            const figure = block.kind === "split" ? block.figure : block;
-            if (figure.kind !== "motion" || !figure.durationSeconds) return [];
-            const context = block.kind === "split" ? block : blocks[index - 1];
-            const name =
-              context?.kind === "text" || context?.kind === "split" ? context.title : title;
-            const asset = `${story.mediaDirectory}/${figure.file}`;
-            return [
-              {
-                "@type": "VideoObject",
-                name,
-                description: figure.alt,
-                thumbnailUrl: absoluteUrl(`${asset}-opening.jpg`),
-                contentUrl: absoluteUrl(`${asset}.mp4`),
-                duration: `PT${figure.durationSeconds}S`,
-                uploadDate: publication.date,
-              },
-            ];
-          }),
-        )
-      : [];
-  // The cover film is a video too (its poster is the cover image).
-  if (publication && study.cover.video) {
-    video.unshift({
-      "@type": "VideoObject",
-      name: `${study.client} case study: cover film`,
-      description: study.cover.alt,
-      thumbnailUrl: absoluteUrl(study.cover.image),
-      contentUrl: absoluteUrl(study.cover.video),
-      duration: story.coverDurationSeconds ? `PT${story.coverDurationSeconds}S` : undefined,
-      uploadDate: publication.date,
-    } as (typeof video)[number]);
-  }
+  const publication = study.story?.publication;
+  const video = caseStudyVideos(study).map(({ durationSeconds, ...details }) => ({
+    "@type": "VideoObject",
+    ...details,
+    ...(durationSeconds && { duration: `PT${durationSeconds}S` }),
+  }));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -211,7 +239,7 @@ export function caseStudySchema(study: CaseStudy) {
         image: absoluteUrl(study.cover.image),
         dateCreated: String(study.year),
         genre: "Product design case study",
-        author: { "@type": "Person", "@id": personId, name: site.name, url: siteUrl },
+        author: { "@type": "Person", "@id": personId, name: site.name, url: absoluteUrl("/about") },
         creativeWorkStatus: study.status,
         about: publication
           ? publication.aboutType === "SoftwareApplication"
@@ -219,12 +247,18 @@ export function caseStudySchema(study: CaseStudy) {
                 "@type": "SoftwareApplication",
                 name: study.client,
                 url: publication.clientUrl,
-                applicationCategory: "BusinessApplication",
+                applicationCategory: publication.applicationCategory ?? "BusinessApplication",
                 operatingSystem: "Web",
               }
             : { "@type": "Organization", name: study.client, url: publication.clientUrl }
           : study.client,
-        ...(publication && { datePublished: publication.date }),
+        ...(publication && {
+          datePublished: publication.date,
+          dateModified: publication.updated,
+          mainEntityOfPage: url,
+          publisher: { "@id": personId },
+        }),
+        inLanguage: "en",
         ...(video.length && { video }),
         isPartOf: { "@id": websiteId },
       },
@@ -233,7 +267,7 @@ export function caseStudySchema(study: CaseStudy) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
-          { "@type": "ListItem", position: 3, name: study.title, item: url },
+          { "@type": "ListItem", position: 3, name: study.client, item: url },
         ],
       },
     ],
