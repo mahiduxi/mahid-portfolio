@@ -9,7 +9,10 @@ import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { homeSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({ description: site.tagline, path: "/" });
+export const metadata: Metadata = pageMetadata({
+  description: `${site.tagline} See the APIONE, NiceCloud and Sumivy case studies, from problem to final design.`,
+  path: "/",
+});
 
 /** Home (Figma "Homepage", 190:148): Hero → The work → Let's Chat. */
 export default function Home() {

@@ -15,8 +15,8 @@ import {
 } from "@/content/about";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About",
-  description: aboutStatement,
+  fullTitle: `About ${site.name} — Product Designer for AI SaaS and Fintech`,
+  description: `${site.name} is a product designer with more than 4 years in AI SaaS and fintech, from landing pages to analytics and admin dashboards. Experience and education.`,
   path: "/about",
   type: "profile",
 });

@@ -28,6 +28,7 @@ export const sumivyStory = {
   coverDurationSeconds: 11,
   publication: {
     date: "2026-12-21",
+    updated: "2026-12-23",
     clientUrl: "https://sumivy.vercel.app",
     shareCover: true,
     aboutType: "SoftwareApplication",
@@ -281,7 +282,11 @@ export const sumivyStory = {
           title: "Lowest margin first",
           body: "The client list sorts by margin, so the clients that need attention rise to the top.",
         },
-        motion("sort-clients", 5, "The Clients list re-sorting to lowest margin first"),
+        motion(
+          "sort-clients",
+          5,
+          "The Clients list sorted by lowest margin first, then switched to highest margin first",
+        ),
         {
           kind: "text",
           title: "Why is this margin 14%?",
@@ -396,7 +401,7 @@ export const sumivyStory = {
           body: "Direct, split evenly, fixed %, by hours or overhead. Set it once, and every new cost from that vendor follows it.",
           figure: still(
             "allocation-rule-panel.webp",
-            "Allocation rule for Adobe Creative Cloud with Fixed % selected",
+            "Allocation rule for Adobe Creative Cloud with Split evenly selected",
             440,
             440,
           ),
@@ -418,7 +423,7 @@ export const sumivyStory = {
           body: "Usage APIs break spend down by key. Link a key once and its future usage follows the rule; an unlinked key gets a soft flag.",
           figure: still(
             "ai-vendor-panel.webp",
-            "Anthropic API panel: $283.00 this month, with usage by key linked to clients",
+            "Anthropic API panel: $283.00 this month across 5 keys, with six months of cost history and usage by key",
             440,
             440,
           ),

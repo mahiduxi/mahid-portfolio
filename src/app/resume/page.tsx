@@ -13,15 +13,16 @@ import {
   resumeSkills,
   resumeTools,
 } from "@/content/resume";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, resumeSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import styles from "./resume.module.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resume",
-  description: `Resume of ${site.name}, ${site.jobTitle}: experience, skills, tools and education.`,
+  fullTitle: `${site.name} Resume — Product Designer, SaaS and Fintech`,
+  description: `Resume of ${site.name}, a product designer with 4+ years in B2B SaaS and fintech: experience, skills, tools and education, with a PDF to download.`,
   path: "/resume",
 });
 
@@ -43,6 +44,7 @@ export default function ResumePage() {
 
   return (
     <main id="main" className={`${inter.className} ${styles.page}`}>
+      <JsonLd data={resumeSchema()} />
       <div className={styles.actions}>
         {resumePlaceholder ? (
           <PrintButton />

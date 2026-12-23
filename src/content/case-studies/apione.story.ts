@@ -4,6 +4,15 @@ import type { CaseStudyStory } from "@/lib/case-study-story";
 export const apioneStory = {
   mediaDirectory: "/case-studies/apione",
   collaborators: "2 Engineers",
+  coverDurationSeconds: 14,
+  publication: {
+    date: "2026-12-12",
+    updated: "2026-12-23",
+    clientUrl: "https://apione.ai",
+    shareCover: true,
+    aboutType: "SoftwareApplication",
+    applicationCategory: "DeveloperApplication",
+  },
   sections: [
     {
       anchor: "overview",
@@ -101,6 +110,7 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "w1",
+          durationSeconds: 7.4,
           alt: "One APIONE chat box cycling through Claude, GPT and Gemini models without losing the prompt",
         },
       ],
@@ -123,6 +133,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w3",
+            durationSeconds: 10.2,
             alt: "A code diff where only the base_url line changes to api.apione.ai, across the OpenAI, Anthropic and Gemini SDKs",
           },
         },
@@ -135,7 +146,8 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w2",
-            alt: "A request to Anthropic fails and reroutes to AWS Bedrock with the same model",
+            durationSeconds: 7.8,
+            alt: "Routing diagram where Anthropic goes offline and APIONE reroutes the request to AWS Bedrock with the same model",
           },
         },
         {
@@ -145,6 +157,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w4",
+            durationSeconds: 9.9,
             alt: "Claude Code set up with two APIONE environment variables, then the same change shown in Python and cURL",
             square: true,
           },
@@ -163,7 +176,8 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "w6",
-            alt: "A model page dialog comparing access tiers by price",
+            durationSeconds: 8.2,
+            alt: "The Claude Opus 4.6 page opening a dialog that compares four access tiers by input and output price",
             square: true,
           },
         },
@@ -233,6 +247,7 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p1",
+          durationSeconds: 7.9,
           nativeAspect: true,
           webm: true,
           alt: "A prompt typed into the APIONE workspace and Claude Sonnet 4.5’s answer streaming in",
@@ -246,6 +261,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p2",
+            durationSeconds: 10.3,
             nativeAspect: true,
             webm: true,
             alt: "The model picker switching a conversation from Claude Sonnet 4.5 to Gemini 3 Pro mid-thread",
@@ -262,17 +278,17 @@ export const apioneStory = {
           images: [
             {
               file: "state-generating.png",
-              alt: "Mobile conversation showing the generating state",
+              alt: "Mobile chat while a reply is generating, with a Stop generating button",
               style: "inset",
             },
             {
               file: "state-failed.png",
-              alt: "Mobile conversation showing the failed generation state",
+              alt: "Mobile chat showing a “Response failed” message with a Retry button",
               style: "inset",
             },
             {
               file: "state-preview.png",
-              alt: "Mobile conversation showing the preview state",
+              alt: "Mobile chat showing a preview reply that points to the live app to run the prompt",
               style: "inset",
             },
           ],
@@ -285,7 +301,8 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p3",
-          alt: "One prompt producing three results side by side from Veo 3.1, Wan 3.0 and Vidu Q3",
+          durationSeconds: 10.2,
+          alt: "One prompt producing three results from Veo 3.1, Wan 3.0 and Vidu Q3, with the Wan 3.0 one kept",
         },
         {
           kind: "split",
@@ -296,6 +313,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p5",
+            durationSeconds: 7,
             nativeAspect: true,
             webm: true,
             alt: "Creating an API key named Support bot, copying it once and seeing it added to the key list",
@@ -341,6 +359,7 @@ export const apioneStory = {
         {
           kind: "motion",
           file: "p6",
+          durationSeconds: 8.2,
           nativeAspect: true,
           webm: true,
           alt: "The usage dashboard filtered to the last 7 days and chat only, then the request log",
@@ -352,6 +371,7 @@ export const apioneStory = {
           figure: {
             kind: "motion",
             file: "p7",
+            durationSeconds: 7,
             nativeAspect: true,
             webm: true,
             alt: "Selecting $50, entering a custom $120 and the balance updating to $144.80",
@@ -382,6 +402,11 @@ export const apioneStory = {
               value: "131",
               label: "Models from 10 providers, behind one account and one API",
             },
+          ],
+          note: "Time to first call and upgrades are results reported for the project. The model count is from the design period, and the catalog has grown since.",
+          links: [
+            { label: "APIONE website", url: "https://apione.ai" },
+            { label: "APIONE model catalog", url: "https://apione.ai/en/models" },
           ],
         },
         {

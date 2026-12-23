@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Image from "next/image";
+import { Fragment } from "react";
 import { ButtonPill } from "@/components/ButtonPill";
 import { CaseStudyMedia } from "@/components/CaseStudyMedia";
 import { CaseStudyNavigation } from "@/components/CaseStudyNavigation";
@@ -158,17 +159,37 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                   }
                   if (block.kind === "impact") {
                     return (
-                      <ul key={key} className="grid gap-4 sm:grid-cols-3 sm:gap-6">
-                        {block.stats.map(({ value, label }) => (
-                          <li key={value} className="rounded-card bg-ink-soft p-6">
-                            <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
-                              {value}
-                            </p>
-                            {/* Runs 6px into the card's padding so labels keep to three lines, as in Figma. */}
-                            <p className="mt-2 -mr-1.5 text-body text-ink/70">{label}</p>
-                          </li>
-                        ))}
-                      </ul>
+                      <div key={key}>
+                        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                          {block.stats.map(({ value, label }) => (
+                            <li key={value} className="rounded-card bg-ink-soft p-6">
+                              <p className="text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
+                                {value}
+                              </p>
+                              {/* Runs 6px into the card's padding so labels keep to three lines, as in Figma. */}
+                              <p className="mt-2 -mr-1.5 text-body text-ink/70">{label}</p>
+                            </li>
+                          ))}
+                        </ul>
+                        {block.note && (
+                          <p className="mt-6 text-caption text-ink/70">
+                            {block.note} Sources:{" "}
+                            {block.links?.map(({ label, url }, linkIndex) => (
+                              <Fragment key={url}>
+                                {linkIndex > 0 && ", "}
+                                <a
+                                  href={url}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className="underline underline-offset-2 hover:text-ink"
+                                >
+                                  {label}
+                                </a>
+                              </Fragment>
+                            ))}
+                          </p>
+                        )}
+                      </div>
                     );
                   }
                   if (block.kind === "stats") {
