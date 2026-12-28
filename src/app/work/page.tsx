@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function WorkPage() {
   const studies = getPortfolioCaseStudies();
   return (
-    <main id="main" className="flex-1 pt-10 pb-section sm:pt-14 md:pt-20 lg:pt-35 lg:pb-20">
+    <main id="main" className="flex-1 pt-10 pb-section sm:pt-14 md:pt-20 lg:py-35">
       <JsonLd data={workListSchema(studies)} />
       <WorkSection
         studies={studies}
