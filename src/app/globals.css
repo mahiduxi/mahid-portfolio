@@ -43,25 +43,21 @@
   --text-heading-lg--line-height: 1;
   --text-heading-lg--letter-spacing: -0.05em;
 
-  --text-heading: clamp(
-    1.875rem,
-    1.611rem + 1.127vw,
-    2.625rem
-  ); /* card titles, statements: 30 → 42 */
+  --text-heading: clamp(1.875rem, 1.611rem + 1.127vw, 2.625rem); /* mobile menu links: 30 → 42 */
   --text-heading--line-height: 1.048;
   --text-heading--letter-spacing: -0.048em;
 
-  --text-heading-md: clamp(
-    1.75rem,
-    1.486rem + 1.127vw,
-    2.5rem
-  ); /* "Let's Chat!", case study titles: 28 → 40 */
+  --text-heading-md: clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem); /* "Let's Chat!": 28 → 40 */
   --text-heading-md--line-height: 1.05;
   --text-heading-md--letter-spacing: -0.05em;
 
   --text-heading-sm: clamp(1.625rem, 1.264rem + 1.541vw, 2.25rem); /* "Know me": 26 → 36 */
   --text-heading-sm--line-height: 1.05;
   --text-heading-sm--letter-spacing: -0.05em;
+
+  --text-case-title: clamp(1.875rem, 1.208rem + 1.823vw, 2.375rem); /* case study titles: 30 → 38 */
+  --text-case-title--line-height: 1.0526;
+  --text-case-title--letter-spacing: -0.0526em; /* 38px: 40px lines, -2px tracking */
 
   --text-statement: clamp(1.75rem, 1.389rem + 1.541vw, 2.375rem); /* About title (Geist): 28 → 38 */
   --text-statement--line-height: 1.158;

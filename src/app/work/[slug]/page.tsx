@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <p className="text-ui text-ink/70">
         {study.client} – {study.status} • {study.year}
       </p>
-      <h1 className="mt-2 max-w-reading text-heading font-medium">{study.title}</h1>
+      <h1 className="mt-2 max-w-reading text-case-title font-normal">{study.title}</h1>
       <p className="mt-4 text-body text-ink/70">
         The case study layout is built once its design is final.
       </p>
