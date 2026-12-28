@@ -90,7 +90,7 @@ Why custom curves: the browser's built-in `ease-out` is weak. These start fast, 
 | Element             | Motion                                                  |
 | ------------------- | ------------------------------------------------------- |
 | Cover image / video | None. The zoom was removed on December 23, 2026 (Mahid) |
-| "View Case Study"   | White becomes ink with white text, 150ms                |
+| Line after the name | Grey becomes ink, 150ms                                 |
 
 **Why:** signals "this whole card is clickable" without moving the layout. Phones never see hover effects (Tailwind already limits them to real pointers).
 

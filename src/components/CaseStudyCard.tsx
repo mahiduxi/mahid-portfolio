@@ -1,40 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import { ButtonPill } from "@/components/ButtonPill";
+import type { ReactNode } from "react";
 import { LoopVideo } from "@/components/LoopVideo";
 import type { CaseStudySummary } from "@/lib/case-studies";
 
 type CaseStudyCardProps = {
   study: CaseStudySummary;
-  /** Heading level for the title: 3 under a section h2 (Home, Work), 2 elsewhere. */
+  /** Heading level for the title: 2 under the Work page's h1, 3 under a section h2. */
   headingLevel?: 2 | 3;
   /** Set on the first card so its image loads first (it's usually in the first screen). */
   priority?: boolean;
 };
 
+const frame =
+  "relative isolate video-frame aspect-[11/8] overflow-hidden rounded-thumb bg-panel [--frame-radius:var(--radius-thumb)]";
+
 /**
- * Case study card (Figma "The work" → 1/2/3, 462:2234).
- * Tablet and desktop: matching media and text columns across all cards.
- * Mobile: media above the text panel.
- * The whole card is one link; the "View Case Study" pill is visual only.
- * With cover.video set, a muted loop plays over the poster while the card is on screen.
- * Covers are square (cardCover): the film sits full width with its background extended above
- * and below, so only that background is cut to fit the frame, never the film.
+ * Case study card (Figma "Case Study 01", 677:128): cover film above one line of text.
+ * The whole card is one link. A muted loop plays over the poster while the card is on screen.
+ * Covers (cardCover) are exported at the card's own 11:8 shape.
  */
 export function CaseStudyCard({ study, headingLevel = 3, priority = false }: CaseStudyCardProps) {
-  const Heading = headingLevel === 2 ? "h2" : "h3";
-  const panel = study.cardTint === "panel-light" ? "bg-panel-light" : "bg-panel";
-  const isApione = study.slug === "apione";
-  const isNiceCloud = study.slug === "nicecloud";
   const cover = study.cardCover ?? study.cover;
 
   return (
     <Link
       href={`/work/${study.slug}` as Route}
-      className={`group relative isolate flex min-w-0 video-frame flex-col overflow-hidden rounded-card pressable motion-safe:active:scale-[0.99] ${panel} md:grid md:grid-cols-[minmax(0,640fr)_minmax(0,620fr)]`}
+      className="group @container block min-w-0 rounded-thumb pressable motion-safe:active:scale-[0.99]"
     >
-      <div className="relative aspect-[4/3] min-w-0 overflow-hidden bg-canvas md:aspect-auto md:before:block md:before:aspect-[32/27]">
+      <div className={frame}>
         <div
           data-settle={priority ? undefined : ""}
           className={`media-bleed ${priority ? "animate-settle" : ""}`}
@@ -46,7 +41,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
             priority={priority}
             placeholder={cover.blurDataURL ? "blur" : "empty"}
             blurDataURL={cover.blurDataURL}
-            sizes="(min-width: 1440px) 640px, (min-width: 768px) 47vw, 100vw"
+            sizes="(min-width: 1300px) 552px, (min-width: 768px) 46vw, 100vw"
             quality={90}
             className="object-cover"
             style={{ objectPosition: cover.focus ?? "50% 50%" }}
@@ -56,46 +51,52 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
           )}
         </div>
       </div>
-
-      <div
-        className={`flex min-w-0 flex-1 flex-col p-5 sm:px-7 md:justify-center md:px-6 md:py-7 lg:py-10 lg:pl-10 xl:pl-15 ${isNiceCloud ? "xl:pr-6" : "xl:pr-12"}`}
-      >
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink-soft md:size-9">
-            {/* Decorative: the client name is printed next to it. */}
-            <Image
-              src={study.clientLogo}
-              alt=""
-              width={isApione ? 12 : 17}
-              height={17}
-              className={isApione ? "h-4.25 w-auto" : "h-auto max-h-6 w-auto max-w-5"}
-              unoptimized
-            />
-          </span>
-          <span className="text-label font-semibold text-ink md:text-title">
-            {isApione ? "Apione" : study.client}
-          </span>
-        </div>
-
-        <Heading
-          className={`mt-3.5 text-heading-md font-medium text-balance text-ink md:mt-4 md:text-heading lg:mt-5.5 ${isNiceCloud ? "w-full" : "max-w-[485px]"}`}
-        >
-          {study.title}
-        </Heading>
-
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-4 md:mt-0 md:flex-col md:items-start md:gap-5 md:pt-5 lg:pt-7.5">
-          <ButtonPill
-            variant="light"
-            aria-hidden="true"
-            className="group-hover:bg-ink group-hover:text-white max-md:min-h-11 max-md:px-4 max-md:py-2"
-          >
-            View Case Study
-          </ButtonPill>
-          <p className="ml-auto text-caption text-ink lg:absolute lg:right-5 lg:bottom-4">
-            {study.status} • {study.year}
-          </p>
-        </div>
-      </div>
+      <Caption
+        headingLevel={headingLevel}
+        name={study.client === "APIONE" ? "Apione" : study.client}
+        line={study.cardLine ?? study.title}
+        status={`${study.status} • ${study.year}`}
+      />
     </Link>
+  );
+}
+
+/** The slot for the next case study: same shape as a card, but not a link. */
+export function ComingSoonCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  return (
+    <div className="@container min-w-0">
+      <div className={`${frame} grid place-items-center`}>
+        <p aria-hidden="true" className="text-title font-normal text-subtext">
+          Coming soon
+        </p>
+      </div>
+      <Caption headingLevel={headingLevel} name="Next case study" status="Coming soon" />
+    </div>
+  );
+}
+
+type CaptionProps = { headingLevel: 2 | 3; name: string; line?: string; status: ReactNode };
+
+/** "Apione – AI Models in One Account / Shipped • 2026": one line when it fits, two when it doesn't. */
+function Caption({ headingLevel, name, line, status }: CaptionProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  return (
+    <div className="mt-2.5 flex flex-col @min-[470px]:flex-row @min-[470px]:items-baseline @min-[470px]:gap-1.25">
+      <Heading className="text-label leading-5.5 font-normal text-ink">
+        {name}
+        {line && (
+          <span className="text-subtext transition-colors duration-150 ease-soft group-hover:text-ink">
+            {" "}
+            – {line}
+          </span>
+        )}
+      </Heading>
+      <p className="text-ui text-subtext">
+        <span aria-hidden="true" className="mr-1.25 hidden font-medium @min-[470px]:inline">
+          /
+        </span>
+        {status}
+      </p>
+    </div>
   );
 }

@@ -1,44 +1,40 @@
+import { Geist } from "next/font/google";
 import Image from "next/image";
 import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 
+// Used by the intro only, so it's loaded here instead of on every page.
+const geist = Geist({ subsets: ["latin"], display: "swap" });
+
 /**
- * Home hero (Figma "Hero", 190:228).
- * Tablet and desktop: name on the left; positioning line and photo on the right.
- * Mobile: stacked — name, line, photo.
+ * Home hero (Figma "Homepage - Updated", 677:119 and 677:120).
+ * Tablet and desktop: small photo and name on the left, intro on the right.
+ * Mobile: stacked.
  */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="container-page grid grid-cols-1 gap-7 pt-8 sm:gap-8 sm:pt-14 md:grid-cols-[minmax(0,679fr)_minmax(0,581fr)] md:gap-0 lg:pt-20"
+      className="container-showcase grid grid-cols-1 gap-7 pt-10 sm:pt-14 md:grid-cols-[minmax(0,290fr)_minmax(0,830fr)] md:gap-0 md:pt-20 lg:pt-35"
     >
-      <h1 id="hero-heading" className="text-display font-semibold">
-        <span className="block">Hello!</span> I’m <span className="lg:block">Mahid.</span>
-      </h1>
-
-      <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:-ml-1.25 lg:gap-9">
-        {/* Stacked layout: 2px smaller and more open than the heading token, so it reads as text. */}
-        <p className="max-w-[581px] text-heading-md text-ink max-md:text-[length:calc(var(--text-heading-md)-2px)] max-md:leading-[1.12] max-md:tracking-[-0.03em] max-md:text-pretty">
-          {site.heroLine}
-        </p>
-
-        {/* Match the Figma crop of the 705px-wide portrait within the 581px frame. */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-canvas sm:aspect-[581/400] lg:ml-1.25">
-          <div className="absolute top-[48.5%] left-[49.14%] aspect-[357/320] w-[121.34%] -translate-1/2">
-            <Image
-              src={site.portrait.src}
-              placeholder="blur"
-              blurDataURL={requireMedia(site.portrait.src).blurDataURL}
-              alt={site.portrait.alt}
-              fill
-              priority
-              sizes="(min-width: 1440px) 705px, (min-width: 768px) 56vw, 121vw"
-              className="animate-settle object-cover"
-            />
-          </div>
-        </div>
+      <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-2.5 lg:pt-1.25">
+        <Image
+          src={site.avatar.src}
+          alt={site.avatar.alt}
+          width={62}
+          height={62}
+          priority
+          placeholder="blur"
+          blurDataURL={requireMedia(site.avatar.src).blurDataURL}
+          quality={90}
+          className="size-15.5 rounded-media bg-panel object-cover"
+        />
+        <h1 id="hero-heading" className="text-body leading-5">
+          <span className="block text-caption leading-4.5 text-subtext">Hello</span> I’m Mahid
+        </h1>
       </div>
+
+      <p className={`${geist.className} text-intro text-pretty text-ink`}>{site.intro}</p>
     </section>
   );
 }

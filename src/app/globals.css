@@ -30,9 +30,9 @@
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 
   /* Fluid sizes: min @375px → max @1440px */
-  --text-display-xl: clamp(1.875rem, 8.3vw, 7.5rem); /* email: 30 → 120 */
+  --text-display-xl: clamp(1.875rem, 8.3vw, 5.625rem); /* email: 30 → 90 */
   --text-display-xl--line-height: 1;
-  --text-display-xl--letter-spacing: -0.054em;
+  --text-display-xl--letter-spacing: -0.061em;
 
   --text-display: clamp(2.75rem, 2.398rem + 1.502vw, 3.75rem); /* hero name: 44 → 60 */
   --text-display--line-height: 0.9;
@@ -53,6 +53,10 @@
   --text-heading-md: clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem); /* hero line, "Know me": 28 → 40 */
   --text-heading-md--line-height: 1.05;
   --text-heading-md--letter-spacing: -0.05em;
+
+  --text-intro: clamp(1.5rem, 1.324rem + 0.751vw, 2rem); /* Home intro (Geist): 24 → 32 */
+  --text-intro--line-height: 1.1875;
+  --text-intro--letter-spacing: -0.047em;
 
   --text-title: 1.25rem; /* case study card client name: 20px */
   --text-title--line-height: 1.5;
@@ -80,6 +84,7 @@
 
   /* ---------- Radius ---------- */
   --radius-media: 10px; /* inner media edge inside cards */
+  --radius-thumb: 12px; /* case study covers on Home and Work */
   --radius-control: 14px; /* copy button */
   --radius-card: 16px; /* cards, photos */
 
@@ -114,6 +119,7 @@
 
   /* ---------- Layout ---------- */
   --container-content: 1260px; /* max-w-content */
+  --container-showcase: 1120px; /* Home and Work (Figma 677:98, 677:344) */
   --container-reading: 900px; /* max-w-reading — About, case study column */
   --container-prose: 600px; /* max-w-prose — body text column */
 
@@ -151,6 +157,13 @@
 @utility container-page {
   width: 100%;
   max-width: calc(var(--container-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Home and Work content: 1120px plus the gutter on each side. */
+@utility container-showcase {
+  width: 100%;
+  max-width: calc(var(--container-showcase) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -198,7 +211,7 @@
  * reliably in Safari and GPU-composited Chrome (black corners and edges).
  */
 @utility video-frame {
-  clip-path: inset(0 round var(--radius-card));
+  clip-path: inset(0 round var(--frame-radius, var(--radius-card)));
   transform: translateZ(0);
 }
 /*

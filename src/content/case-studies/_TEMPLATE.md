@@ -9,6 +9,7 @@
 #
 title: "One-line headline of the result"
 client: "Client name"
+cardLine: "Four or five words after the name on the card" # optional; the title is used without it
 clientLogo: "/case-studies/<slug>/logo.svg"
 status: "Shipped" # Shipped | Concept | Handed Off
 year: 2026

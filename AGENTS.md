@@ -6,7 +6,7 @@ Personal product design portfolio. Full plan, responsive spec and launch checkli
 
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS v4. Every page statically generated. Hosted on Vercel.
 - Content: all editable content lives in `src/content/` — case studies as MDX with YAML frontmatter, About and Resume as TS. Showreel: Mux (`site.showreelPlaybackId`). Motion: CSS only, native scrolling, no animation libraries. **Read motion.md ("Scroll motion") before any animation work.**
-- Font: Hanken Grotesk via `next/font/google` (self-hosted at build, variable `--font-hanken`).
+- Font: Hanken Grotesk via `next/font/google` (self-hosted at build, variable `--font-hanken`). The Home intro alone uses Geist (`Hero.tsx`).
 
 ## Structure
 
@@ -24,9 +24,9 @@ public/case-studies/<slug>/ images, posters, cover loops
 ## Design tokens (src/app/globals.css)
 
 - Colors: `canvas`, `ink`, `subtext`, `accent`, `white`, `line`, `ink-soft`, `glass`, `panel`, `panel-light`. The default Tailwind palette is disabled on purpose.
-- Type: `text-display-xl`, `text-display`, `text-heading-lg`, `text-heading`, `text-heading-md`, `text-title`, `text-label`, `text-body`, `text-ui`, `text-button`, `text-caption` (fluid, line height and tracking included; set weight separately).
-- Radius: `rounded-card` (16), `rounded-control` (14), `rounded-media` (10), `rounded-full` for pills.
-- Layout: `container-page` (page wrapper: 1260px content + gutter on each side), `max-w-content` (1260), `max-w-reading` (900), `max-w-prose` (600), `px-gutter`, `py-section`, `pt-section`, `pb-section`, `gap-section`.
+- Type: `text-display-xl`, `text-display`, `text-heading-lg`, `text-heading`, `text-heading-md`, `text-title`, `text-label`, `text-intro` (Home intro, Geist), `text-body`, `text-ui`, `text-button`, `text-caption` (fluid, line height and tracking included; set weight separately).
+- Radius: `rounded-card` (16), `rounded-control` (14), `rounded-thumb` (12), `rounded-media` (10), `rounded-full` for pills.
+- Layout: `container-page` (page wrapper: 1260px content + gutter on each side), `container-showcase` (Home and Work: 1120px + gutter), `max-w-content` (1260), `max-w-reading` (900), `max-w-prose` (600), `px-gutter`, `py-section`, `pt-section`, `pb-section`, `gap-section`.
 - `subtext` is 3.1:1 on canvas: use it only for text ≥ 24px.
 
 ## Environment
@@ -74,7 +74,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 
 ## Figma
 
-File key `4TGerv9KjPIp81qiAeLpVO`. Design page = source of truth for desktop layout (Homepage 190:148, Work 190:404, Case Study 190:307, About 190:246). Mobile layouts are defined by PLAN.md section 4 (no mobile frames in Figma).
+File key `4TGerv9KjPIp81qiAeLpVO`. Design page = source of truth for desktop layout (Homepage - Updated 677:98, Work - Updated 677:344, Case Study 190:307, About 190:246). Mobile layouts are defined by PLAN.md section 4 (no mobile frames in Figma).
 Do **not** build the "Draft" section on the Design page (462:2341): it holds explorations, not approved screens.
 
 <!-- BEGIN:nextjs-agent-rules -->

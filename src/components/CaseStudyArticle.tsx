@@ -15,7 +15,7 @@ const anchorStyle = "scroll-mt-36 xl:scroll-mt-28";
 export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: CaseStudyStory }) {
   const wideLayout = story.layout === "wide";
   const isNiceCloud = study.slug === "nicecloud";
-  const studies = getPortfolioCaseStudies().filter(({ draft }) => !draft);
+  const studies = getPortfolioCaseStudies();
   // The last case study points back to the first, so every page ends on "View next case study".
   const index = studies.findIndex(({ slug }) => slug === study.slug);
   const next = studies.length > 1 ? studies[(index + 1) % studies.length] : undefined;
