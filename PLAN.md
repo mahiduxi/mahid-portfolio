@@ -313,7 +313,7 @@ Every task follows the Notion core loop: **small task with acceptance criteria â
 - [x] Structured data: Person + WebSite (Home), CollectionPage (Work), ProfilePage + FAQPage (About), CreativeWork + BreadcrumbList (case studies).
 - [x] About page FAQ, written only from facts already on the site.
 - [x] `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, all switched by `SITE_LIVE` (empty / 404 until launch).
-- [x] Favicon and Apple icon ("M." monogram placeholder).
+- [x] Favicon and Apple icon (Mahid's homepage photo, cropped a little closer: `favicon.ico`, `icon.png` and `apple-icon.png` in `src/app/`).
 - [x] Launch guards: the build stops if the resume is still template text, and it builds fine with zero published case studies.
 - [x] Add real LinkedIn and X URLs (they then appear in `sameAs` and `llms.txt` automatically).
 - [ ] Optional facts for the FAQ and Person data: location or time zone, availability for work.

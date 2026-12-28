@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
- * Shared pieces for generated share images (Open Graph / X cards) and icons.
+ * Shared pieces for generated share images (Open Graph / X cards).
  * Colors mirror the tokens in globals.css (images can't read CSS variables).
  */
 export const og = {
