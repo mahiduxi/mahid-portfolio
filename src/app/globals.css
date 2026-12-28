@@ -51,9 +51,21 @@
   --text-heading--line-height: 1.048;
   --text-heading--letter-spacing: -0.048em;
 
-  --text-heading-md: clamp(1.75rem, 1.486rem + 1.127vw, 2.5rem); /* hero line, "Know me": 28 → 40 */
+  --text-heading-md: clamp(
+    1.75rem,
+    1.486rem + 1.127vw,
+    2.5rem
+  ); /* "Let's Chat!", case study titles: 28 → 40 */
   --text-heading-md--line-height: 1.05;
   --text-heading-md--letter-spacing: -0.05em;
+
+  --text-heading-sm: clamp(1.625rem, 1.264rem + 1.541vw, 2.25rem); /* "Know me": 26 → 36 */
+  --text-heading-sm--line-height: 1.05;
+  --text-heading-sm--letter-spacing: -0.05em;
+
+  --text-statement: clamp(1.75rem, 1.389rem + 1.541vw, 2.375rem); /* About title (Geist): 28 → 38 */
+  --text-statement--line-height: 1.158;
+  --text-statement--letter-spacing: -0.0526em; /* 38px: 44px lines, -2px tracking */
 
   --text-intro: clamp(1.5rem, 1.324rem + 0.751vw, 2rem); /* Home intro (Geist): 24 → 32 */
   --text-intro--line-height: 1.1875;

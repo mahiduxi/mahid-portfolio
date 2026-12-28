@@ -1,10 +1,7 @@
-import { Geist } from "next/font/google";
 import Image from "next/image";
+import { geist } from "@/lib/fonts";
 import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
-
-// Used by the intro only, so it's loaded here instead of on every page.
-const geist = Geist({ subsets: ["latin"], display: "swap" });
 
 /**
  * Home hero (Figma "Homepage - Updated", 677:119 and 677:120).

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { isResumeAvailable } from "@/content/resume";
+import { geist } from "@/lib/fonts";
 import { requireMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 import { ButtonPill } from "@/components/ButtonPill";
@@ -31,7 +32,7 @@ export default function AboutPage() {
     <main id="main" className="container-page flex-1 pt-8 pb-section sm:pt-14 lg:pt-17.5">
       <JsonLd data={profilePageSchema()} />
       <div className="mx-auto max-w-reading">
-        <h1 className="mx-auto max-w-[900px] text-center text-heading-md font-medium text-balance sm:text-heading">
+        <h1 className={`${geist.className} text-center text-statement font-normal text-balance`}>
           {aboutStatement}
         </h1>
 
@@ -53,7 +54,7 @@ export default function AboutPage() {
           aria-labelledby="know-me"
           className="mt-9 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:mt-12.5 lg:grid-cols-[1fr_2fr] lg:gap-0"
         >
-          <h2 id="know-me" className="text-heading-md font-medium">
+          <h2 id="know-me" className="text-heading-sm font-normal">
             Know me
           </h2>
 
