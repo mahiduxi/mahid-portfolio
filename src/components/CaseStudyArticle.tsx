@@ -45,7 +45,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
               <p className="text-body text-ink/70">
                 {study.client} – {study.status} • {study.year}
               </p>
-              <h1 className="text-heading font-medium text-balance sm:text-heading-md">
+              <h1 className="text-case-title font-normal text-balance">
                 {titleStart}
                 {titleEnd && (
                   <>
