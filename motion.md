@@ -35,7 +35,7 @@ Asked for by Mahid, modelled on rachelchen.tech (`CustomCursor.tsx`). Mouse and 
 | Over                      | Cursor                                                      |
 | ------------------------- | ----------------------------------------------------------- |
 | The page                  | 18px solid accent circle                                    |
-| Links and buttons         | Shrinks to 10px in 100ms; white on orange and black buttons |
+| Links and buttons         | Shrinks to 12px in 100ms; white on orange and black buttons |
 | Case study cards          | Flat accent glass "View" button (82%, 6px blur), eye icon   |
 | Phones, tablets, contrast | The system's own cursor, or none                            |
 
