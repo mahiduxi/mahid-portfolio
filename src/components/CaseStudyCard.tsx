@@ -3,7 +3,9 @@ import Link from "next/link";
 import type { Route } from "next";
 import type { ReactNode } from "react";
 import { LoopVideo } from "@/components/LoopVideo";
-import type { CaseStudySummary } from "@/lib/case-studies";
+import { comingSoon } from "@/content/coming-soon";
+import type { CaseStudyCover, CaseStudySummary } from "@/lib/case-studies";
+import { requireMedia } from "@/lib/media";
 
 type CaseStudyCardProps = {
   study: CaseStudySummary;
@@ -30,28 +32,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
       data-cursor="view"
       className="group @container block min-w-0 rounded-thumb pressable motion-safe:active:scale-[0.99]"
     >
-      <div className={frame}>
-        <div
-          data-settle={priority ? undefined : ""}
-          className={`media-bleed ${priority ? "animate-settle" : ""}`}
-        >
-          <Image
-            src={cover.image}
-            alt={cover.alt}
-            fill
-            priority={priority}
-            placeholder={cover.blurDataURL ? "blur" : "empty"}
-            blurDataURL={cover.blurDataURL}
-            sizes="(min-width: 1300px) 552px, (min-width: 768px) 46vw, 100vw"
-            quality={90}
-            className="object-cover"
-            style={{ objectPosition: cover.focus ?? "50% 50%" }}
-          />
-          {cover.video && (
-            <LoopVideo mp4={cover.video} webm={cover.videoWebm} focus={cover.focus} />
-          )}
-        </div>
-      </div>
+      <CardCover cover={cover} priority={priority} />
       <Caption
         headingLevel={headingLevel}
         name={study.client === "APIONE" ? "Apione" : study.client}
@@ -62,16 +43,44 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   );
 }
 
-/** The slot for the next case study: same shape as a card, but not a link. */
+/** The next case study: same card and film, but not a link until it's published. */
 export function ComingSoonCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  const { name, line, status, cover } = comingSoon;
   return (
     <div className="@container min-w-0">
-      <div className={`${frame} grid place-items-center`}>
-        <p aria-hidden="true" className="text-title font-normal text-subtext">
-          Coming soon
-        </p>
+      <CardCover cover={{ ...cover, blurDataURL: requireMedia(cover.image).blurDataURL }} />
+      <Caption headingLevel={headingLevel} name={name} line={line} status={status} />
+    </div>
+  );
+}
+
+type CardCoverProps = {
+  cover: Pick<CaseStudyCover, "image" | "alt" | "video" | "videoWebm" | "focus" | "blurDataURL">;
+  priority?: boolean;
+};
+
+/** The 11:8 cover: a still image with the muted loop on top. */
+function CardCover({ cover, priority = false }: CardCoverProps) {
+  return (
+    <div className={frame}>
+      <div
+        data-settle={priority ? undefined : ""}
+        className={`media-bleed ${priority ? "animate-settle" : ""}`}
+      >
+        <Image
+          src={cover.image}
+          alt={cover.alt}
+          fill
+          priority={priority}
+          placeholder={cover.blurDataURL ? "blur" : "empty"}
+          blurDataURL={cover.blurDataURL}
+          sizes="(min-width: 1300px) 552px, (min-width: 768px) 46vw, 100vw"
+          quality={90}
+          className="object-cover"
+          style={{ objectPosition: cover.focus ?? "50% 50%" }}
+        />
+        {cover.video && <LoopVideo mp4={cover.video} webm={cover.videoWebm} focus={cover.focus} />}
       </div>
-      <Caption headingLevel={headingLevel} name="Next case study" status="Coming soon" />
     </div>
   );
 }

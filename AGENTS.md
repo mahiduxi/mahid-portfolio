@@ -52,6 +52,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 
 1. Images go in `public/` (case study media in `public/case-studies/<slug>/`).
 2. Cover loops: `npm run media:loop -- <video> <slug>` writes cover.mp4 + cover.webm (and cover.jpg if missing); add `video`/`videoWebm` to the frontmatter.
+   Label the video sRGB (`-color_trc iec61966-2-1`, matrix and primaries bt709), or browsers show it lighter than its poster.
 3. Always run `npm run media` afterwards and commit `src/content/media.json`; the build fails if an image is missing from it.
 4. Every `next/image` with a local file should use `requireMedia(src)` for its blur placeholder.
 

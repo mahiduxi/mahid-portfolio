@@ -7,7 +7,7 @@ export const apioneStory = {
   coverDurationSeconds: 14,
   publication: {
     date: "2026-12-12",
-    updated: "2026-12-23",
+    updated: "2026-12-29",
     clientUrl: "https://apione.ai",
     shareCover: true,
     aboutType: "SoftwareApplication",
