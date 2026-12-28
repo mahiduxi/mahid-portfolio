@@ -28,6 +28,20 @@ cards rising or fading in looked unprofessional.
    (`animate-settle` on load, `data-settle` + `<SettleOnScroll />` on scroll).
 4. **Measure scroll delay, not only frame rate.** The page must stop when the wheel stops.
 
+## Custom cursor (December 28, 2026)
+
+Asked for by Mahid, modelled on rachelchen.tech (`CustomCursor.tsx`). Mouse and trackpad only.
+
+| Over                      | Cursor                                                     |
+| ------------------------- | ---------------------------------------------------------- |
+| The page                  | 14px solid ink circle                                      |
+| Links and buttons         | Shrinks to 8px in 100ms; white on orange and black buttons |
+| Case study cards          | Accent glass "View" button with an eye icon                |
+| Phones, tablets, contrast | The system's own cursor, or none                           |
+
+It sits exactly on the pointer: no trailing or easing, which would read as lag. Mark an element
+with `data-cursor="view"` to give it the button.
+
 ## Motion tokens (M1)
 
 Added to `globals.css`, so every animation uses the same curves and timings.
@@ -150,7 +164,7 @@ Replaces today's blanket "turn every transition off" rule with a gentler one:
 | ------------------------------------ | ----------------------------------------------------------------- |
 | Smooth-scroll libraries (Lenis etc.) | Fights native scrolling, hurts accessibility, adds JavaScript     |
 | Parallax                             | Distracting, causes motion sickness, costly on phones             |
-| Custom cursor / magnetic buttons     | Decoration that competes with the work                            |
+| Magnetic buttons                     | Decoration that competes with the work                            |
 | Letter-by-letter text animations     | Slows reading of the most important words; bad for screen readers |
 | Hide-on-scroll nav bar               | The nav is light and useful; hiding it adds motion every scroll   |
 | Animated counters / numbers          | No metrics on these pages yet                                     |
