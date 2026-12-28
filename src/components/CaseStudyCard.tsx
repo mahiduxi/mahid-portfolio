@@ -27,6 +27,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
   return (
     <Link
       href={`/work/${study.slug}` as Route}
+      data-cursor="view"
       className="group @container block min-w-0 rounded-thumb pressable motion-safe:active:scale-[0.99]"
     >
       <div className={frame}>
