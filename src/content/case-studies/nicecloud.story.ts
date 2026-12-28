@@ -15,7 +15,7 @@ export const nicecloudStory = {
   coverDurationSeconds: 11,
   publication: {
     date: "2026-12-13",
-    updated: "2026-12-23",
+    updated: "2026-12-29",
     clientUrl: "https://nicecloud.com",
     shareCover: true,
   },
