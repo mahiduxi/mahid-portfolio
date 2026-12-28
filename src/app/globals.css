@@ -21,7 +21,7 @@
   --color-line: rgb(42 42 42 / 0.1); /* nav bottom border, dividers */
   --color-ink-soft: rgb(42 42 42 / 0.04); /* copy-button fill, client logo chip */
   --color-glass: rgb(250 250 250 / 0.72); /* nav background (with backdrop blur) */
-  --color-glass-accent: rgb(210 50 3 / 0.64); /* "View" cursor on case study cards */
+  --color-glass-accent: rgb(210 50 3 / 0.82); /* "View" cursor on case study cards */
   --color-panel: #f0f0f0; /* case study card text panel */
   --color-panel-light: var(--color-panel);
   --color-alert: #b4532a; /* Sumivy case study: "Not billed" (Figma). 4.9:1 on white */
