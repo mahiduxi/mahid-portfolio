@@ -34,10 +34,10 @@ export function EmailCopy({ email }: EmailCopyProps) {
   const message = status === "copied" ? "Copied!" : status === "failed" ? "Couldn’t copy" : "";
 
   return (
-    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:gap-6.5">
       <a
         href={`mailto:${email}`}
-        className="max-w-full text-display-xl font-semibold wrap-anywhere text-ink transition-colors duration-150 ease-soft hover:text-accent focus-visible:text-accent max-sm:[font-size:clamp(1.9375rem,9vw,3.3125rem)] sm:whitespace-nowrap"
+        className="max-w-full text-display-xl font-medium wrap-anywhere text-ink transition-colors duration-150 ease-soft hover:text-accent focus-visible:text-accent max-sm:[font-size:clamp(1.9375rem,9vw,3.3125rem)] sm:whitespace-nowrap lg:leading-[1.2]"
       >
         {email}
       </a>
@@ -46,16 +46,10 @@ export function EmailCopy({ email }: EmailCopyProps) {
         <button
           type="button"
           onClick={copy}
-          className="touch-target inline-flex min-h-11 items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink pressable hover:bg-ink/10 motion-safe:active:scale-[0.97] sm:size-11 sm:justify-center sm:rounded-control sm:p-0 lg:size-15"
+          className="touch-target inline-flex min-h-11 items-center gap-2 rounded-full bg-ink-soft px-4 py-2.5 text-button text-ink pressable hover:bg-ink/10 motion-safe:active:scale-[0.97] sm:size-11 sm:justify-center sm:rounded-media sm:p-0 lg:size-12.5"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG from Figma */}
-          <img
-            src="/icons/copy.svg"
-            alt=""
-            width={30}
-            height={30}
-            className="size-5 sm:size-6 lg:size-7.5"
-          />
+          <img src="/icons/copy.svg" alt="" width={30} height={30} className="size-5 sm:size-6" />
           <span className="sm:sr-only">Copy email</span>
         </button>
 

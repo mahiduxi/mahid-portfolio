@@ -10,17 +10,22 @@ function xml(text: string) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/** The day the Home and Work pages themselves last changed. */
+const LISTINGS_UPDATED = "2026-12-28";
+
 /** sitemap.xml — empty until launch (PLAN.md 7.1); then every page and published case study. */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isLive) return [];
 
   const studies = getCaseStudies();
   // Home and Work list the case studies, so they change whenever one does.
-  const newest = studies
-    .map(({ story }) => story?.publication?.updated ?? "")
+  const newest = [
+    LISTINGS_UPDATED,
+    ...studies.map(({ story }) => story?.publication?.updated ?? ""),
+  ]
     .sort()
     .at(-1);
-  const lastModified = newest ? { lastModified: newest } : {};
+  const lastModified = { lastModified: newest };
 
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), ...lastModified, changeFrequency: "monthly", priority: 1 },

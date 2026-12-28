@@ -35,6 +35,8 @@ export type CaseStudySummary = {
   slug: string;
   title: string;
   client: string;
+  /** Short line after the client name on the card. */
+  cardLine?: string;
   clientLogo: string;
   status: CaseStudyStatus;
   year: number;
@@ -190,6 +192,7 @@ function parseCaseStudy(fileName: string): CaseStudy {
     slug,
     title: requireString(data, "title", fileName),
     client: requireString(data, "client", fileName),
+    cardLine: optionalString(data, "cardLine", fileName),
     clientLogo,
     status: status as CaseStudyStatus,
     year,
@@ -222,11 +225,9 @@ export function getCaseStudies(): CaseStudy[] {
   return allCaseStudies.filter((study) => !isLive || !study.draft);
 }
 
-/** The first two completed stories replace the original review cards in those slots. */
+/** Finished case studies only: Home, Work and "next case study" never show placeholder drafts. */
 export function getPortfolioCaseStudies(): CaseStudy[] {
-  return getCaseStudies().filter(
-    ({ slug }) => slug !== "grove-analytics-workspace" && slug !== "lending-risk-interface",
-  );
+  return getCaseStudies().filter(({ draft }) => !draft);
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

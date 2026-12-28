@@ -1,53 +1,39 @@
-import type { ReactNode } from "react";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CaseStudyCard, ComingSoonCard } from "@/components/CaseStudyCard";
 import type { CaseStudySummary } from "@/lib/case-studies";
 
 type WorkSectionProps = {
   studies: CaseStudySummary[];
+  /** The design shows no heading, so this one is for screen readers and search engines. */
+  heading: string;
   /** h1 on the Work page, h2 on Home. */
   headingAs?: "h1" | "h2";
-  /** Optional note on the right of the heading (Work page: "Enjoy a showreel below! ✨"). */
-  aside?: ReactNode;
-  /** Load the first card's image first (true when the section is near the top of the page). */
-  priorityFirst?: boolean;
   className?: string;
 };
 
-/** "The work" heading + case study cards (Figma 190:168 on Home, 190:405 on Work). */
+/** Case study cards, two per row (Figma 677:126 on Home, 677:357 on Work). */
 export function WorkSection({
   studies,
-  headingAs = "h2",
-  aside,
-  priorityFirst = false,
+  heading,
+  headingAs: Heading = "h2",
   className = "",
 }: WorkSectionProps) {
-  const Heading = headingAs;
-  const cardHeadingLevel = headingAs === "h1" ? 2 : 3;
+  const cardHeadingLevel = Heading === "h1" ? 2 : 3;
 
   return (
-    <section aria-labelledby="work-heading" className={`container-page ${className}`}>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <Heading id="work-heading" className="text-heading-lg leading-[1.04] font-semibold">
-          The work
-        </Heading>
-        {aside && <p className="pb-1 text-body text-ink/70">{aside}</p>}
-      </div>
-
-      {studies.length > 0 ? (
-        <ul className="mt-5 grid auto-rows-fr gap-4 sm:mt-7.5 sm:gap-7.5">
-          {studies.map((study, index) => (
-            <li key={study.slug} className="grid">
-              <CaseStudyCard
-                study={study}
-                headingLevel={cardHeadingLevel}
-                priority={priorityFirst && index === 0}
-              />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-6 text-body text-ink/70">New case studies are on the way.</p>
-      )}
+    <section aria-labelledby="work-heading" className={`container-showcase ${className}`}>
+      <Heading id="work-heading" className="sr-only">
+        {heading}
+      </Heading>
+      <ul className="grid grid-cols-1 gap-x-5 gap-y-8.5 md:grid-cols-2">
+        {studies.map((study, index) => (
+          <li key={study.slug} className="min-w-0">
+            <CaseStudyCard study={study} headingLevel={cardHeadingLevel} priority={index === 0} />
+          </li>
+        ))}
+        <li className="min-w-0">
+          <ComingSoonCard headingLevel={cardHeadingLevel} />
+        </li>
+      </ul>
     </section>
   );
 }

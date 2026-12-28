@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { SettleOnScroll } from "@/components/SettleOnScroll";
-import { Showreel } from "@/components/Showreel";
 import { WorkSection } from "@/components/WorkSection";
 import { getPortfolioCaseStudies } from "@/lib/case-studies";
 import { pageMetadata, workListSchema } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Product design case studies",
@@ -13,22 +13,17 @@ export const metadata: Metadata = pageMetadata({
   path: "/work",
 });
 
-/** Work (Figma "Work", 190:404): case studies → showreel. */
+/** Work (Figma "Work - Updated", 677:344): case studies. */
 export default function WorkPage() {
   const studies = getPortfolioCaseStudies();
   return (
-    <main
-      id="main"
-      className="flex flex-1 flex-col gap-section pt-8 pb-section sm:pt-14 lg:gap-35 lg:pt-20 lg:pb-35"
-    >
+    <main id="main" className="flex-1 pt-10 pb-section sm:pt-14 md:pt-20 lg:pt-35 lg:pb-20">
       <JsonLd data={workListSchema(studies)} />
       <WorkSection
         studies={studies}
+        heading={`Product design case studies by ${site.name}`}
         headingAs="h1"
-        aside="Enjoy a showreel below! ✨"
-        priorityFirst
       />
-      <Showreel />
       <SettleOnScroll />
     </main>
   );

@@ -14,14 +14,18 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-/** Home (Figma "Homepage", 190:148): Hero → The work → Let's Chat. */
+/** Home (Figma "Homepage - Updated", 677:98): Hero → case studies → Let's Chat. */
 export default function Home() {
   return (
     <PortfolioLayout>
       <main id="main" className="flex-1">
         <JsonLd data={homeSchema()} />
         <Hero />
-        <WorkSection studies={getPortfolioCaseStudies()} className="pt-section" />
+        <WorkSection
+          studies={getPortfolioCaseStudies()}
+          heading="Case studies"
+          className="pt-14 md:pt-24 lg:pt-40"
+        />
         <LetsChat />
         <SettleOnScroll />
       </main>
