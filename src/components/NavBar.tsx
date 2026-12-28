@@ -34,7 +34,11 @@ export function NavBar() {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
-          <ButtonPill href={contactHref} variant="accent">
+          <ButtonPill
+            href={contactHref}
+            variant="accent"
+            className="max-md:px-6 max-md:py-1.75 max-md:text-caption"
+          >
             Contact
           </ButtonPill>
           <Suspense fallback={null}>
