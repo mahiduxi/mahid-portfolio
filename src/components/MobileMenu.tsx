@@ -16,6 +16,9 @@ import { site } from "@/lib/site";
 export function MobileMenu({ items }: { items: NavItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  // Safari draws the focus ring on the ✕ button even when the menu was opened with a tap. The
+  // ring is for keyboard users, so it's hidden after a tap until a key is pressed.
+  const [tapped, setTapped] = useState(false);
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState(pathname);
 
@@ -46,17 +49,28 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
+  useEffect(() => {
+    if (!tapped) return;
+    const onKeyDown = () => setTapped(false);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [tapped]);
+
   const close = () => setOpen(false);
+  const iconButton = `inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ink-soft ${tapped ? "outline-none" : ""}`;
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          setTapped(event.detail > 0); // 0 when pressed with the keyboard
+          setOpen(true);
+        }}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ink-soft md:hidden"
+        className={`${iconButton} md:hidden`}
       >
         <span className="sr-only">Open menu</span>
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
@@ -76,12 +90,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
             <Link href="/" onClick={close} className="text-label font-medium tracking-[-0.03em]">
               {site.name}
             </Link>
-            <button
-              type="button"
-              onClick={close}
-              autoFocus
-              className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-ink-soft"
-            >
+            <button type="button" onClick={close} autoFocus className={iconButton}>
               <span className="sr-only">Close menu</span>
               <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                 <path
@@ -99,7 +108,12 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
           </nav>
 
           <div className="flex flex-col items-start gap-4 border-t border-line py-8">
-            <ButtonPill href={contactHref} variant="accent" onClick={close}>
+            <ButtonPill
+              href={contactHref}
+              variant="accent"
+              onClick={close}
+              className="max-md:px-9.5 max-md:py-3.25 max-md:text-label"
+            >
               Contact
             </ButtonPill>
             <a
