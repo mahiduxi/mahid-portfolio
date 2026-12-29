@@ -25,7 +25,6 @@ export const site = {
   jobTitle: "Product Designer",
   /** The one-line description used word for word everywhere (PLAN.md 7.4). */
   tagline: "Mahid Mia is a product designer specializing in SaaS and data-driven products.",
-  heroLine: "Designing products that work for users and the business behind them.",
   /** Home intro, from the approved resume intro (src/content/resume.ts). */
   intro:
     "I’m a product designer who makes complex B2B SaaS and fintech products feel simple. I’ve spent 4+ years turning dense data, workflows and dashboards into clear decisions.",

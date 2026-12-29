@@ -17,15 +17,21 @@ export const og = {
 } as const;
 
 const fontDir = join(process.cwd(), "src/assets/fonts");
-const [medium, semibold] = await Promise.all([
+const [medium, semibold, geist, avatar] = await Promise.all([
   readFile(join(fontDir, "HankenGrotesk-500.ttf")),
   readFile(join(fontDir, "HankenGrotesk-600.ttf")),
+  readFile(join(fontDir, "Geist-400.ttf")),
+  readFile(join(process.cwd(), "src/assets/images/mahid-avatar.jpg")),
 ]);
 
 export const ogFonts = [
   { name: "Hanken Grotesk", data: medium, weight: 500 as const, style: "normal" as const },
   { name: "Hanken Grotesk", data: semibold, weight: 600 as const, style: "normal" as const },
+  { name: "Geist", data: geist, weight: 400 as const, style: "normal" as const },
 ];
+
+/** The Home photo as a JPG (generated images can't draw WebP). Replace it when site.avatar changes. */
+export const ogAvatar = `data:image/jpeg;base64,${avatar.toString("base64")}`;
 
 /**
  * Reads an image from public/ as a data URL so it can be drawn into a generated image.

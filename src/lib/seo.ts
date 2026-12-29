@@ -30,8 +30,14 @@ type PageMetaInput = {
   image?: { url: string; alt: string };
 };
 
+/**
+ * Inboxes and chat apps keep a share image for as long as its address stays the same.
+ * Set this to the day app/opengraph-image.tsx changes, so they fetch the new one.
+ */
+const shareImageUpdated = "2026-12-29";
+
 const defaultShareImage = {
-  url: "/opengraph-image",
+  url: `/opengraph-image?v=${shareImageUpdated}`,
   width: 1200,
   height: 630,
   alt: `${site.name} — ${site.jobTitle}`,
