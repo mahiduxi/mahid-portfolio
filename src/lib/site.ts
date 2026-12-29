@@ -8,6 +8,9 @@ export const isLive =
   process.env.SITE_LIVE === "true" &&
   (process.env.VERCEL_ENV === undefined || process.env.VERCEL_ENV === "production");
 
+/** Vercel Web Analytics counts visits to the real site only, not previews, local runs or CI. */
+export const countsVisits = process.env.VERCEL_ENV === "production";
+
 function resolveSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
