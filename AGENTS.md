@@ -33,6 +33,7 @@ public/case-studies/<slug>/ images, posters, cover loops
 
 - `NEXT_PUBLIC_SITE_URL` — canonical URL (empty until the domain is bought; Vercel's production URL is used).
 - `SITE_LIVE` — `"false"`: noindex everywhere, robots.txt disallows all, draft case studies visible. `"true"` (production only): indexing on, AI crawlers allowed, drafts hidden.
+- `VERCEL_ENV` — set by Vercel. Web Analytics (`<Analytics />` in the root layout) loads only when it is `"production"`.
 
 ## Hard rules
 

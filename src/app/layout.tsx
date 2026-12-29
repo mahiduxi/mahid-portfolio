@@ -1,7 +1,8 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
-import { isLive, site, siteUrl } from "@/lib/site";
+import { countsVisits, isLive, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Variable font: one self-hosted file covers weights 400–700 used in Figma.
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <CustomCursor />
+        {countsVisits && <Analytics />}
       </body>
     </html>
   );
