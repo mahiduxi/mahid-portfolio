@@ -37,10 +37,11 @@ Asked for by Mahid, modelled on rachelchen.tech (`CustomCursor.tsx`). Mouse and 
 | The page                  | 18px solid accent circle                                    |
 | Links and buttons         | Shrinks to 12px in 100ms; white on orange and black buttons |
 | Case study cards          | Flat accent glass "View" button (82%, 6px blur), eye icon   |
+| The coming soon card      | The same button saying "Coming Soon", clock icon            |
 | Phones, tablets, contrast | The system's own cursor, or none                            |
 
 It sits exactly on the pointer: no trailing or easing, which would read as lag. Mark an element
-with `data-cursor="view"` to give it the button.
+with `data-cursor="view"` or `data-cursor="soon"` to give it the button.
 
 ## Motion tokens (M1)
 

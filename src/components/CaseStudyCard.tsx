@@ -47,7 +47,7 @@ export function CaseStudyCard({ study, headingLevel = 3, priority = false }: Cas
 export function ComingSoonCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const { name, line, status, cover } = comingSoon;
   return (
-    <div className="@container min-w-0">
+    <div data-cursor="soon" className="@container min-w-0">
       <CardCover cover={{ ...cover, blurDataURL: requireMedia(cover.image).blurDataURL }} />
       <Caption headingLevel={headingLevel} name={name} line={line} status={status} />
     </div>
