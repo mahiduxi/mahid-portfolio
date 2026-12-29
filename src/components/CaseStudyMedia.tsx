@@ -24,7 +24,8 @@ const stillStyles: Record<
     sizes: "(min-width: 768px) 250px, 90vw",
   },
   menu: {
-    panel: "aspect-square items-center p-[7%]",
+    // The image has a little empty space above the menu, so the bottom gets more to look even.
+    panel: "px-[7%] pt-[7%] pb-[9.25%]",
     image: "w-full rounded-media",
     sizes: "(min-width: 768px) 397px, 90vw",
   },
@@ -169,7 +170,7 @@ export function CaseStudyMedia({
               src={`${directory}/${file}`}
               alt={alt}
               sizes={sizes}
-              className={`h-auto max-w-none self-start object-contain ${image} ${style === "menu" || style === "sign-in" ? "self-center" : ""}`}
+              className={`h-auto max-w-none self-start object-contain ${image} ${style === "sign-in" ? "self-center" : ""}`}
             />
           </div>
         );
