@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { comingSoon } from "@/content/coming-soon";
 
-type CursorState = "off" | "dot" | "small" | "view";
+type CursorState = "off" | "dot" | "small" | "view" | "soon";
 
 /** Mouse and trackpad only. Windows high-contrast themes keep the system cursor. */
 const SUPPORTED = "(hover: hover) and (pointer: fine) and (not (forced-colors: active))";
@@ -11,12 +12,14 @@ const INTERACTIVE = "a, button, summary, label, input, select, textarea, [role='
 
 function stateFor(element: Element | null): CursorState {
   if (element?.closest("[data-cursor='view']")) return "view";
+  if (element?.closest("[data-cursor='soon']")) return "soon";
   return element?.closest(INTERACTIVE) ? "small" : "dot";
 }
 
 /**
  * The site's mouse cursor (motion.md, "Custom cursor"): an 18px accent circle that shrinks to 12px over
- * links and buttons, and becomes a glass "View" button over anything marked data-cursor="view".
+ * links and buttons, and becomes a glass label over case study cards: "View" on data-cursor="view",
+ * "Coming Soon" on data-cursor="soon".
  *
  * It sits exactly on the pointer, with no trailing, and never re-renders: position and state are
  * written straight to the element. The system cursor is only hidden (globals.css) once the mouse
@@ -103,18 +106,52 @@ export function CustomCursor() {
       aria-hidden="true"
       className="group/cursor pointer-events-none fixed top-0 left-0 z-50 size-0 will-change-transform select-none data-[state=off]:invisible print:hidden"
     >
-      <span className="absolute -top-2.25 -left-2.25 size-4.5 rounded-full bg-accent transition-[scale,opacity,background-color] duration-100 ease-out group-data-light/cursor:bg-white group-data-[state=small]/cursor:scale-[0.67] group-data-[state=view]/cursor:opacity-0" />
-      <span className="absolute top-0 left-0 flex -translate-1/2 scale-75 items-center gap-1.5 rounded-full bg-glass-accent py-2 pr-4 pl-3.5 text-ui text-white opacity-0 backdrop-blur-cursor transition-[scale,opacity] duration-100 ease-out group-data-[state=view]/cursor:scale-100 group-data-[state=view]/cursor:opacity-100 group-data-[state=view]/cursor:duration-200">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor">
-          <path
-            d="M1.5 9S4.1 3.9 9 3.9 16.5 9 16.5 9 13.9 14.1 9 14.1 1.5 9 1.5 9Z"
-            strokeWidth="1.25"
-            strokeLinejoin="round"
-          />
-          <circle cx="9" cy="9" r="2.3" strokeWidth="1.25" />
-        </svg>
-        View
-      </span>
+      <span className="absolute -top-2.25 -left-2.25 size-4.5 rounded-full bg-accent transition-[scale,opacity,background-color] duration-100 ease-out group-data-light/cursor:bg-white group-data-[state=small]/cursor:scale-[0.67] group-data-[state=soon]/cursor:opacity-0 group-data-[state=view]/cursor:opacity-0" />
+      <Label
+        text="View"
+        className="group-data-[state=view]/cursor:scale-100 group-data-[state=view]/cursor:opacity-100 group-data-[state=view]/cursor:duration-200"
+      >
+        <path d="M1.5 9S4.1 3.9 9 3.9 16.5 9 16.5 9 13.9 14.1 9 14.1 1.5 9 1.5 9Z" />
+        <circle cx="9" cy="9" r="2.3" />
+      </Label>
+      <Label
+        text={comingSoon.status}
+        className="group-data-[state=soon]/cursor:scale-100 group-data-[state=soon]/cursor:opacity-100 group-data-[state=soon]/cursor:duration-200"
+      >
+        <circle cx="9" cy="9" r="6.5" />
+        <path d="M9 5.4V9l2.4 1.5" />
+      </Label>
     </div>
+  );
+}
+
+type LabelProps = {
+  text: string;
+  /** The cursor state that shows this label. */
+  className: string;
+  /** 18px line icon. */
+  children: ReactNode;
+};
+
+/** Accent glass pill with an icon, centered on the pointer. */
+function Label({ text, className, children }: LabelProps) {
+  return (
+    <span
+      className={`absolute top-0 left-0 flex -translate-1/2 scale-75 items-center gap-1.5 rounded-full bg-glass-accent py-2 pr-4 pl-3.5 text-ui whitespace-nowrap text-white opacity-0 backdrop-blur-cursor transition-[scale,opacity] duration-100 ease-out ${className}`}
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+      {text}
+    </span>
   );
 }
