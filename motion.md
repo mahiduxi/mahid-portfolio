@@ -36,8 +36,8 @@ Asked for by Mahid, modelled on rachelchen.tech (`CustomCursor.tsx`). Mouse and 
 | ------------------------- | ----------------------------------------------------------- |
 | The page                  | 18px solid accent circle                                    |
 | Links and buttons         | Shrinks to 12px in 100ms; white on orange and black buttons |
-| Case study cards          | Flat accent glass "View" button (82%, 6px blur), eye icon   |
-| The coming soon card      | "Coming Soon" in the same color, solid, no icon             |
+| Case study cards          | Flat, solid accent "View" button, eye icon                  |
+| The coming soon card      | "Coming Soon" on the same background, no icon               |
 | Phones, tablets, contrast | The system's own cursor, or none                            |
 
 It sits exactly on the pointer: no trailing or easing, which would read as lag. Mark an element
