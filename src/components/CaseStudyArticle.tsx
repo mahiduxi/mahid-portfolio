@@ -92,7 +92,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
             {details.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-ink/70">{label}</dt>
-                <dd className="mt-1 font-medium">{value}</dd>
+                <dd className="mt-1">{value}</dd>
               </div>
             ))}
           </dl>
@@ -141,7 +141,7 @@ export function CaseStudyArticle({ study, story }: { study: CaseStudy; story: Ca
                             key={title}
                             className={block.title ? "" : "border-t border-line pt-4"}
                           >
-                            <strong className="font-semibold">{title}</strong>
+                            <strong className="font-medium">{title}</strong>
                             <p className="mt-1 text-ink/70">{body}</p>
                           </li>
                         ))}
