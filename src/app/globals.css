@@ -99,7 +99,6 @@
 
   /* ---------- Blur ---------- */
   --blur-nav: 12px; /* light blur + more solid glass: cheap to scroll under */
-  --blur-cursor: 6px; /* cursor label: lighter, so the card shows through something this small */
 
   /* ---------- Motion (motion.md M1) ---------- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* mobile menu and press release */

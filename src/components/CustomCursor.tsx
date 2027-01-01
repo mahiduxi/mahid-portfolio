@@ -18,7 +18,7 @@ function stateFor(element: Element | null): CursorState {
 
 /**
  * The site's mouse cursor (motion.md, "Custom cursor"): an 18px accent circle that shrinks to 12px over
- * links and buttons, and becomes a glass label over case study cards: "View" on data-cursor="view",
+ * links and buttons, and becomes an accent label over case study cards: "View" on data-cursor="view",
  * "Coming Soon" on data-cursor="soon".
  *
  * It sits exactly on the pointer, with no trailing, and never re-renders: position and state are
@@ -109,7 +109,7 @@ export function CustomCursor() {
       <span className="absolute -top-2.25 -left-2.25 size-4.5 rounded-full bg-accent transition-[scale,opacity,background-color] duration-100 ease-out group-data-light/cursor:bg-white group-data-[state=small]/cursor:scale-[0.67] group-data-[state=soon]/cursor:opacity-0 group-data-[state=view]/cursor:opacity-0" />
       <Label
         text="View"
-        className="bg-glass-accent pr-4 pl-3.5 backdrop-blur-cursor group-data-[state=view]/cursor:scale-100 group-data-[state=view]/cursor:opacity-100 group-data-[state=view]/cursor:duration-200"
+        className="pr-4 pl-3.5 group-data-[state=view]/cursor:scale-100 group-data-[state=view]/cursor:opacity-100 group-data-[state=view]/cursor:duration-200"
       >
         <svg
           width="18"
@@ -124,10 +124,9 @@ export function CustomCursor() {
           <circle cx="9" cy="9" r="2.3" />
         </svg>
       </Label>
-      {/* The same glass over a light base: straight on Visdo's dark film it turns dark red. */}
       <Label
         text={comingSoon.status}
-        className="bg-canvas bg-[linear-gradient(var(--color-glass-accent),var(--color-glass-accent))] px-4 group-data-[state=soon]/cursor:scale-100 group-data-[state=soon]/cursor:opacity-100 group-data-[state=soon]/cursor:duration-200"
+        className="px-4 group-data-[state=soon]/cursor:scale-100 group-data-[state=soon]/cursor:opacity-100 group-data-[state=soon]/cursor:duration-200"
       />
     </div>
   );
@@ -135,17 +134,20 @@ export function CustomCursor() {
 
 type LabelProps = {
   text: string;
-  /** Background, side padding and the cursor state that shows this label. */
+  /** Side padding and the cursor state that shows this label. */
   className: string;
   /** Optional 18px line icon. */
   children?: ReactNode;
 };
 
-/** Accent pill, centered on the pointer. */
+/**
+ * Accent pill, centered on the pointer. Its background is the accent over a light base instead of
+ * over the card, so every label is exactly the same color on light and dark covers.
+ */
 function Label({ text, className, children }: LabelProps) {
   return (
     <span
-      className={`absolute top-0 left-0 flex -translate-1/2 scale-75 items-center gap-1.5 rounded-full py-2 text-ui whitespace-nowrap text-white opacity-0 transition-[scale,opacity] duration-100 ease-out ${className}`}
+      className={`absolute top-0 left-0 flex -translate-1/2 scale-75 items-center gap-1.5 rounded-full bg-panel bg-[linear-gradient(var(--color-glass-accent),var(--color-glass-accent))] py-2 text-ui whitespace-nowrap text-white opacity-0 transition-[scale,opacity] duration-100 ease-out ${className}`}
     >
       {children}
       {text}
