@@ -28,7 +28,7 @@ export const sumivyStory = {
   coverDurationSeconds: 11,
   publication: {
     date: "2026-12-21",
-    updated: "2026-12-23",
+    updated: "2027-01-01",
     clientUrl: "https://sumivy.vercel.app",
     shareCover: true,
     aboutType: "SoftwareApplication",

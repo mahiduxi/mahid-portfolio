@@ -4,9 +4,9 @@ export const comingSoon = {
   line: "Visa and Tax Day Tracker",
   status: "Coming Soon",
   cover: {
-    image: "/case-studies/visdo/card-opening.jpg",
-    alt: "The Visdo logo and name in white on a dark blue background",
-    video: "/case-studies/visdo/card.mp4",
-    videoWebm: "/case-studies/visdo/card.webm",
+    image: "/case-studies/visdo/card-v2-opening.jpg",
+    alt: "The Visdo logo and name in dark blue on a light blue background",
+    video: "/case-studies/visdo/card-v2.mp4",
+    videoWebm: "/case-studies/visdo/card-v2.webm",
   },
 };
